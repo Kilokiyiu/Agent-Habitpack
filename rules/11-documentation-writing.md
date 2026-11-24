@@ -71,6 +71,7 @@ Complements tone rules. Clause 7 can be a hard permission (main agent only write
 5. Docs are not changelogs — git owns history.
 6. Keep a single nav (`docs/README.md`); register new docs before they exist as orphans.
 7. Sub-agents implementing code must not edit the docs library; they propose; the main agent decides and dispatches writes.
+8. **State-snapshot exemption**: session handoff snapshots (`STATE.md` and friends) are working files, exempt from clause 1's "current state only" — they may record in-progress items and decision rationale, because they serve the next session's agent, not a human reader. They must not become operations diaries and stay out of the docs/ navigation. See rule 12 ([Session continuity](12-session-continuity.md)).
 
 ---
 

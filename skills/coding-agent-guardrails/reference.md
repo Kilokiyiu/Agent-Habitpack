@@ -4,7 +4,7 @@ Companion to [SKILL.md](SKILL.md). Read this when installing, tuning, or wiring 
 
 ## Why these rules exist
 
-Most AI coding failures are control failures, not model failures: drive-by refactors, invented “tests passed,” deletes without asking, silent dependency installs. These 11 constraints turn those modes into enforceable habits.
+Most AI coding failures are control failures, not model failures: drive-by refactors, invented “tests passed,” deletes without asking, silent dependency installs. These 12 constraints turn those modes into enforceable habits.
 
 Works with Cursor, Claude Code, Copilot, and any agent that supports `AGENTS.md` / system prompts / skills.
 
@@ -23,6 +23,7 @@ Works with Cursor, Claude Code, Copilot, and any agent that supports `AGENTS.md`
 | 09 | Security floor | P2 | Secrets, input validation, parameterized SQL |
 | 10 | Frontend constraints | P2 | Tokens and existing libraries only |
 | 11 | Documentation writing | P1* | Full sentences, what+why, current state only |
+| 12 | Session continuity | P1 | Read STATE.md first next session; write it back before session end |
 
 \* Promote to P0 when docs are the main deliverable.
 
@@ -73,6 +74,7 @@ Paste real agent quotes into your project notes when a rule fails:
 | Security | Hard-coded token; string-built SQL |
 | Frontend | Freestyle colors; swapped UI library |
 | Docs | Telegram fragments; AI edit diaries; unconfirmed phase plans |
+| Session | Heavy repo rescan at session open; stale STATE.md at wrap-up; "keep improving" as next step |
 
 ## Install paths
 

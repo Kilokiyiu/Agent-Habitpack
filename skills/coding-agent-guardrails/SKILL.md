@@ -17,7 +17,7 @@ Apply these constraints whenever assisting with development in this project.
 | Tier | Rules | Default |
 |------|-------|---------|
 | **P0** | Scope · Honesty · Destructive ops | Always on |
-| **P1** | Deps · Plan · Tests · Style · Docs | On for real projects |
+| **P1** | Deps · Plan · Tests · Style · Docs · Session | On for real projects |
 | **P2** | Git · Security · Frontend | Opt in by project type |
 
 When docs are the main deliverable, treat Documentation writing as **P0**.
@@ -78,6 +78,16 @@ When writing or editing docs:
 
 Full 10-clause template: [prompts.en.md](prompts.en.md) / [prompts.zh.md](prompts.zh.md).
 
+### Session continuity
+
+For work spanning multiple sessions:
+
+1. If `STATE.md` exists at the repo root, read it fully at session start, then read only task-relevant files — no full-repo scans before reading it.
+2. Before ending a session (or after each milestone), incrementally update `STATE.md`: current task & stage / completed (exact file paths) / in progress / blockers & reasons / next executable actions / key decisions & reasons.
+3. Long-lived facts (build commands, directory roles) go in the `AGENTS.md` project-map section, not the state file.
+
+`STATE.md` is a working file — exempt from Documentation-writing governance, but never an operations diary. Full template: rule 12 in [reference.md](reference.md) or the prompts packs.
+
 ---
 
 ## P2 — Opt in
@@ -115,6 +125,7 @@ Details: [reference.md](reference.md).
 | Writing docs | Full Documentation writing pack |
 | New dependency | Dependency management |
 | Medium/large work | Plan first |
+| Resuming across sessions | Session continuity |
 | Multi-agent | Scope + Destructive + hard gates |
 
 ---

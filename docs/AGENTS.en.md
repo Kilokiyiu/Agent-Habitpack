@@ -61,9 +61,20 @@ prefer existing style variables.
 7. Doc open answers: what is this, when do I need it, what can I do after.
 8. Docs and comments describe current state only: no edit diaries or AI action logs; no unconfirmed
    phase plans; replaced decisions erase old wording; docs describe architecture (code owns implementation);
-   git owns history — docs are not changelogs.
+   git owns history — docs are not changelogs. Session snapshots (STATE.md) are exempt; maintain them
+   per [Session continuity].
 9. When adding/renaming/removing docs, sync docs/README.md navigation.
 10. Self-check before delivery (fail any → revise): prose alone readable; topic clear in 30s from
     paragraph one; terms have definition/example/reason; conclusions include why; no 3+ sentence-less
     lines; no obsolete decisions / unconfirmed plans / edit residue; nav synced.
+
+[Session continuity]
+1. If STATE.md exists at the repo root, read it fully at session start, then read only
+   task-relevant files as needed; no full-repo scans or aimless exploration before reading it.
+2. Before ending a session (or after each milestone), incrementally update STATE.md with six
+   items: current task & stage / completed work (exact file paths) / in-progress leftovers /
+   blockers & reasons / next executable actions / key decisions & reasons.
+3. Long-lived facts (build commands, directory roles, dependency versions) go in the AGENTS.md
+   project-map section; STATE.md is a working file, exempt from [Documentation writing]
+   governance, but never an operations diary.
 ```

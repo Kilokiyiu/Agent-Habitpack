@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | **English**
 
-This folder splits AI coding behavior into **11** independent rules. Each page covers: why → when → copy-paste prompt → violation signals → how to tune. This hub covers navigation, usage strategy, the combined prompt pack, and hard permissions.
+This folder splits AI coding behavior into **12** independent rules. Each page covers: why → when → copy-paste prompt → violation signals → how to tune. This hub covers navigation, usage strategy, the combined prompt pack, and hard permissions.
 
 ## Rule index
 
@@ -19,6 +19,7 @@ This folder splits AI coding behavior into **11** independent rules. Each page c
 | [09-security-floor.md](09-security-floor.md) | 🟢 P2 | Security | No secrets in source; validate input; parameterized SQL |
 | [10-frontend-constraints.md](10-frontend-constraints.md) | 🟢 P2 | UI | Existing design system; no freestyle kits |
 | [11-documentation-writing.md](11-documentation-writing.md) | 🟡 P1* | Docs | Write for humans who were not in the room |
+| [12-session-continuity.md](12-session-continuity.md) | 🟡 P1 | Session handoff | Snapshot before session end; read it first next time — no cold-start rescans |
 
 \* Rule 11 is P1 day-to-day; promote to **P0** when docs are the main deliverable. Cheat-sheets may skip tone clauses — see that page.
 
@@ -35,6 +36,8 @@ This folder splits AI coding behavior into **11** independent rules. Each page c
 **By stage**: prototypes may pause 05 for speed; refactors / near-ship must keep 05 on. Opt into P2 by project type — CLI with no UI can skip 10; offline toys can skip 09.
 
 **Doc tasks**: the 【Documentation writing】 block in the pack is complete; for a single doc job you can also use the template at the end of rule 11.
+
+**Long-running projects**: enable rule 12 (session continuity) — keep STATE.md at the repo root, and put long-lived facts (directory roles, build commands) in the AGENTS.md project map. STATE.md is exempt from rule 11's governance clauses, so the two compose cleanly.
 
 ## Hard permission layer
 
@@ -120,9 +123,20 @@ prefer existing style variables.
 7. Doc open answers: what is this, when do I need it, what can I do after.
 8. Docs and comments describe current state only: no edit diaries or AI action logs; no unconfirmed
    phase plans; replaced decisions erase old wording; docs describe architecture (code owns implementation);
-   git owns history — docs are not changelogs.
+   git owns history — docs are not changelogs. Session snapshots (STATE.md) are exempt; maintain them
+   per [Session continuity].
 9. When adding/renaming/removing docs, sync docs/README.md navigation.
 10. Self-check before delivery (fail any → revise): prose alone readable; topic clear in 30s from
     paragraph one; terms have definition/example/reason; conclusions include why; no 3+ sentence-less
     lines; no obsolete decisions / unconfirmed plans / edit residue; nav synced.
+
+[Session continuity]
+1. If STATE.md exists at the repo root, read it fully at session start, then read only
+   task-relevant files as needed; no full-repo scans or aimless exploration before reading it.
+2. Before ending a session (or after each milestone), incrementally update STATE.md with six
+   items: current task & stage / completed work (exact file paths) / in-progress leftovers /
+   blockers & reasons / next executable actions / key decisions & reasons.
+3. Long-lived facts (build commands, directory roles, dependency versions) go in the AGENTS.md
+   project-map section; STATE.md is a working file, exempt from [Documentation writing]
+   governance, but never an operations diary.
 ```
