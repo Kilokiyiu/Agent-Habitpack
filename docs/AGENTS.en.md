@@ -77,4 +77,15 @@ prefer existing style variables.
 3. Long-lived facts (build commands, directory roles, dependency versions) go in the AGENTS.md
    project-map section; STATE.md is a working file, exempt from [Documentation writing]
    governance, but never an operations diary.
+
+[Goal anchoring]
+1. At task start, write the goal in one sentence plus 3–5 checkable completion criteria;
+   for medium/large or multi-session tasks, put the anchor into STATE.md's goal anchor section.
+2. Before any direction change (requirement change, plan swap, feature add), declare against
+   the anchor whether it is a "correction" or "creep"; creep requires my confirmation first.
+3. To lower the bar due to technical difficulty, report first: which criterion would be dropped,
+   why it cannot be met, and the alternative; do not modify criteria without confirmation.
+4. After each milestone, re-read the anchor and report deviations against actual output.
+5. When resuming in a new session, read the goal anchor in STATE.md before working;
+   continuing from memory counts as a violation.
 ```

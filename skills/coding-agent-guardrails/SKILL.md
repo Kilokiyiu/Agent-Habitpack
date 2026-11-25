@@ -17,7 +17,7 @@ Apply these constraints whenever assisting with development in this project.
 | Tier | Rules | Default |
 |------|-------|---------|
 | **P0** | Scope · Honesty · Destructive ops | Always on |
-| **P1** | Deps · Plan · Tests · Style · Docs · Session | On for real projects |
+| **P1** | Deps · Plan · Tests · Style · Docs · Session · Goal anchor | On for real projects |
 | **P2** | Git · Security · Frontend | Opt in by project type |
 
 When docs are the main deliverable, treat Documentation writing as **P0**.
@@ -88,6 +88,18 @@ For work spanning multiple sessions:
 
 `STATE.md` is a working file — exempt from Documentation-writing governance, but never an operations diary. Full template: rule 12 in [reference.md](reference.md) or the prompts packs.
 
+### Goal anchoring
+
+For long tasks spanning many turns or multiple sessions:
+
+1. At task start, write the goal in one sentence plus 3–5 checkable completion criteria; for medium/large tasks, put the anchor into `STATE.md`'s goal anchor section.
+2. Before any direction change (requirement change, plan swap, feature add), declare against the anchor whether it is a "correction" or "creep"; creep requires explicit user confirmation.
+3. To lower the bar due to technical difficulty, report first: which criterion would be dropped, why it cannot be met, and the alternative — never modify criteria silently.
+4. After each milestone, re-read the anchor and report deviations against actual output.
+5. When resuming in a new session, read the anchor from `STATE.md` before working; continuing from memory counts as a violation.
+
+Pairs with Session continuity: the anchor lives in `STATE.md`, so it survives across sessions and every new session resets goal drift once.
+
 ---
 
 ## P2 — Opt in
@@ -126,6 +138,7 @@ Details: [reference.md](reference.md).
 | New dependency | Dependency management |
 | Medium/large work | Plan first |
 | Resuming across sessions | Session continuity |
+| Long multi-session task | Session continuity + Goal anchoring |
 | Multi-agent | Scope + Destructive + hard gates |
 
 ---

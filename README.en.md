@@ -8,7 +8,7 @@
 
 <br/>
 
-![Rules](https://img.shields.io/badge/rules-12_dimensions-0F172A?style=flat-square)
+![Rules](https://img.shields.io/badge/rules-13_dimensions-0F172A?style=flat-square)
 ![P0](https://img.shields.io/badge/P0-always_on-DC2626?style=flat-square)
 ![P1](https://img.shields.io/badge/P1-serious_projects-D97706?style=flat-square)
 ![P2](https://img.shields.io/badge/P2-opt_in-16A34A?style=flat-square)
@@ -24,7 +24,7 @@
 
 Most AI coding failures are not about weak models — they are about **agents you cannot control**. They refactor behind your back, invent “tests passed” stories, delete files without asking, or quietly add dependencies.
 
-This repo splits those failure modes into **12 copy-paste constraints** so the agent does what you asked
+This repo splits those failure modes into **13 copy-paste constraints** so the agent does what you asked
 
 Works with Cursor, Claude Code, and any agent that supports `AGENTS.md` / system prompts.
 
@@ -63,6 +63,7 @@ Every rule page is bilingual: **简体中文** (default) · English counterparts
 | Adds a button and restyles the whole site | [10 · Frontend constraints](rules/10-frontend-constraints.md) |
 | Docs read like telegram fragments | [11 · Documentation writing](rules/11-documentation-writing.md) |
 | Every new session re-explores the repo from scratch | [12 · Session continuity](rules/12-session-continuity.md) |
+| Halfway through, the goal silently changed — deliverable no longer matches the ask | [13 · Goal anchoring](rules/13-goal-anchoring.md) |
 
 Full navigation and the combined prompt pack → **[rules/README.en.md](rules/README.en.md)**
 
@@ -98,6 +99,7 @@ Writing docs     →  use  11 · prompt template at end of that rule
 New dependency   →  add  04 · Dependencies
 Medium/large work→  add  05 · Plan first
 Resuming later   →  add  12 · Session continuity
+Long task drift  →  add  13 · Goal anchoring
 ```
 
 ### Prompt pack
@@ -115,7 +117,7 @@ Cursor Skill form (`SKILL.md` + prompts + reference): → **[skills/coding-agent
 
 ```text
 🔴 P0  Always on              Scope · Honesty · Destructive ops
-🟡 P1  Recommended for real work  Deps · Plan · Tests · Style · Docs · Session
+🟡 P1  Recommended for real work  Deps · Plan · Tests · Style · Docs · Session · Goal anchor
 🟢 P2  Opt in by project type     Git · Security · Frontend
 ```
 
@@ -133,6 +135,7 @@ Cursor Skill form (`SKILL.md` + prompts + reference): → **[skills/coding-agent
 | 10 | [Frontend constraints](rules/10-frontend-constraints.md) | 🟢 **P2** | Follow the existing design system; no freestyle redesigns |
 | 11 | [Documentation writing](rules/11-documentation-writing.md) | 🟡 **P1\*** | Write docs humans can actually read |
 | 12 | [Session continuity](rules/12-session-continuity.md) | 🟡 **P1** | Snapshot at session end; read it first next time — no cold-start rescans |
+| 13 | [Goal anchoring](rules/13-goal-anchoring.md) | 🟡 **P1** | Write "goal + checkable criteria" as an anchor; direction changes must be declared |
 
 <sup>\*</sup> When docs are the main deliverable, treat rule 11 as **P0**. Cheat-sheets may skip tone clauses — see that rule for details.
 
@@ -150,6 +153,7 @@ Tune by project stage — do not enable everything forever.
 | **CLI with no UI** | Skip `10` |
 | **Offline personal scripts** | Skip `09` if you want |
 | **Docs-heavy work** | Promote `11` to P0; use its template |
+| **Long multi-session tasks** | Keep `12` + `13` on: goal anchor lives in STATE.md, so every new session resets drift once |
 
 <details>
 <summary><b>Multi-agent note</b></summary>
@@ -211,7 +215,8 @@ Agent Rules/
 │   ├── 09-安全底线.md                🟢 P2
 │   ├── 10-前端约束.md                🟢 P2
 │   ├── 11-文档写作.md                🟡 P1
-│   └── 12-会话连续性.md              🟡 P1
+│   ├── 12-会话连续性.md              🟡 P1
+│   └── 13-目标锚定.md                🟡 P1
 │
 └── docs/
     ├── AGENTS.md                     ← Chinese prompt pack (default)

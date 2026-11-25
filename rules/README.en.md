@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | **English**
 
-This folder splits AI coding behavior into **12** independent rules. Each page covers: why → when → copy-paste prompt → violation signals → how to tune. This hub covers navigation, usage strategy, the combined prompt pack, and hard permissions.
+This folder splits AI coding behavior into **13** independent rules. Each page covers: why → when → copy-paste prompt → violation signals → how to tune. This hub covers navigation, usage strategy, the combined prompt pack, and hard permissions.
 
 ## Rule index
 
@@ -20,6 +20,7 @@ This folder splits AI coding behavior into **12** independent rules. Each page c
 | [10-frontend-constraints.md](10-frontend-constraints.md) | 🟢 P2 | UI | Existing design system; no freestyle kits |
 | [11-documentation-writing.md](11-documentation-writing.md) | 🟡 P1* | Docs | Write for humans who were not in the room |
 | [12-session-continuity.md](12-session-continuity.md) | 🟡 P1 | Session handoff | Snapshot before session end; read it first next time — no cold-start rescans |
+| [13-goal-anchoring.md](13-goal-anchoring.md) | 🟡 P1 | Goal drift | Write "one-sentence goal + checkable criteria" as an anchor; every direction change must be declared against it |
 
 \* Rule 11 is P1 day-to-day; promote to **P0** when docs are the main deliverable. Cheat-sheets may skip tone clauses — see that page.
 
@@ -38,6 +39,8 @@ This folder splits AI coding behavior into **12** independent rules. Each page c
 **Doc tasks**: the 【Documentation writing】 block in the pack is complete; for a single doc job you can also use the template at the end of rule 11.
 
 **Long-running projects**: enable rule 12 (session continuity) — keep STATE.md at the repo root, and put long-lived facts (directory roles, build commands) in the AGENTS.md project map. STATE.md is exempt from rule 11's governance clauses, so the two compose cleanly.
+
+**Long multi-session tasks**: add rule 13 (goal anchoring) on top of rule 12 — write the "one-sentence goal + completion criteria" into STATE.md's goal anchor section so it survives across sessions; every new session automatically resets goal drift once, and direction changes must be declared against the anchor (correction vs creep).
 
 ## Hard permission layer
 
@@ -139,4 +142,15 @@ prefer existing style variables.
 3. Long-lived facts (build commands, directory roles, dependency versions) go in the AGENTS.md
    project-map section; STATE.md is a working file, exempt from [Documentation writing]
    governance, but never an operations diary.
+
+[Goal anchoring]
+1. At task start, write the goal in one sentence plus 3–5 checkable completion criteria;
+   for medium/large or multi-session tasks, put the anchor into STATE.md's goal anchor section.
+2. Before any direction change (requirement change, plan swap, feature add), declare against
+   the anchor whether it is a "correction" or "creep"; creep requires my confirmation first.
+3. To lower the bar due to technical difficulty, report first: which criterion would be dropped,
+   why it cannot be met, and the alternative; do not modify criteria without confirmation.
+4. After each milestone, re-read the anchor and report deviations against actual output.
+5. When resuming in a new session, read the goal anchor in STATE.md before working;
+   continuing from memory counts as a violation.
 ```

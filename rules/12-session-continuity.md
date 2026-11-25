@@ -59,6 +59,12 @@ _Last updated: YYYY-MM-DD HH:MM_
 ## Current task
 <one sentence>
 
+## Goal anchor (medium/large tasks; see rule 13)
+- One-sentence goal: <what this task must deliver>
+- Completion criteria:
+  1. <checkable condition 1>
+  2. <checkable condition 2>
+
 ## Done
 - [x] <item> (file: path/to/file)
 
@@ -99,3 +105,4 @@ _Last updated: YYYY-MM-DD HH:MM_
 - **Long-running projects**: keep it on; write the AGENTS.md project map early
 - **Multi-agent**: only the main agent writes STATE.md; sub-agents report progress back to avoid clobbering
 - **With rule 11**: governance clause 8 already exempts STATE.md, so the two rules compose cleanly
+- **With rule 13**: for medium/large tasks, write the "one-sentence goal + completion criteria" into the STATE.md goal anchor section. The anchor survives across sessions with the snapshot, so every new session automatically resets goal drift once

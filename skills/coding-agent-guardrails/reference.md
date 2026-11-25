@@ -4,7 +4,7 @@ Companion to [SKILL.md](SKILL.md). Read this when installing, tuning, or wiring 
 
 ## Why these rules exist
 
-Most AI coding failures are control failures, not model failures: drive-by refactors, invented “tests passed,” deletes without asking, silent dependency installs. These 12 constraints turn those modes into enforceable habits.
+Most AI coding failures are control failures, not model failures: drive-by refactors, invented “tests passed,” deletes without asking, silent dependency installs. These 13 constraints turn those modes into enforceable habits.
 
 Works with Cursor, Claude Code, Copilot, and any agent that supports `AGENTS.md` / system prompts / skills.
 
@@ -24,8 +24,42 @@ Works with Cursor, Claude Code, Copilot, and any agent that supports `AGENTS.md`
 | 10 | Frontend constraints | P2 | Tokens and existing libraries only |
 | 11 | Documentation writing | P1* | Full sentences, what+why, current state only |
 | 12 | Session continuity | P1 | Read STATE.md first next session; write it back before session end |
+| 13 | Goal anchoring | P1 | Goal + checkable criteria as anchor; direction changes declared, never silent |
 
 \* Promote to P0 when docs are the main deliverable.
+
+## STATE.md template
+
+Working snapshot kept at the repo root (rule 12). The goal anchor section (rule 13) is filled for medium/large tasks.
+
+```markdown
+# STATE.md — project state snapshot
+_Last updated: YYYY-MM-DD HH:MM_
+
+## Current task
+<one sentence>
+
+## Goal anchor (medium/large tasks)
+- One-sentence goal: <what this task must deliver>
+- Completion criteria:
+  1. <checkable condition>
+  2. <checkable condition>
+
+## Done
+- [x] <item> (file: path/to/file)
+
+## In progress
+- [ ] <item> (progress: <exact step>, file: path/to/file)
+
+## Blocked / open
+- <problem> (reason: <what is stuck>)
+
+## Next steps
+1. <executable action: which file / which command>
+
+## Key decisions
+- YYYY-MM-DD <decision> (reason: <why>)
+```
 
 ## Combine by stage
 
@@ -75,6 +109,7 @@ Paste real agent quotes into your project notes when a rule fails:
 | Frontend | Freestyle colors; swapped UI library |
 | Docs | Telegram fragments; AI edit diaries; unconfirmed phase plans |
 | Session | Heavy repo rescan at session open; stale STATE.md at wrap-up; "keep improving" as next step |
+| Goal anchor | Deliverable drifted from the original ask; bar lowered without reporting why; swapped requirements never declared |
 
 ## Install paths
 
