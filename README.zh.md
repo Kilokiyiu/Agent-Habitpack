@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/img/logo.jpg" width="120" height="120" alt="Agent Rules — 让 Agent 按你的习惯工作" />
+<img src="assets/agensi-skill-icon-habits.jpg" width="120" height="120" alt="Agent Rules — 让 Agent 按你的习惯工作" />
 
 # Agent Rules
 
@@ -183,8 +183,8 @@ Agent Rules/
 ├── rules/                 ← 13 条双语规则
 ├── docs/
 │   ├── AGENTS.en.md       ← 英文提示词（仓库主推）
-│   ├── AGENTS.md          ← 中文提示词
-│   └── img/logo.jpg
+│   └── AGENTS.md          ← 中文提示词
+├── assets/agensi-skill-icon-habits.jpg
 └── skills/coding-agent-guardrails/
 ```
 

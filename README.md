@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/img/logo.jpg" width="120" height="120" alt="Agent Rules — make the agent follow your habits" />
+<img src="assets/agensi-skill-icon-habits.jpg" width="120" height="120" alt="Agent Rules — make the agent follow your habits" />
 
 # Agent Rules
 
@@ -199,8 +199,8 @@ Agent Rules/
 ├── rules/                 ← 13 bilingual rule pages + hubs
 ├── docs/
 │   ├── AGENTS.en.md       ← English prompt pack (preferred)
-│   ├── AGENTS.md          ← 简体中文 prompt pack
-│   └── img/logo.jpg
+│   └── AGENTS.md          ← 简体中文 prompt pack
+├── assets/agensi-skill-icon-habits.jpg
 └── skills/coding-agent-guardrails/   ← Cursor Skill + Agensi package
 ```
 

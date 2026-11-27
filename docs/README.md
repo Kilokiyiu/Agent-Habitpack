@@ -6,8 +6,8 @@
 |------|---------|
 | [AGENTS.en.md](AGENTS.en.md) | Combined prompt pack (English, preferred) — copy into your project |
 | [AGENTS.md](AGENTS.md) | Combined prompt pack (简体中文) |
-| [img/logo.jpg](img/logo.jpg) | Project / Agensi logo |
 | [汇总.md](汇总.md) | Chinese docs pointer → `rules/README.md` |
+| [`../assets/agensi-skill-icon-habits.jpg`](../assets/agensi-skill-icon-habits.jpg) | Project / Agensi logo |
 | [Skill package](../skills/coding-agent-guardrails/) | Cursor Skill (`SKILL.md` + prompts + reference) |
 
 Rules hubs: [`../rules/README.en.md`](../rules/README.en.md) (English) · [`../rules/README.md`](../rules/README.md) (简体中文)
