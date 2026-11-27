@@ -24,13 +24,13 @@ This folder splits AI coding behavior into **13** independent rules. Each page c
 
 \* Rule 11 is P1 day-to-day; promote to **P0** when docs are the main deliverable. Cheat-sheets may skip tone clauses — see that page.
 
-简体中文 is the default language for this repo. Chinese filenames (e.g. `01-范围控制.md`) are the primary rule pages; English filenames are the counterparts.
+**English is the default** for the repo landing page ([README.md](../README.md)). Rule pages stay bilingual: English filenames (e.g. `01-scope-control.md`) are linked from the English hub; Chinese filenames (e.g. `01-范围控制.md`) are the 简体中文 counterparts ([README.zh.md](../README.zh.md)).
 
 ## Usage strategy
 
 **Small daily tasks**: paste P0 trio (01/02/03) + one or two situational rules (UI → 10, bug → 06).
 
-**Project config (`CLAUDE.md` / `AGENTS.md`)**: paste the combined pack below (or copy [docs/AGENTS.en.md](../docs/AGENTS.en.md); Chinese default: [docs/AGENTS.md](../docs/AGENTS.md)).
+**Project config (`CLAUDE.md` / `AGENTS.md`)**: paste the combined pack below (prefer [docs/AGENTS.en.md](../docs/AGENTS.en.md); 简体中文: [docs/AGENTS.md](../docs/AGENTS.md)).
 
 **Multi-agent**: 01 + 03 + hard permissions at the end are mandatory — agents stepping on each other is the top failure mode.
 

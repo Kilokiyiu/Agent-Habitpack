@@ -1,4 +1,4 @@
-**简体中文** | [English](AGENTS.en.md)
+[English](AGENTS.en.md)（仓库主推） | **简体中文**
 
 复制到项目的 `AGENTS.md` / `CLAUDE.md` / `.cursor/rules/` 即可。
 

@@ -1,241 +1,225 @@
 <div align="center">
 
+<img src="docs/img/logo.jpg" width="120" height="120" alt="Agent Rules — make the agent follow your habits" />
+
 # Agent Rules
 
-**简体中文** | [English](README.en.md)
+**English** | [简体中文](README.zh.md)
 
-**让 Agent 真正懂你的习惯**
+### Make your agent follow your habits
 
-<br/>
-
-![Rules](https://img.shields.io/badge/规则-13_维-0F172A?style=flat-square)
-![P0](https://img.shields.io/badge/P0-始终开启-DC2626?style=flat-square)
-![P1](https://img.shields.io/badge/P1-正式项目-D97706?style=flat-square)
-![P2](https://img.shields.io/badge/P2-按需选用-16A34A?style=flat-square)
-![Copy-paste](https://img.shields.io/badge/用法-复制即用-2563EB?style=flat-square)
+Copy-paste constraints for Cursor, Claude Code, and any agent that reads `AGENTS.md` / system prompts.
 
 <br/>
 
-[总入口](rules/README.md) · [一键提示词](docs/AGENTS.md) · [文档写作](rules/11-文档写作.md)
+[![Rules](https://img.shields.io/badge/rules-13_dimensions-0F172A?style=flat-square)](#3-rule-index)
+[![P0](https://img.shields.io/badge/P0-always_on-DC2626?style=flat-square)](#3-rule-index)
+[![P1](https://img.shields.io/badge/P1-serious_projects-D97706?style=flat-square)](#3-rule-index)
+[![P2](https://img.shields.io/badge/P2-opt_in-16A34A?style=flat-square)](#3-rule-index)
+[![License](https://img.shields.io/badge/license-MIT-2563EB?style=flat-square)](skills/coding-agent-guardrails/LICENSE)
+[![Agensi](https://img.shields.io/badge/Agensi-load_skill-111827?style=flat-square)](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent)
+
+<br/>
+
+[Rules hub](rules/README.en.md) · [Prompt pack](docs/AGENTS.en.md) · [Skill package](skills/coding-agent-guardrails/) · [Agensi listing](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent)
 
 </div>
 
 ---
 
-AI 辅助开发最常翻车的地方，往往不是 AI 能力不够，而是**你很多时候往往控制不住自己的 AI**——它可能会在背后重构你的架构、编造不存在的「已通过」案例、擅自删文件、悄悄装依赖。
+## Why this exists
 
-本仓库把这些行为拆成 **13 份可复制的约束**，让 AI 按照你的需求来实现你的目的
+Most AI coding failures are not weak models — they are **agents you cannot steer**. They refactor behind your back, invent “tests passed,” delete files without asking, or quietly add dependencies.
 
-适合 Cursor、Claude Code，以及其他支持 `AGENTS.md` / 系统提示词的 Agent。
+This repo turns those failure modes into **13 copy-paste constraints** so the agent does what you asked, the way you work.
 
----
-
-## 目录
-
-| | |
-|---|---|
-| 01 | [为什么需要约束](#1-为什么需要约束以及解决什么问题) |
-| 02 | [快速上手](#2-快速上手) |
-| — | [提示词总集](#提示词总集) |
-| 03 | [规则一览](#3-规则一览) |
-| 04 | [怎么组合使用](#4-怎么组合使用) |
-| 05 | [硬性权限层](#5-硬性权限层) |
-| 06 | [仓库结构](#6-仓库结构) |
-| 07 | [如何迭代](#7-如何迭代) |
+| Without rules | With Agent Rules |
+|---------------|------------------|
+| Scope creeps into “helpful” refactors | [01 · Scope](rules/01-scope-control.md) keeps edits on-task |
+| “Tests passed” with no run | [02 · Honesty](rules/02-honesty.md) requires real output |
+| Silent delete / force-push | [03 · Destructive ops](rules/03-destructive-ops.md) asks first |
+| Cold-start every new chat | [12 · Session](rules/12-session-continuity.md) + [13 · Goal](rules/13-goal-anchoring.md) |
 
 ---
 
-## 1. 为什么需要约束以及解决什么问题
+## Quick start
 
-| 常见事故 | 用哪条管 |
-|----------|----------|
-| 你让 AI 修一个 bug，可他却顺手重构了整个模块 | [01 · 范围控制](rules/01-范围控制.md) |
-| 他告诉你「已测试通过」—— 实际上他可能连测试都没测试过 | [02 · 诚实性](rules/02-诚实性.md) |
-| 没经过你的确认就删文件 / force push | [03 · 破坏性操作](rules/03-破坏性操作.md) |
-| 不问就擅自装新包、换新框架 | [04 · 依赖管理](rules/04-依赖管理.md) |
-| 方向错了很晚才发现，有一堆工作需要返工 | [05 · 计划先行](rules/05-计划先行.md) |
-| 删测试让结果「变绿」 | [06 · 测试验证](rules/06-测试验证.md) |
-| 新代码一看就是另一套新风格 | [07 · 风格一致性](rules/07-风格一致性.md) |
-| 擅自 commit 写 `update` | [08 · git 规范](rules/08-git规范.md) |
-| 不小心将密钥写进源码、SQL 字符串拼接 | [09 · 安全底线](rules/09-安全底线.md) |
-| 加个按钮，结果顺手改了全站配色 | [10 · 前端约束](rules/10-前端约束.md) |
-| 文档全是电报体，人类读不懂 | [11 · 文档写作](rules/11-文档写作.md) |
-| 每次新会话 AI 都要重新摸一遍项目，又慢又费 token | [12 · 会话连续性](rules/12-会话连续性.md) |
-| 干到一半目标偷偷变了，AI 交付的和最初要求的对不上 | [13 · 目标锚定](rules/13-目标锚定.md) |
+<table>
+<tr>
+<td width="50%" valign="top">
 
-完整导航与总汇集版提示词 → **[rules/README.md](rules/README.md)**
+### A · Project-level (recommended)
 
----
-
-## 2. 快速上手
-
-### 方式 A · 项目级长期生效（推荐）
-
-把总汇集版提示词复制到任一项即可长期生效：
+Copy the English pack into any of:
 
 ```text
-CLAUDE.md
 AGENTS.md
+CLAUDE.md
 .cursor/rules/
 ```
 
-本仓库已带可直接复制的副本：
+File to copy: **[docs/AGENTS.en.md](docs/AGENTS.en.md)**  
+Chinese pack: [docs/AGENTS.md](docs/AGENTS.md)
 
-```text
-docs/AGENTS.md       ← 简体中文（默认）
-docs/AGENTS.en.md    ← English
-```
+</td>
+<td width="50%" valign="top">
 
-### 方式 B · 单次对话按需粘贴
+### B · Paste per chat
 
-日常小任务只贴 **P0 三条**（`01` / `02` / `03`），再按场景加一条：
+Small tasks → paste **P0 only** (`01`–`03`), then add one:
 
-```text
-改 UI       →    加  10 · 前端约束
-修 bug      →    加  06 · 测试验证
-写文档      →    用  11 · 文末提示词模板
-装新依赖    →    加  04 · 依赖管理
-中大型改动  →    加  05 · 计划先行
-跨会话续接  →    加  12 · 会话连续性
-长任务防漂移 →    加  13 · 目标锚定
-```
+| Task | Add |
+|------|-----|
+| UI | [10 · Frontend](rules/10-frontend-constraints.md) |
+| Bug | [06 · Tests](rules/06-test-verification.md) |
+| Docs | [11 · Docs](rules/11-documentation-writing.md) |
+| Big change | [05 · Plan](rules/05-plan-first.md) |
+| Multi-session | [12](rules/12-session-continuity.md) + [13](rules/13-goal-anchoring.md) |
 
-### 提示词总集
+</td>
+</tr>
+</table>
 
-需要一次性复制全部约束时，打开总汇集版：
+### Skill / marketplace
 
-→ **[rules/README.md · 总汇集版提示词](rules/README.md#总汇集版提示词直接使用)**  
-→ 一键复制：[docs/AGENTS.md](docs/AGENTS.md) · [docs/AGENTS.en.md](docs/AGENTS.en.md)
-
-### 技能包
-
-Cursor Skill 形式（`SKILL.md` + 提示词 + 参考）：→ **[skills/coding-agent-guardrails/](skills/coding-agent-guardrails/)**
-
-也可在 Agensi 一键加载：[Thirteen Constraints for a Coding Agent](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent)
+| Path | Use when |
+|------|----------|
+| [`skills/coding-agent-guardrails/`](skills/coding-agent-guardrails/) | Local Cursor Skill (`SKILL.md` + bilingual prompts) |
+| [Agensi · Thirteen Constraints](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent) | One-step load via Agensi MCP |
 
 ---
 
-## 3. 规则一览
+## Rule index
 
 ```text
-🔴 P0  始终开启          范围 · 诚实 · 破坏性操作
-🟡 P1  正式项目建议开启   依赖 · 计划 · 测试 · 风格 · 文档 · 会话 · 目标
-🟢 P2  按项目性质选用     git · 安全 · 前端
+🔴 P0   Always on                 Scope · Honesty · Destructive ops
+🟡 P1   Real projects             Deps · Plan · Tests · Style · Docs · Session · Goal
+🟢 P2   Opt in by project type    Git · Security · Frontend
 ```
 
-| # | 规则 | 优先级 | 一句话 |
-|:-:|------|:------:|--------|
-| 01 | [范围控制](rules/01-范围控制.md) | 🔴 **P0** | 只做交代的事，不做它觉得「顺便该做」的事 |
-| 02 | [诚实性](rules/02-诚实性.md) | 🔴 **P0** | 区分「我知道的」和「我猜的」，只告诉你真实的结果 |
-| 03 | [破坏性操作](rules/03-破坏性操作.md) | 🔴 **P0** | 删文件、重置、清数据：先输出清单 → 得到确认 → 执行 |
-| 04 | [依赖管理](rules/04-依赖管理.md) | 🟡 **P1** | 装任何新包之前，先说清理由并征得同意 |
-| 05 | [计划先行](rules/05-计划先行.md) | 🟡 **P1** | 中大型改动先出方案，经过你的确认后才执行 |
-| 06 | [测试验证](rules/06-测试验证.md) | 🟡 **P1** | 改了就要验证；严格执行测试流程 |
-| 07 | [风格一致性](rules/07-风格一致性.md) | 🟡 **P1** | 让新代码按照你喜欢的风格实现 |
-| 08 | [git 规范](rules/08-git规范.md) | 🟢 **P2** | 提交必须经过你的确认；内容干净，说明写清改了什么、为什么 |
-| 09 | [安全底线](rules/09-安全底线.md) | 🟢 **P2** | 密钥不进源码 · 输入必校验 · SQL 必参数化 |
-| 10 | [前端约束](rules/10-前端约束.md) | 🟢 **P2** | 以当前设计体系与组件库为中心，不擅自改设计、换框架 |
-| 11 | [文档写作](rules/11-文档写作.md) | 🟡 **P1\*** | 写适合人看，人能读懂的文档 |
-| 12 | [会话连续性](rules/12-会话连续性.md) | 🟡 **P1** | 会话结束写快照、下次先读快照，告别冷启动全库重扫 |
-| 13 | [目标锚定](rules/13-目标锚定.md) | 🟡 **P1** | 任务开始写「一句话目标+可检验判据」作锚点，方向变化须对照声明 |
+| # | Rule | Pri | One-liner |
+|:-:|------|:---:|-----------|
+| 01 | [Scope control](rules/01-scope-control.md) | 🔴 | Only what you asked — not “also worth doing” |
+| 02 | [Honesty](rules/02-honesty.md) | 🔴 | Separate know vs guess; report real outcomes |
+| 03 | [Destructive ops](rules/03-destructive-ops.md) | 🔴 | Delete / reset / wipe: list → confirm → act |
+| 04 | [Dependency management](rules/04-dependency-management.md) | 🟡 | Reason + your OK before any new package |
+| 05 | [Plan first](rules/05-plan-first.md) | 🟡 | Medium/large work: plan, then execute |
+| 06 | [Test verification](rules/06-test-verification.md) | 🟡 | Real verification; no fake greens |
+| 07 | [Style consistency](rules/07-style-consistency.md) | 🟡 | Match *your* repo style |
+| 08 | [Git hygiene](rules/08-git-hygiene.md) | 🟢 | Commits only with your OK |
+| 09 | [Security floor](rules/09-security-floor.md) | 🟢 | No secrets in source · validate · parameterized SQL |
+| 10 | [Frontend constraints](rules/10-frontend-constraints.md) | 🟢 | Existing design system only |
+| 11 | [Documentation writing](rules/11-documentation-writing.md) | 🟡\* | Docs humans can read |
+| 12 | [Session continuity](rules/12-session-continuity.md) | 🟡 | Snapshot → next session reads it first |
+| 13 | [Goal anchoring](rules/13-goal-anchoring.md) | 🟡 | Goal + checkable criteria; declare drift |
 
-<sup>\*</sup> 当文档本身就是主要产出时，建议把 11 号按 **P0** 优先级对待。速查表可豁免文风条款，详见 11 号正文。
+<sup>\*</sup> Promote rule 11 to **P0** when docs are the main deliverable.
 
----
-
-## 4. 怎么组合使用
-
-按项目阶段调节松紧，而不是一次全开、永远不变。
-
-| 场景 | 怎么调 |
-|------|--------|
-| **开发早期(原型期)** | 可暂时关闭 `05`，换试错速度；依赖确认可放宽 |
-| **重构 / 接近成型** | `05` 必开；范围与风格从严 |
-| **多代理协作** | `01` + `03` + [权限配置](#5-硬性权限层) 是刚需 |
-| **无前端的 CLI** | 可省略 `10` |
-| **纯离线个人脚本** | 可省略 `09` |
-| **文档密集型项目** | `11` 升为最高优先级 P0；套用 11 号模板 |
-| **长周期多会话任务** | `12` + `13` 一起开：目标锚点写进 STATE.md，重开会话自动重置漂移 |
+Full failure → rule map: see [§ Why](#why-this-exists) expanded in [rules/README.en.md](rules/README.en.md).
 
 <details>
-<summary><b>多代理协作特别提醒</b></summary>
+<summary><b>All 13 failure modes (click)</b></summary>
 
 <br/>
 
-子代理各自为政、互相踩脚，是多代理模式最大的事故来源。至少同时启用：
-
-1. [01 · 范围控制](rules/01-范围控制.md) — 防止越界改文件  
-2. [03 · 破坏性操作](rules/03-破坏性操作.md) — 防止不可逆动作  
-3. 下方硬性权限 — 子代理不得直写文档库 / `.git/`
+| Failure | Rule |
+|---------|------|
+| Bug fix turns into a module rewrite | [01 · Scope](rules/01-scope-control.md) |
+| “Tests passed” with no run | [02 · Honesty](rules/02-honesty.md) |
+| Deletes / force-push without OK | [03 · Destructive](rules/03-destructive-ops.md) |
+| Installs packages unasked | [04 · Deps](rules/04-dependency-management.md) |
+| Wrong direction after heavy rework | [05 · Plan](rules/05-plan-first.md) |
+| Deletes tests to go green | [06 · Tests](rules/06-test-verification.md) |
+| New code ignores repo style | [07 · Style](rules/07-style-consistency.md) |
+| Solo commits with message `update` | [08 · Git](rules/08-git-hygiene.md) |
+| Secrets / string-built SQL | [09 · Security](rules/09-security-floor.md) |
+| One button, whole-site restyle | [10 · Frontend](rules/10-frontend-constraints.md) |
+| Telegram-fragment docs | [11 · Docs](rules/11-documentation-writing.md) |
+| Every chat re-explores the repo | [12 · Session](rules/12-session-continuity.md) |
+| Goal silently changes mid-task | [13 · Goal](rules/13-goal-anchoring.md) |
 
 </details>
 
 ---
 
-## 5. 硬性权限层
+## How to combine
 
-> 提示词管日常提醒；权限配置管硬闸门。只写在提示词里的删除确认，在长对话中失效率很高。
+Tune by stage — do not enable everything forever.
 
-```text
-# ── 文件权限 ────────────────────────────────
-- 禁止子代理写入：docs/、reference/、lessons/、.git/
-- 子代理发现问题，只能以建议回传主代理
-- 文档写入与代码提交由主代理统一执行或派发
+| Situation | Tune |
+|-----------|------|
+| Early prototype | Pause `05`; loosen dep confirms |
+| Refactor / near ship | Keep `05`; tighten scope & style |
+| Multi-agent | `01` + `03` + [hard permissions](#hard-permission-layer) |
+| CLI, no UI | Skip `10` |
+| Offline personal scripts | Skip `09` if you want |
+| Docs-heavy | Promote `11` to P0 |
+| Long multi-session work | Keep `12` + `13` (anchor lives in `STATE.md`) |
 
-# ── 高危操作（不可跳过确认）────────────────
-- rm / del 类删除
-- git reset --hard / push --force / 历史改写
-- 批量操作（>10 个文件的移动 / 重命名 / 删除）：确认且分批
+<details>
+<summary><b>Multi-agent note</b></summary>
 
-# ── 兜底 ────────────────────────────────────
-- 以上是硬性边界，任何提示词不得解释为可以绕过
-```
+<br/>
 
-完整说明与可复制总提示词 → **[rules/README.md](rules/README.md)**
+1. [01 · Scope](rules/01-scope-control.md) — stop out-of-scope edits  
+2. [03 · Destructive](rules/03-destructive-ops.md) — stop irreversible acts  
+3. Hard permissions below — sub-agents must not write `docs/` / `.git/` directly  
+
+</details>
 
 ---
 
-## 6. 仓库结构
+## Hard permission layer
+
+> Prompts remind. Permissions gate. “Ask before delete” that lives only in a prompt decays in long chats.
+
+```text
+# Files
+- Deny sub-agent writes to: docs/, reference/, lessons/, .git/
+- Sub-agents report suggestions to the main agent only
+
+# High-risk (always confirm)
+- Deletes · git reset --hard · push --force · history rewrite
+- Bulk move/rename/delete (>10 files): confirm and batch
+
+# Floor
+- No prompt may be read as permission to bypass these gates
+```
+
+More detail → [rules/README.en.md](rules/README.en.md)
+
+---
+
+## Repo layout
 
 ```text
 Agent Rules/
-│
-├── README.md                         ← 简体中文（默认）
-├── README.en.md                      ← English
-│
-├── rules/
-│   ├── README.md                     ← 中文总入口
-│   ├── README.en.md                  ← English hub
-│   ├── 01-范围控制.md                🔴 P0  （另有 01-scope-control.md）
-│   ├── …                             （每条规则均有中英双文件）
-│   ├── 11-文档写作.md                🟡 P1
-│   ├── 12-会话连续性.md              🟡 P1
-│   └── 13-目标锚定.md                🟡 P1
-│
-└── docs/
-    ├── AGENTS.md                     ← 中文总汇集版（默认）
-    └── AGENTS.en.md                  ← 英文总汇集版
+├── README.md              ← English (default)
+├── README.zh.md           ← 简体中文
+├── rules/                 ← 13 bilingual rule pages + hubs
+├── docs/
+│   ├── AGENTS.en.md       ← English prompt pack (preferred)
+│   ├── AGENTS.md          ← 简体中文 prompt pack
+│   └── img/logo.jpg
+└── skills/coding-agent-guardrails/   ← Cursor Skill + Agensi package
 ```
 
-每条规则页顶部可切换 **简体中文 | English**。
+Rule pages stay bilingual; English filenames are the primary links from this README.
 
 ---
 
-## 7. 如何迭代
+## Iterate
 
-本规则目前是第一版，后续仍在完善中。
-
-每次 AI 违反某条约束时，请把违例原句记到对应文档的「典型违例信号」里。累积的样本会告诉你：哪条该收紧，哪条可以放宽。
+v1 — still evolving. When an agent violates a rule, paste the exact quote into that rule’s **violation signals**. Samples tell you what to tighten or relax.
 
 ---
 
 <div align="center">
 
-欢迎用 Issue / PR 补充违例样本、松紧建议，或其他 Agent 工具的适配片段。  
-新建 Issue 时可直接选 **「违例样本」** 或 **「规则改进建议」** 模板。
+Issues / PRs welcome — use **Violation sample** or **Rule improvement** templates.
 
 <br/>
 
-**[开始阅读 → rules/README.md](rules/README.md)** · **[English](README.en.md)**
+**[Start → rules/README.en.md](rules/README.en.md)** · **[简体中文](README.zh.md)** · **[Agensi](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent)**
 
 </div>

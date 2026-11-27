@@ -1,12 +1,15 @@
-# 文档
+# Docs
 
-**简体中文** · [English](../README.en.md)
+**English** · [简体中文](../README.zh.md)
 
-| 文件 | 用途 |
-|------|------|
-| [AGENTS.md](AGENTS.md) | 总汇集版提示词（简体中文，默认）— 复制到你的项目 |
-| [AGENTS.en.md](AGENTS.en.md) | 总汇集版提示词（English） |
-| [汇总.md](汇总.md) | 中文文档入口（指向 `rules/README.md`） |
-| [技能包](../skills/coding-agent-guardrails/) | Cursor Skill（`SKILL.md` + 提示词 + 参考） |
+| File | Purpose |
+|------|---------|
+| [AGENTS.en.md](AGENTS.en.md) | Combined prompt pack (English, preferred) — copy into your project |
+| [AGENTS.md](AGENTS.md) | Combined prompt pack (简体中文) |
+| [img/logo.jpg](img/logo.jpg) | Project / Agensi logo |
+| [汇总.md](汇总.md) | Chinese docs pointer → `rules/README.md` |
+| [Skill package](../skills/coding-agent-guardrails/) | Cursor Skill (`SKILL.md` + prompts + reference) |
 
-规则页（双语）：[`../rules/README.md`](../rules/README.md)（中文总览）· [`../rules/README.en.md`](../rules/README.en.md)（English hub）
+Rules hubs: [`../rules/README.en.md`](../rules/README.en.md) (English) · [`../rules/README.md`](../rules/README.md) (简体中文)
+
+Repo home: [`../README.md`](../README.md)

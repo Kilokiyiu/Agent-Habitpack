@@ -1,4 +1,4 @@
-[简体中文](AGENTS.md) | **English**
+**English** (preferred) | [简体中文](AGENTS.md)
 
 Copy this block into your project's `AGENTS.md`, `CLAUDE.md`, or `.cursor/rules/`.
 
