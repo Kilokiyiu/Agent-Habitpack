@@ -111,6 +111,8 @@ Long task drift  →  add  13 · Goal anchoring
 
 Cursor Skill form (`SKILL.md` + prompts + reference): → **[skills/coding-agent-guardrails/](skills/coding-agent-guardrails/)**
 
+Or load it on Agensi in one step: [Thirteen Constraints for a Coding Agent](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent)
+
 ---
 
 ## 3. Rule index

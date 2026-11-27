@@ -111,6 +111,8 @@ docs/AGENTS.en.md    ← English
 
 Cursor Skill 形式（`SKILL.md` + 提示词 + 参考）：→ **[skills/coding-agent-guardrails/](skills/coding-agent-guardrails/)**
 
+也可在 Agensi 一键加载：[Thirteen Constraints for a Coding Agent](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent)
+
 ---
 
 ## 3. 规则一览
