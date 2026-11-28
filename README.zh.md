@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/agensi-skill-icon-habits.jpg" width="120" height="120" alt="Agent Rules — 让 Agent 按你的习惯工作" />
+<img src="assets/agensi-skill-icon-habits.jpg" width="120" height="120" alt="Agent Habitpack — 让 Agent 按你的习惯工作" />
 
-# Agent Rules
+# Agent Habitpack
 
 [English](README.md) | **简体中文**
 
@@ -20,7 +20,7 @@
 
 <br/>
 
-[规则总入口](rules/README.md) · [提示词](docs/AGENTS.md) · [技能包](skills/coding-agent-guardrails/) · [Agensi](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent)
+[规则总入口](rules/README.md) · [提示词](docs/AGENTS.md) · [技能包](skills/agent-habitpack/) · [Agensi](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent)
 
 </div>
 
@@ -32,7 +32,7 @@ AI 开发最常翻车的往往不是模型不够强，而是**你控制不住自
 
 本仓库把这些行为拆成 **13 份可复制约束**，让 AI 按你的习惯做事。
 
-| 没有约束时 | 用 Agent Rules |
+| 没有约束时 | 用 Agent Habitpack |
 |------------|----------------|
 | 「顺便」重构半个模块 | [01 · 范围控制](rules/01-范围控制.md) |
 | 「已测试」却没跑过 | [02 · 诚实性](rules/02-诚实性.md) |
@@ -83,8 +83,8 @@ CLAUDE.md
 
 | 路径 | 场景 |
 |------|------|
-| [`skills/coding-agent-guardrails/`](skills/coding-agent-guardrails/) | 本地 Cursor Skill |
-| [Agensi · Thirteen Constraints](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent) | 经 Agensi MCP 一键加载 |
+| [`skills/agent-habitpack/`](skills/agent-habitpack/) | 本地 Cursor Skill |
+| [Agensi · Agent Habitpack](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent) | 经 Agensi MCP 一键加载 |
 
 ---
 
@@ -176,7 +176,7 @@ CLAUDE.md
 ### 提示词与 hooks 配对
 
 灾难级 git 命令的第二道闸：把
-[`skills/coding-agent-guardrails/hooks/`](skills/coding-agent-guardrails/hooks/)
+[`skills/agent-habitpack/hooks/`](skills/agent-habitpack/hooks/)
 里的示例拷到 Claude Code（`PreToolUse`）或 Cursor（`beforeShellExecution`）。
 仅安装 skill **不会**自动启用这些 hook。
 
@@ -185,7 +185,7 @@ CLAUDE.md
 ## 仓库结构
 
 ```text
-Agent Rules/
+Agent Habitpack/
 ├── README.md              ← English（默认）
 ├── README.zh.md           ← 简体中文（本页）
 ├── rules/                 ← 13 条双语规则
@@ -193,7 +193,7 @@ Agent Rules/
 │   ├── AGENTS.en.md       ← 英文提示词（仓库主推）
 │   └── AGENTS.md          ← 中文提示词
 ├── assets/agensi-skill-icon-habits.jpg
-└── skills/coding-agent-guardrails/
+└── skills/agent-habitpack/
     └── hooks/             ← 可选硬闸示例脚本
 ```
 
@@ -201,7 +201,7 @@ Agent Rules/
 
 ## 如何迭代
 
-技能包当前版本 **1.1**（见 [`skills/coding-agent-guardrails/CHANGELOG.md`](skills/coding-agent-guardrails/CHANGELOG.md)）。AI 违例时，把原句记到对应文档的「典型违例信号」里。
+技能包当前版本 **1.1**（见 [`skills/agent-habitpack/CHANGELOG.md`](skills/agent-habitpack/CHANGELOG.md)）。AI 违例时，把原句记到对应文档的「典型违例信号」里。
 
 ---
 

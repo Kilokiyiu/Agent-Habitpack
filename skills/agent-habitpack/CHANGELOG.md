@@ -2,6 +2,8 @@
 
 ## 1.1
 
+Product rename: **Agent Habitpack** (skill id `agent-habitpack`; GitHub `Kilokiyiu/Agent-Habitpack`). Former name: Agent Rules / `coding-agent-guardrails`.
+
 Harder P0 compliance and optional hard gates.
 
 - Scope: declare the expected file list before the first edit; finish with what changed, files, verification, and leftovers.

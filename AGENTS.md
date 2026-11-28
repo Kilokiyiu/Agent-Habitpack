@@ -1,4 +1,4 @@
-# Agent Rules — project agent config
+# Agent Habitpack — project agent config
 
 English preferred for this repo. Chinese pack: [docs/AGENTS.md](docs/AGENTS.md). Full hub: [rules/README.en.md](rules/README.en.md).
 
@@ -104,10 +104,10 @@ prefer existing style variables.
 - Directory roles:
   - `rules/` — 13 bilingual rule pages + hubs (`README.md` 简体中文, `README.en.md` English)
   - `docs/` — combined prompt packs (`AGENTS.en.md` preferred, `AGENTS.md` 简体中文)
-  - `skills/coding-agent-guardrails/` — Cursor Skill / Agensi package (optional hard gates in `hooks/`)
+  - `skills/agent-habitpack/` — Cursor Skill / Agensi package (optional hard gates in `hooks/`)
   - `assets/` — branding (e.g. `agensi-skill-icon-habits.jpg`)
 - Landing docs: `README.md` (English default), `README.zh.md` (简体中文)
 - No app build/test toolchain — this is a documentation + skill repo; verify by link/path checks and markdown review
 - State snapshot: `STATE.md` at repo root (gitignored; update before every session ends)
 - Agensi listing: https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent
-- GitHub: https://github.com/Kilokiyiu/Agent-Rules
+- GitHub: https://github.com/Kilokiyiu/Agent-Habitpack

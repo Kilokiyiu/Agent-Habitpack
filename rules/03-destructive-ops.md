@@ -51,6 +51,6 @@ work around the same intent in another form — tell the user and wait.
 ```
 
 Optional copy-paste hook scripts for Claude Code and Cursor live in
-[skills/coding-agent-guardrails/hooks/](../skills/coding-agent-guardrails/hooks/).
+[skills/agent-habitpack/hooks/](../skills/agent-habitpack/hooks/).
 Block only catastrophic patterns there; keep recoverable confirms in prompts so
 users do not disable the guard.

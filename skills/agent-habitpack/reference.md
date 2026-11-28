@@ -1,4 +1,4 @@
-# Coding Agent Guardrails — Reference
+# Agent Habitpack — Reference
 
 Companion to [SKILL.md](SKILL.md). Read this when installing, tuning, or wiring hard permissions.
 
@@ -146,7 +146,7 @@ Paste real agent quotes into your project notes when a rule fails:
 
 | Target | Action |
 |--------|--------|
-| Skill install | Keep this folder as `coding-agent-guardrails/` with `SKILL.md` |
+| Skill install | Keep this folder as `agent-habitpack/` with `SKILL.md` |
 | Project prompts (中文) | Copy [prompts.zh.md](prompts.zh.md) → `AGENTS.md` / `CLAUDE.md` / `.cursor/rules/` |
 | Project prompts (English) | Copy [prompts.en.md](prompts.en.md) → same destinations |
 | Chat paste | Paste P0 from SKILL.md; add scenario rows from Quick scenario add-ons |

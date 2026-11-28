@@ -65,7 +65,7 @@
 - hook 拦住命令后：告知用户，不得换形式重试或绕过
 ```
 
-可选 hook 示例：[../skills/coding-agent-guardrails/hooks/](../skills/coding-agent-guardrails/hooks/)。
+可选 hook 示例：[../skills/agent-habitpack/hooks/](../skills/agent-habitpack/hooks/)。
 
 ## 总汇集版提示词（直接使用）
 

@@ -42,4 +42,4 @@ Always, for every development task.
 
 ## Hard gate pairing
 
-Prompts alone do not stop out-of-scope edits. For a second gate, declare in-scope paths for the task and use tool hooks or permissions that block writes outside those paths (see the skill [hooks/](../skills/coding-agent-guardrails/hooks/) examples and [reference.md](../skills/coding-agent-guardrails/reference.md)).
+Prompts alone do not stop out-of-scope edits. For a second gate, declare in-scope paths for the task and use tool hooks or permissions that block writes outside those paths (see the skill [hooks/](../skills/agent-habitpack/hooks/) examples and [reference.md](../skills/agent-habitpack/reference.md)).

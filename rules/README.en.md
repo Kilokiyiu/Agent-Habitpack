@@ -65,7 +65,7 @@ Prompts are soft; agents forget in long context. Put the following in tool / age
 - If a hook blocks a command: tell the user; do not retry or work around
 ```
 
-Optional hook scripts: [../skills/coding-agent-guardrails/hooks/](../skills/coding-agent-guardrails/hooks/).
+Optional hook scripts: [../skills/agent-habitpack/hooks/](../skills/agent-habitpack/hooks/).
 
 ## Combined prompt pack (copy-paste)
 

@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/agensi-skill-icon-habits.jpg" width="120" height="120" alt="Agent Rules — make the agent follow your habits" />
+<img src="assets/agensi-skill-icon-habits.jpg" width="120" height="120" alt="Agent Habitpack — make the agent follow your habits" />
 
-# Agent Rules
+# Agent Habitpack
 
 **English** | [简体中文](README.zh.md)
 
@@ -16,12 +16,12 @@ Copy-paste constraints for Cursor, Claude Code, and any agent that reads `AGENTS
 [![P0](https://img.shields.io/badge/P0-always_on-DC2626?style=flat-square)](#3-rule-index)
 [![P1](https://img.shields.io/badge/P1-serious_projects-D97706?style=flat-square)](#3-rule-index)
 [![P2](https://img.shields.io/badge/P2-opt_in-16A34A?style=flat-square)](#3-rule-index)
-[![License](https://img.shields.io/badge/license-MIT-2563EB?style=flat-square)](skills/coding-agent-guardrails/LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-2563EB?style=flat-square)](skills/agent-habitpack/LICENSE)
 [![Agensi](https://img.shields.io/badge/Agensi-load_skill-111827?style=flat-square)](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent)
 
 <br/>
 
-[Rules hub](rules/README.en.md) · [Prompt pack](docs/AGENTS.en.md) · [Skill package](skills/coding-agent-guardrails/) · [Agensi listing](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent)
+[Rules hub](rules/README.en.md) · [Prompt pack](docs/AGENTS.en.md) · [Skill package](skills/agent-habitpack/) · [Agensi listing](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent)
 
 </div>
 
@@ -33,7 +33,7 @@ Most AI coding failures are not weak models — they are **agents you cannot ste
 
 This repo turns those failure modes into **13 copy-paste constraints** so the agent does what you asked, the way you work.
 
-| Without rules | With Agent Rules |
+| Without rules | With Agent Habitpack |
 |---------------|------------------|
 | Scope creeps into “helpful” refactors | [01 · Scope](rules/01-scope-control.md) keeps edits on-task |
 | “Tests passed” with no run | [02 · Honesty](rules/02-honesty.md) requires real output |
@@ -84,8 +84,8 @@ Small tasks → paste **P0 only** (`01`–`03`), then add one:
 
 | Path | Use when |
 |------|----------|
-| [`skills/coding-agent-guardrails/`](skills/coding-agent-guardrails/) | Local Cursor Skill (`SKILL.md` + bilingual prompts) |
-| [Agensi · Thirteen Constraints](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent) | One-step load via Agensi MCP |
+| [`skills/agent-habitpack/`](skills/agent-habitpack/) | Local Cursor Skill (`SKILL.md` + bilingual prompts) |
+| [Agensi · Agent Habitpack](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent) | One-step load via Agensi MCP |
 
 ---
 
@@ -190,17 +190,17 @@ Tune by stage — do not enable everything forever.
 ### Pair prompts with hooks
 
 For a second gate on catastrophic git commands, copy the optional examples in
-[`skills/coding-agent-guardrails/hooks/`](skills/coding-agent-guardrails/hooks/) into Claude Code
+[`skills/agent-habitpack/hooks/`](skills/agent-habitpack/hooks/) into Claude Code
 (`PreToolUse`) or Cursor (`beforeShellExecution`). Hooks are not enabled by installing the skill alone.
 
-More detail → [rules/README.en.md](rules/README.en.md) · [reference.md](skills/coding-agent-guardrails/reference.md)
+More detail → [rules/README.en.md](rules/README.en.md) · [reference.md](skills/agent-habitpack/reference.md)
 
 ---
 
 ## Repo layout
 
 ```text
-Agent Rules/
+Agent Habitpack/
 ├── README.md              ← English (default)
 ├── README.zh.md           ← 简体中文
 ├── rules/                 ← 13 bilingual rule pages + hubs
@@ -208,7 +208,7 @@ Agent Rules/
 │   ├── AGENTS.en.md       ← English prompt pack (preferred)
 │   └── AGENTS.md          ← 简体中文 prompt pack
 ├── assets/agensi-skill-icon-habits.jpg
-└── skills/coding-agent-guardrails/   ← Cursor Skill + Agensi package
+└── skills/agent-habitpack/   ← Cursor Skill + Agensi package
     └── hooks/             ← optional hard-gate script examples
 ```
 
@@ -218,7 +218,7 @@ Rule pages stay bilingual; English filenames are the primary links from this REA
 
 ## Iterate
 
-Skill package version **1.1** (see [`skills/coding-agent-guardrails/CHANGELOG.md`](skills/coding-agent-guardrails/CHANGELOG.md)). When an agent violates a rule, paste the exact quote into that rule’s **violation signals**. Samples tell you what to tighten or relax.
+Skill package version **1.1** (see [`skills/agent-habitpack/CHANGELOG.md`](skills/agent-habitpack/CHANGELOG.md)). When an agent violates a rule, paste the exact quote into that rule’s **violation signals**. Samples tell you what to tighten or relax.
 
 ---
 

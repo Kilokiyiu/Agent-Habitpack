@@ -1,5 +1,5 @@
 ---
-name: coding-agent-guardrails
+name: agent-habitpack
 version: "1.1"
 summary: >-
   Thirteen coding-agent habits with harder P0 gates and optional shell hooks
@@ -32,7 +32,7 @@ use_cases:
   - Pair prompt habits with optional PreToolUse git hard gates
 ---
 
-# Coding Agent Guardrails
+# Agent Habitpack
 
 Apply these constraints whenever assisting with development in this project.
 
