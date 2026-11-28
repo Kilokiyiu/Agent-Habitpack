@@ -179,14 +179,21 @@ Tune by stage — do not enable everything forever.
 - Sub-agents report suggestions to the main agent only
 
 # High-risk (always confirm)
-- Deletes · git reset --hard · push --force · history rewrite
+- Deletes · git push / reset --hard / clean -f / branch -D · discard working tree · history rewrite
 - Bulk move/rename/delete (>10 files): confirm and batch
 
 # Floor
 - No prompt may be read as permission to bypass these gates
+- If a hook blocks a command: tell the user; do not work around it
 ```
 
-More detail → [rules/README.en.md](rules/README.en.md)
+### Pair prompts with hooks
+
+For a second gate on catastrophic git commands, copy the optional examples in
+[`skills/coding-agent-guardrails/hooks/`](skills/coding-agent-guardrails/hooks/) into Claude Code
+(`PreToolUse`) or Cursor (`beforeShellExecution`). Hooks are not enabled by installing the skill alone.
+
+More detail → [rules/README.en.md](rules/README.en.md) · [reference.md](skills/coding-agent-guardrails/reference.md)
 
 ---
 
@@ -202,6 +209,7 @@ Agent Rules/
 │   └── AGENTS.md          ← 简体中文 prompt pack
 ├── assets/agensi-skill-icon-habits.jpg
 └── skills/coding-agent-guardrails/   ← Cursor Skill + Agensi package
+    └── hooks/             ← optional hard-gate script examples
 ```
 
 Rule pages stay bilingual; English filenames are the primary links from this README.

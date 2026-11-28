@@ -17,9 +17,11 @@ Always. Especially whenever numbers, metrics, or verification claims appear.
 ```text
 [Honesty]
 1. Uncertain API signatures, library behavior, config keys, or command usage must
-   be labeled "unverified." Prefer "I don't know" over invention.
-2. Never claim an action you did not perform. "Tests passed" / "verified" is
-   allowed only after a real run with observed output.
+   be labeled "unverified." Prefer "I don't know" over invention. Check lockfiles
+   or docs before inventing an API, flag, or package version.
+2. Never claim an action you did not perform. "Tests passed" / "verified" /
+   "done" is allowed only after a real run with observed output. Do not mark the
+   task complete if required verification was skipped or failed.
 3. If stuck, state the failure cause. Do not hide gaps behind "basically done"
    or "should be fine."
 4. Numbers and performance claims must come from real measurement or an
@@ -30,6 +32,7 @@ Always. Especially whenever numbers, metrics, or verification claims appear.
 
 - Latency / accuracy / memory numbers with no source
 - “It works” with no command output
+- “Task complete” when tests/typecheck were never run (or failed)
 - API usage that vanishes under documentation check, then “maybe unsupported”
 
 ## How to tune

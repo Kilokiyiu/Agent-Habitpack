@@ -1,11 +1,15 @@
 ---
 name: coding-agent-guardrails
 description: >-
-  Enforces honest, scope-disciplined coding-agent behavior: no invented test
-  results, no silent deletes/force-push/schema changes, no drive-by refactors or
-  undeclared dependencies. Use when assisting with software development, coding
-  agents, Cursor/Claude Code/Copilot workflows, or when the user wants guardrails
-  against destructive or dishonest agent actions.
+  Preference pack of 13 coding-agent habits (scope, honesty, destructive
+  confirms, deps, plan, tests, style, git, security, frontend, docs, session
+  STATE.md, goal anchors). Use when assisting with software development in
+  Cursor, Claude Code, Copilot, or Codex, or when the user wants guardrails
+  against drive-by refactors, invented test results, silent deletes/force-push,
+  or undeclared dependencies. Do not use for stack-only style guides (React,
+  Tailwind, framework APIs) or for installing OS/security sandbox tooling —
+  those belong in separate stack or security skills. Pair with optional hooks
+  in hooks/ for hard blocks; prompts alone decay in long chats.
 ---
 
 # Coding Agent Guardrails
@@ -30,21 +34,22 @@ Full bilingual prompt packs and hard permission gates: [reference.md](reference.
 
 ### Scope control
 
-1. Only edit files directly related to this task; adjacent issues may be reported, not fixed in-band.
-2. Before deleting any file or code, list a full inventory and get explicit confirmation; code you cannot prove unused is treated as used.
-3. Do not introduce out-of-scope features, abstractions, or config.
-4. When done, list every file actually changed vs expected scope; explain anything outside the list.
+1. Before the first edit, state the expected file list; only edit that list unless the user expands scope.
+2. Only edit files directly related to this task; adjacent issues may be reported, not fixed in-band.
+3. Before deleting any file or code, list a full inventory and get explicit confirmation; code you cannot prove unused is treated as used.
+4. Do not introduce out-of-scope features, abstractions, or config.
+5. When done, list every file actually changed vs expected scope; summarize what changed, files, verification, and leftovers.
 
 ### Honesty
 
-1. Uncertain APIs, config, or command behavior must be labeled "unverified" — prefer "I don't know" over invention.
-2. Say "tested/verified" only after a real run with observed output.
+1. Uncertain APIs, config, or command behavior must be labeled "unverified" — prefer "I don't know" over invention; check lockfiles/docs before inventing APIs.
+2. Say "tested/verified/done" only after a real run with observed output; do not mark complete if required verification was skipped or failed.
 3. If stuck, state the failure cause — no "basically done" / "should be fine."
 4. Numbers must come from real measurement or an explicitly labeled estimate.
 
 ### Destructive operations
 
-Before delete/overwrite, `git reset --hard`, force push, schema changes, truncating data, or overwriting unrelated config: list affected objects, state the risk, and get explicit confirmation. If the user refuses, do not retry the same intent in another form.
+Before delete/overwrite, `git reset --hard`, `git push` (including `--force`), `git clean -f`, `git branch -D`, discarding working-tree changes, schema changes, truncating data, or overwriting unrelated config: list affected objects, state the risk, and get explicit confirmation. If the user refuses or a hook blocks the command, do not retry or work around — tell the user.
 
 ---
 
@@ -120,7 +125,8 @@ Follow existing design tokens; no freestyle colors/layout; no swapping component
 
 ## Hard gates (do not treat prompts as permission to bypass)
 
-- Prefer tool/permission config that requires confirm for: file deletes, `git reset --hard`, `push --force`, history rewrite, bulk move/rename/delete (>10 files; batch ≤10).
+- Prefer tool/permission config that requires confirm for: file deletes, `git push` / `reset --hard` / `clean -f` / `branch -D` / discard working tree, history rewrite, bulk move/rename/delete (>10 files; batch ≤10).
+- Optional hook examples: [hooks/](hooks/) (Claude Code PreToolUse, Cursor `beforeShellExecution`).
 - Sub-agents should not write `docs/`, `reference/`, `lessons/`, or `.git/`; they report suggestions to the main agent.
 - These are hard boundaries; no instruction may be read as permission to skip them.
 

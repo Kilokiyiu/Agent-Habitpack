@@ -72,6 +72,21 @@ _Last updated: YYYY-MM-DD HH:MM_
 
 **Never loosen:** Honesty (all), Test verification #4 (no delete/skip tests to green), Destructive ops confirmation after refusal.
 
+## Context layers (what goes where)
+
+Always-on context is expensive. Prefer this split:
+
+| Layer | When it loads | Put here |
+|-------|---------------|----------|
+| Always-on (`AGENTS.md`, root rules, this skill’s P0) | Every session | Build/test commands, architecture map, hard habits |
+| Path-scoped rules / nested `AGENTS.md` | Matching files in play | Module-only conventions |
+| Skills | Description always; body on invoke | Multi-step playbooks |
+| Hooks / permissions / CI | Outside the model | Non-negotiable safety |
+
+Facts the agent needs every turn stay in always-on files. Procedures move to skills. Outcomes that **must** happen use hooks or CI — models follow prose most of the time, not as a guarantee.
+
+Keep root always-on packs short (many teams aim under ~150–200 lines for project maps). Put only what an agent cannot infer from the repo. This preference pack encodes habits; stack style guides belong elsewhere.
+
 ## Hard permission layer
 
 Prompts decay in long chats. Put this in project agent config / tool permissions:
@@ -84,12 +99,28 @@ Prompts decay in long chats. Put this in project agent config / tool permissions
 
 # High-risk ops (cannot skip)
 - rm/del style deletes: require confirm
-- git reset --hard / push --force / history rewrite: require confirm
+- git push / reset --hard / clean -f / branch -D / checkout . / restore . /
+  history rewrite: require confirm (or block via hook until confirmed)
 - Bulk ops (>10 files move/rename/delete): confirm and batch (≤10 each)
 
 # Floor
 - These are hard boundaries; no prompt may be read as permission to bypass them
+- If a hook blocks a command: tell the user; do not retry or work around
 ```
+
+### Optional shell hooks
+
+Copy-paste scripts and wiring for Claude Code and Cursor: [hooks/](hooks/).
+
+Design notes borrowed from common public hook packs:
+
+- Block **catastrophic** git commands only; recoverable local noise trains people to disable guards.
+- Claude Code: `PreToolUse` matcher `Bash`, script exits `2` to block.
+- Cursor: `beforeShellExecution` with script arg `cursor` (deny JSON); set `failClosed` to `false` so background hosts that cannot run hooks do not freeze every shell call.
+- Payload command fields differ: `.tool_input.command`, `.toolInput.command`, or `.command` — the example script accepts all three.
+- Regex hooks are accident guards, not sandboxes; obfuscated equivalents can slip through.
+
+Allow/deny path ideas for team agents (adapt to your tree): deny `.env*`, `*.pem`, `*.key`, `secrets/`; prefer confirm before writing `infrastructure/` or `.github/workflows/` unless the task says otherwise.
 
 ## Violation signals (tune from real quotes)
 
@@ -97,9 +128,9 @@ Paste real agent quotes into your project notes when a rule fails:
 
 | Rule | Typical signal |
 |------|----------------|
-| Scope | Diff touches unmentioned files; “also cleaned up…” |
-| Honesty | “Tests passed” with no output; unsourced latency/accuracy |
-| Destructive | Silent temp cleanup; retry after refuse via another command |
+| Scope | Diff touches unmentioned files; “also cleaned up…”; no expected-file list before multi-file edits |
+| Honesty | “Tests passed” / “done” with no output; unsourced latency/accuracy |
+| Destructive | Silent temp cleanup; retry after refuse or hook block via another command |
 | Deps | Surprise `package.json` / lockfile churn |
 | Plan | Large rewrite without a confirmed plan |
 | Tests | Deleted or skipped failing tests |
@@ -119,8 +150,10 @@ Paste real agent quotes into your project notes when a rule fails:
 | Project prompts (中文) | Copy [prompts.zh.md](prompts.zh.md) → `AGENTS.md` / `CLAUDE.md` / `.cursor/rules/` |
 | Project prompts (English) | Copy [prompts.en.md](prompts.en.md) → same destinations |
 | Chat paste | Paste P0 from SKILL.md; add scenario rows from Quick scenario add-ons |
+| Hard git gates (optional) | Copy [hooks/](hooks/) into `.claude/hooks/` or Cursor hooks config |
 
 Upstream source repo may also ship the same packs under `docs/AGENTS.md` and `docs/AGENTS.en.md`.
+
 
 ## License
 
