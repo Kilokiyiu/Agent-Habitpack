@@ -218,7 +218,7 @@ Rule pages stay bilingual; English filenames are the primary links from this REA
 
 ## Iterate
 
-v1 — still evolving. When an agent violates a rule, paste the exact quote into that rule’s **violation signals**. Samples tell you what to tighten or relax.
+Skill package version **1.1** (see [`skills/coding-agent-guardrails/CHANGELOG.md`](skills/coding-agent-guardrails/CHANGELOG.md)). When an agent violates a rule, paste the exact quote into that rule’s **violation signals**. Samples tell you what to tighten or relax.
 
 ---
 

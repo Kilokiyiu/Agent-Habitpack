@@ -201,7 +201,7 @@ Agent Rules/
 
 ## 如何迭代
 
-第一版，仍在完善。AI 违例时，把原句记到对应文档的「典型违例信号」里。
+技能包当前版本 **1.1**（见 [`skills/coding-agent-guardrails/CHANGELOG.md`](skills/coding-agent-guardrails/CHANGELOG.md)）。AI 违例时，把原句记到对应文档的「典型违例信号」里。
 
 ---
 

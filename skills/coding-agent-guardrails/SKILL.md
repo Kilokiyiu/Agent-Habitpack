@@ -1,5 +1,9 @@
 ---
 name: coding-agent-guardrails
+version: "1.1"
+summary: >-
+  Thirteen coding-agent habits with harder P0 gates and optional shell hooks
+  for catastrophic git commands.
 description: >-
   Preference pack of 13 coding-agent habits (scope, honesty, destructive
   confirms, deps, plan, tests, style, git, security, frontend, docs, session
@@ -10,6 +14,22 @@ description: >-
   Tailwind, framework APIs) or for installing OS/security sandbox tooling —
   those belong in separate stack or security skills. Pair with optional hooks
   in hooks/ for hard blocks; prompts alone decay in long chats.
+tags:
+  - coding-agents
+  - guardrails
+  - cursor
+  - claude-code
+  - agents-md
+keywords:
+  - scope control
+  - honesty
+  - destructive operations
+  - AGENTS.md
+  - git hooks
+use_cases:
+  - Stop drive-by refactors and silent file deletes in Cursor or Claude Code
+  - Require real test output before the agent claims work is done
+  - Pair prompt habits with optional PreToolUse git hard gates
 ---
 
 # Coding Agent Guardrails
