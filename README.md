@@ -85,6 +85,8 @@ Small tasks → paste **P0 only** (`01`–`03`), then add one:
 | Path | Use when |
 |------|----------|
 | [`skills/agent-habitpack/`](skills/agent-habitpack/) | Local Cursor Skill (`SKILL.md` + bilingual prompts) |
+| [`inventory/`](inventory/README.md) | Extra skills, project prompt templates, cross-tool agent mount |
+| [`desktop/`](desktop/README.md) | Local Tauri app to browse/install inventory assets |
 | [Agensi · Agent Habitpack](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent) | One-step load via Agensi MCP |
 
 ---
@@ -208,6 +210,8 @@ Agent Habitpack/
 │   ├── AGENTS.en.md       ← English prompt pack (preferred)
 │   └── AGENTS.md          ← 简体中文 prompt pack
 ├── assets/agensi-skill-icon-habits.jpg
+├── inventory/             ← extra skills / prompt templates / agent mount
+├── desktop/               ← Tauri 2 manager (React + Vite)
 └── skills/agent-habitpack/   ← Cursor Skill + Agensi package
     └── hooks/             ← optional hard-gate script examples
 ```

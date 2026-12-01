@@ -55,6 +55,21 @@ dist/
 build/
 .cache/
 
+# Rust / Tauri build output (never push)
+**/target/
+
+# Inventory: duplicated upstream license texts are local-only.
+# Keep attribution pointers in inventory/ATTRIBUTION.md; do not ship full MIT/Apache/etc copies.
+inventory/licenses/
+inventory/**/LICENSE
+inventory/**/LICENSE.*
+inventory/**/LICENCE
+inventory/**/LICENCE.*
+inventory/**/COPYING
+inventory/**/COPYING.*
+inventory/**/NOTICE
+inventory/**/NOTICE.*
+
 # Python (if tooling is added later)
 __pycache__/
 *.py[cod]

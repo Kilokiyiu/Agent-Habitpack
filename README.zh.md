@@ -84,6 +84,8 @@ CLAUDE.md
 | 路径 | 场景 |
 |------|------|
 | [`skills/agent-habitpack/`](skills/agent-habitpack/) | 本地 Cursor Skill |
+| [`inventory/`](inventory/README.md) | 扩展技能、项目提示词模板、跨工具 Agent 挂载 |
+| [`desktop/`](desktop/README.md) | 本地 Tauri 管理端（浏览/安装库存） |
 | [Agensi · Agent Habitpack](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent) | 经 Agensi MCP 一键加载 |
 
 ---
@@ -193,6 +195,8 @@ Agent Habitpack/
 │   ├── AGENTS.en.md       ← 英文提示词（仓库主推）
 │   └── AGENTS.md          ← 中文提示词
 ├── assets/agensi-skill-icon-habits.jpg
+├── inventory/             ← 扩展技能 / 提示词模板 / Agent 挂载
+├── desktop/               ← Tauri 2 管理端
 └── skills/agent-habitpack/
     └── hooks/             ← 可选硬闸示例脚本
 ```

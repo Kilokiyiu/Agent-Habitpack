@@ -1,0 +1,1365 @@
+{
+  "schema_version": 1,
+  "pack": "agent-habitpack-inventory",
+  "seed": {
+    "id": "pack.habitpack.core",
+    "paths": [
+      "rules/",
+      "docs/AGENTS.en.md",
+      "docs/AGENTS.md",
+      "skills/agent-habitpack/"
+    ]
+  },
+  "assets": [
+    {
+      "id": "constraint.habitpack.core-zh",
+      "type": "constraint",
+      "name": "Habitpack core (简体中文)",
+      "path": "docs/AGENTS.md",
+      "path_root": "repo",
+      "license": "MIT",
+      "source_repo": "https://github.com/Kilokiyiu/Agent-Habitpack",
+      "language": "zh",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "十三条约合并包 — Agents 挂载用的规则正文"
+    },
+    {
+      "id": "constraint.habitpack.core-en",
+      "type": "constraint",
+      "name": "Habitpack core (English)",
+      "path": "docs/AGENTS.en.md",
+      "path_root": "repo",
+      "license": "MIT",
+      "source_repo": "https://github.com/Kilokiyiu/Agent-Habitpack",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Thirteen constraints combined pack — seed rule body for Agents mount"
+    },
+    {
+      "id": "skill.agent-guide.core",
+      "type": "skill",
+      "name": "agent-guide",
+      "path": "skills/agent-guide/",
+      "license": "MIT",
+      "source_repo": "https://github.com/wuxiiing/agent-guide",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.vvnocode.agent-memory-setup",
+      "type": "skill",
+      "name": "agent-memory-setup",
+      "path": "skills/agent-memory-setup/",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/vvnocode/AGENTS.md",
+      "language": "zh",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.superpowers-zh.chinese-code-review",
+      "type": "skill",
+      "name": "chinese-code-review",
+      "path": "skills/chinese-code-review/",
+      "license": "MIT",
+      "source_repo": "https://github.com/jnMetaCode/superpowers-zh",
+      "language": "zh",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.superpowers-zh.chinese-commit-conventions",
+      "type": "skill",
+      "name": "chinese-commit-conventions",
+      "path": "skills/chinese-commit-conventions/",
+      "license": "MIT",
+      "source_repo": "https://github.com/jnMetaCode/superpowers-zh",
+      "language": "zh",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.superpowers-zh.chinese-documentation",
+      "type": "skill",
+      "name": "chinese-documentation",
+      "path": "skills/chinese-documentation/",
+      "license": "MIT",
+      "source_repo": "https://github.com/jnMetaCode/superpowers-zh",
+      "language": "zh",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.superpowers-zh.chinese-git-workflow",
+      "type": "skill",
+      "name": "chinese-git-workflow",
+      "path": "skills/chinese-git-workflow/",
+      "license": "MIT",
+      "source_repo": "https://github.com/jnMetaCode/superpowers-zh",
+      "language": "zh",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.self-ai-spec.code-review",
+      "type": "skill",
+      "name": "code-review",
+      "path": "skills/code-review/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/hellyguo/self-ai-spec",
+      "language": "zh",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.addyosmani.code-review-and-quality",
+      "type": "skill",
+      "name": "code-review-and-quality",
+      "path": "skills/code-review-and-quality/",
+      "license": "MIT",
+      "source_repo": "https://github.com/vinvcn/addyosmani-agent-skills-zh",
+      "language": "zh",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.ok-skills.codebase-design",
+      "type": "skill",
+      "name": "codebase-design",
+      "path": "skills/codebase-design/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/mxyhi/ok-skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.addyosmani.constraint-driven-development",
+      "type": "skill",
+      "name": "constraint-driven-development",
+      "path": "skills/constraint-driven-development/",
+      "license": "MIT",
+      "source_repo": "https://github.com/vinvcn/addyosmani-agent-skills-zh",
+      "language": "zh",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.addyosmani.context-engineering",
+      "type": "skill",
+      "name": "context-engineering",
+      "path": "skills/context-engineering/",
+      "license": "MIT",
+      "source_repo": "https://github.com/vinvcn/addyosmani-agent-skills-zh",
+      "language": "zh",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.addyosmani.debugging-and-error-recovery",
+      "type": "skill",
+      "name": "debugging-and-error-recovery",
+      "path": "skills/debugging-and-error-recovery/",
+      "license": "MIT",
+      "source_repo": "https://github.com/vinvcn/addyosmani-agent-skills-zh",
+      "language": "zh",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.ok-skills.diagnosing-bugs",
+      "type": "skill",
+      "name": "diagnosing-bugs",
+      "path": "skills/diagnosing-bugs/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/mxyhi/ok-skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.plannotator.diagram",
+      "type": "skill",
+      "name": "diagram",
+      "path": "skills/diagram/",
+      "license": "Apache-2.0 OR MIT",
+      "source_repo": "https://github.com/backnotprop/plannotator",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream apps/skills/core/diagram/; Plannotator app installed separately"
+    },
+    {
+      "id": "skill.addyosmani.documentation-and-adrs",
+      "type": "skill",
+      "name": "documentation-and-adrs",
+      "path": "skills/documentation-and-adrs/",
+      "license": "MIT",
+      "source_repo": "https://github.com/vinvcn/addyosmani-agent-skills-zh",
+      "language": "zh",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.mattpocock.domain-modeling",
+      "type": "skill",
+      "name": "domain-modeling",
+      "path": "skills/domain-modeling/",
+      "license": "MIT",
+      "source_repo": "https://github.com/mattpocock/skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.kajisho5.ffmpeg-skill",
+      "type": "skill",
+      "name": "ffmpeg-skill",
+      "path": "skills/ffmpeg-skill/",
+      "license": "MIT",
+      "source_repo": "https://github.com/kajisho5/ffmpeg-skill",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Local FFmpeg tools; host FFmpeg required; site/tests not vendored"
+    },
+    {
+      "id": "skill.ok-skills.find-docs",
+      "type": "skill",
+      "name": "find-docs",
+      "path": "skills/find-docs/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/mxyhi/ok-skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.ok-skills.find-skills",
+      "type": "skill",
+      "name": "find-skills",
+      "path": "skills/find-skills/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/mxyhi/ok-skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.addyosmani.git-workflow-and-versioning",
+      "type": "skill",
+      "name": "git-workflow-and-versioning",
+      "path": "skills/git-workflow-and-versioning/",
+      "license": "MIT",
+      "source_repo": "https://github.com/vinvcn/addyosmani-agent-skills-zh",
+      "language": "zh",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.mattpocock.grill-with-docs",
+      "type": "skill",
+      "name": "grill-with-docs",
+      "path": "skills/grill-with-docs/",
+      "license": "MIT",
+      "source_repo": "https://github.com/mattpocock/skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.mattpocock.handoff",
+      "type": "skill",
+      "name": "handoff",
+      "path": "skills/handoff/",
+      "license": "MIT",
+      "source_repo": "https://github.com/mattpocock/skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.mattpocock.implement-spec",
+      "type": "skill",
+      "name": "implement-spec",
+      "path": "skills/implement-spec/",
+      "license": "MIT",
+      "source_repo": "https://github.com/mattpocock/skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.ok-skills.improve-codebase-architecture",
+      "type": "skill",
+      "name": "improve-codebase-architecture",
+      "path": "skills/improve-codebase-architecture/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/mxyhi/ok-skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.addyosmani.incremental-implementation",
+      "type": "skill",
+      "name": "incremental-implementation",
+      "path": "skills/incremental-implementation/",
+      "license": "MIT",
+      "source_repo": "https://github.com/vinvcn/addyosmani-agent-skills-zh",
+      "language": "zh",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.mvanhorn.last30days",
+      "type": "skill",
+      "name": "last30days",
+      "path": "skills/last30days/",
+      "license": "MIT",
+      "source_repo": "https://github.com/mvanhorn/last30days-skill",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Python 3.12+ engine + optional API keys; see SKILL.md / ORIGIN.md"
+    },
+    {
+      "id": "skill.self-ai-spec.long-term-task",
+      "type": "skill",
+      "name": "long-term-task",
+      "path": "skills/long-term-task/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/hellyguo/self-ai-spec",
+      "language": "zh",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.self-ai-spec.merge-agents-md",
+      "type": "skill",
+      "name": "merge-agents-md",
+      "path": "skills/merge-agents-md/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/hellyguo/self-ai-spec",
+      "language": "zh",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.alibaba.open-code-review",
+      "type": "skill",
+      "name": "open-code-review",
+      "path": "skills/open-code-review/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/alibaba/open-code-review",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Requires host ocr CLI + LLM provider; scripts/review_pr.py included"
+    },
+    {
+      "id": "skill.alibaba.open-code-review-delegate",
+      "type": "skill",
+      "name": "open-code-review-delegate",
+      "path": "skills/open-code-review-delegate/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/alibaba/open-code-review",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Delegate mode using host agent model; pair with ocr CLI"
+    },
+    {
+      "id": "skill.addyosmani.planning-and-task-breakdown",
+      "type": "skill",
+      "name": "planning-and-task-breakdown",
+      "path": "skills/planning-and-task-breakdown/",
+      "license": "MIT",
+      "source_repo": "https://github.com/vinvcn/addyosmani-agent-skills-zh",
+      "language": "zh",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.ok-skills.planning-with-files",
+      "type": "skill",
+      "name": "planning-with-files",
+      "path": "skills/planning-with-files/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/mxyhi/ok-skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.plannotator.plannotator",
+      "type": "skill",
+      "name": "plannotator",
+      "path": "skills/plannotator/",
+      "license": "Apache-2.0 OR MIT",
+      "source_repo": "https://github.com/backnotprop/plannotator",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream apps/skills/core/plannotator/; Plannotator app installed separately"
+    },
+    {
+      "id": "skill.plannotator.plannotator-annotate",
+      "type": "skill",
+      "name": "plannotator-annotate",
+      "path": "skills/plannotator-annotate/",
+      "license": "Apache-2.0 OR MIT",
+      "source_repo": "https://github.com/backnotprop/plannotator",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream apps/skills/core/plannotator-annotate/; Plannotator app installed separately"
+    },
+    {
+      "id": "skill.plannotator.plannotator-compound",
+      "type": "skill",
+      "name": "plannotator-compound",
+      "path": "skills/plannotator-compound/",
+      "license": "Apache-2.0 OR MIT",
+      "source_repo": "https://github.com/backnotprop/plannotator",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream apps/skills/extra/plannotator-compound/; Plannotator app installed separately"
+    },
+    {
+      "id": "skill.plannotator.plannotator-inbox",
+      "type": "skill",
+      "name": "plannotator-inbox",
+      "path": "skills/plannotator-inbox/",
+      "license": "Apache-2.0 OR MIT",
+      "source_repo": "https://github.com/backnotprop/plannotator",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream apps/skills/core/plannotator-inbox/; Plannotator app installed separately"
+    },
+    {
+      "id": "skill.plannotator.plannotator-last",
+      "type": "skill",
+      "name": "plannotator-last",
+      "path": "skills/plannotator-last/",
+      "license": "Apache-2.0 OR MIT",
+      "source_repo": "https://github.com/backnotprop/plannotator",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream apps/skills/core/plannotator-last/; Plannotator app installed separately"
+    },
+    {
+      "id": "skill.plannotator.plannotator-review",
+      "type": "skill",
+      "name": "plannotator-review",
+      "path": "skills/plannotator-review/",
+      "license": "Apache-2.0 OR MIT",
+      "source_repo": "https://github.com/backnotprop/plannotator",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream apps/skills/core/plannotator-review/; Plannotator app installed separately"
+    },
+    {
+      "id": "skill.plannotator.plannotator-setup-goal",
+      "type": "skill",
+      "name": "plannotator-setup-goal",
+      "path": "skills/plannotator-setup-goal/",
+      "license": "Apache-2.0 OR MIT",
+      "source_repo": "https://github.com/backnotprop/plannotator",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream apps/skills/extra/plannotator-setup-goal/; Plannotator app installed separately"
+    },
+    {
+      "id": "skill.plannotator.plannotator-visual-explainer",
+      "type": "skill",
+      "name": "plannotator-visual-explainer",
+      "path": "skills/plannotator-visual-explainer/",
+      "license": "Apache-2.0 OR MIT",
+      "source_repo": "https://github.com/backnotprop/plannotator",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream apps/skills/extra/plannotator-visual-explainer/; Plannotator app installed separately"
+    },
+    {
+      "id": "skill.self-ai-spec.requirement-collect",
+      "type": "skill",
+      "name": "requirement-collect",
+      "path": "skills/requirement-collect/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/hellyguo/self-ai-spec",
+      "language": "zh",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.addyosmani.security-and-hardening",
+      "type": "skill",
+      "name": "security-and-hardening",
+      "path": "skills/security-and-hardening/",
+      "license": "MIT",
+      "source_repo": "https://github.com/vinvcn/addyosmani-agent-skills-zh",
+      "language": "zh",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.addyosmani.source-driven-development",
+      "type": "skill",
+      "name": "source-driven-development",
+      "path": "skills/source-driven-development/",
+      "license": "MIT",
+      "source_repo": "https://github.com/vinvcn/addyosmani-agent-skills-zh",
+      "language": "zh",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.addyosmani.spec-driven-development",
+      "type": "skill",
+      "name": "spec-driven-development",
+      "path": "skills/spec-driven-development/",
+      "license": "MIT",
+      "source_repo": "https://github.com/vinvcn/addyosmani-agent-skills-zh",
+      "language": "zh",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.stitch-skills.stitch-code-to-design",
+      "type": "skill",
+      "name": "stitch-code-to-design",
+      "path": "skills/stitch-code-to-design/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/google-labs-code/stitch-skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream plugins/stitch-design/skills/code-to-design/; needs Stitch MCP"
+    },
+    {
+      "id": "skill.stitch-skills.stitch-design-md",
+      "type": "skill",
+      "name": "stitch-design-md",
+      "path": "skills/stitch-design-md/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/google-labs-code/stitch-skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream plugins/stitch-utilities/skills/design-md/; needs Stitch MCP"
+    },
+    {
+      "id": "skill.stitch-skills.stitch-enhance-prompt",
+      "type": "skill",
+      "name": "stitch-enhance-prompt",
+      "path": "skills/stitch-enhance-prompt/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/google-labs-code/stitch-skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream plugins/stitch-utilities/skills/enhance-prompt/; needs Stitch MCP"
+    },
+    {
+      "id": "skill.stitch-skills.stitch-extract-design-md",
+      "type": "skill",
+      "name": "stitch-extract-design-md",
+      "path": "skills/stitch-extract-design-md/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/google-labs-code/stitch-skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream plugins/stitch-design/skills/extract-design-md/; needs Stitch MCP"
+    },
+    {
+      "id": "skill.stitch-skills.stitch-extract-static-html",
+      "type": "skill",
+      "name": "stitch-extract-static-html",
+      "path": "skills/stitch-extract-static-html/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/google-labs-code/stitch-skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream plugins/stitch-design/skills/extract-static-html/; needs Stitch MCP"
+    },
+    {
+      "id": "skill.stitch-skills.stitch-generate-design",
+      "type": "skill",
+      "name": "stitch-generate-design",
+      "path": "skills/stitch-generate-design/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/google-labs-code/stitch-skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream plugins/stitch-design/skills/generate-design/; needs Stitch MCP"
+    },
+    {
+      "id": "skill.stitch-skills.stitch-manage-design-system",
+      "type": "skill",
+      "name": "stitch-manage-design-system",
+      "path": "skills/stitch-manage-design-system/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/google-labs-code/stitch-skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream plugins/stitch-design/skills/manage-design-system/; needs Stitch MCP"
+    },
+    {
+      "id": "skill.stitch-skills.stitch-react-components",
+      "type": "skill",
+      "name": "stitch-react-components",
+      "path": "skills/stitch-react-components/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/google-labs-code/stitch-skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream plugins/stitch-build/skills/react-components/; needs Stitch MCP"
+    },
+    {
+      "id": "skill.stitch-skills.stitch-react-native",
+      "type": "skill",
+      "name": "stitch-react-native",
+      "path": "skills/stitch-react-native/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/google-labs-code/stitch-skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream plugins/stitch-build/skills/react-native/; needs Stitch MCP"
+    },
+    {
+      "id": "skill.stitch-skills.stitch-react-vite-dashboard",
+      "type": "skill",
+      "name": "stitch-react-vite-dashboard",
+      "path": "skills/stitch-react-vite-dashboard/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/google-labs-code/stitch-skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream plugins/stitch-build/skills/react-vite-dashboard/; needs Stitch MCP"
+    },
+    {
+      "id": "skill.stitch-skills.stitch-remotion",
+      "type": "skill",
+      "name": "stitch-remotion",
+      "path": "skills/stitch-remotion/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/google-labs-code/stitch-skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream plugins/stitch-build/skills/remotion/; needs Stitch MCP"
+    },
+    {
+      "id": "skill.stitch-skills.stitch-shadcn-ui",
+      "type": "skill",
+      "name": "stitch-shadcn-ui",
+      "path": "skills/stitch-shadcn-ui/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/google-labs-code/stitch-skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream plugins/stitch-build/skills/shadcn-ui/; needs Stitch MCP"
+    },
+    {
+      "id": "skill.stitch-skills.stitch-site-md",
+      "type": "skill",
+      "name": "stitch-site-md",
+      "path": "skills/stitch-site-md/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/google-labs-code/stitch-skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream plugins/stitch-utilities/skills/site-md/; needs Stitch MCP"
+    },
+    {
+      "id": "skill.stitch-skills.stitch-stitch-loop",
+      "type": "skill",
+      "name": "stitch-stitch-loop",
+      "path": "skills/stitch-stitch-loop/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/google-labs-code/stitch-skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream plugins/stitch-utilities/skills/stitch-loop/; needs Stitch MCP"
+    },
+    {
+      "id": "skill.stitch-skills.stitch-taste-design",
+      "type": "skill",
+      "name": "stitch-taste-design",
+      "path": "skills/stitch-taste-design/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/google-labs-code/stitch-skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream plugins/stitch-utilities/skills/taste-design/; needs Stitch MCP"
+    },
+    {
+      "id": "skill.stitch-skills.stitch-upload-to-stitch",
+      "type": "skill",
+      "name": "stitch-upload-to-stitch",
+      "path": "skills/stitch-upload-to-stitch/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/google-labs-code/stitch-skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ],
+      "notes": "Upstream plugins/stitch-design/skills/upload-to-stitch/; needs Stitch MCP"
+    },
+    {
+      "id": "skill.ok-skills.tdd",
+      "type": "skill",
+      "name": "tdd",
+      "path": "skills/tdd/",
+      "license": "Apache-2.0",
+      "source_repo": "https://github.com/mxyhi/ok-skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.mattpocock.to-spec",
+      "type": "skill",
+      "name": "to-spec",
+      "path": "skills/to-spec/",
+      "license": "MIT",
+      "source_repo": "https://github.com/mattpocock/skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.mattpocock.to-tickets",
+      "type": "skill",
+      "name": "to-tickets",
+      "path": "skills/to-tickets/",
+      "license": "MIT",
+      "source_repo": "https://github.com/mattpocock/skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.ok-skills.unslop",
+      "type": "skill",
+      "name": "unslop",
+      "path": "skills/unslop/",
+      "license": "CC-BY-4.0",
+      "source_repo": "https://github.com/mxyhi/ok-skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.addyosmani.using-agent-skills",
+      "type": "skill",
+      "name": "using-agent-skills",
+      "path": "skills/using-agent-skills/",
+      "license": "MIT",
+      "source_repo": "https://github.com/vinvcn/addyosmani-agent-skills-zh",
+      "language": "zh",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.mattpocock.wayfinder",
+      "type": "skill",
+      "name": "wayfinder",
+      "path": "skills/wayfinder/",
+      "license": "MIT",
+      "source_repo": "https://github.com/mattpocock/skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "skill.mattpocock.writing-for-agents",
+      "type": "skill",
+      "name": "writing-for-agents",
+      "path": "skills/writing-for-agents/",
+      "license": "MIT",
+      "source_repo": "https://github.com/mattpocock/skills",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex",
+        "other"
+      ]
+    },
+    {
+      "id": "prompt.awesome-claude-md.cli-tool",
+      "type": "prompt",
+      "name": "cli-tool",
+      "path": "prompts/awesome-claude-md/cli-tool/",
+      "license": "MIT",
+      "source_repo": "https://github.com/jnMetaCode/awesome-claude-md",
+      "language": "bilingual",
+      "target_agents": [
+        "claude-code",
+        "cursor",
+        "codex"
+      ]
+    },
+    {
+      "id": "prompt.awesome-claude-md.fullstack-saas",
+      "type": "prompt",
+      "name": "fullstack-saas",
+      "path": "prompts/awesome-claude-md/fullstack-saas/",
+      "license": "MIT",
+      "source_repo": "https://github.com/jnMetaCode/awesome-claude-md",
+      "language": "bilingual",
+      "target_agents": [
+        "claude-code",
+        "cursor",
+        "codex"
+      ]
+    },
+    {
+      "id": "prompt.awesome-claude-md.go",
+      "type": "prompt",
+      "name": "go",
+      "path": "prompts/awesome-claude-md/go/",
+      "license": "MIT",
+      "source_repo": "https://github.com/jnMetaCode/awesome-claude-md",
+      "language": "bilingual",
+      "target_agents": [
+        "claude-code",
+        "cursor",
+        "codex"
+      ]
+    },
+    {
+      "id": "prompt.awesome-agents-md.go-stdlib",
+      "type": "prompt",
+      "name": "go-stdlib",
+      "path": "prompts/awesome-agents-md/go-stdlib/",
+      "license": "MIT",
+      "source_repo": "https://github.com/bradleybeatz1313/awesome-agents-md",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex"
+      ]
+    },
+    {
+      "id": "prompt.awesome-claude-md.monorepo",
+      "type": "prompt",
+      "name": "monorepo",
+      "path": "prompts/awesome-claude-md/monorepo/",
+      "license": "MIT",
+      "source_repo": "https://github.com/jnMetaCode/awesome-claude-md",
+      "language": "bilingual",
+      "target_agents": [
+        "claude-code",
+        "cursor",
+        "codex"
+      ]
+    },
+    {
+      "id": "prompt.awesome-agents-md.nestjs",
+      "type": "prompt",
+      "name": "nestjs",
+      "path": "prompts/awesome-agents-md/nestjs/",
+      "license": "MIT",
+      "source_repo": "https://github.com/bradleybeatz1313/awesome-agents-md",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex"
+      ]
+    },
+    {
+      "id": "prompt.awesome-claude-md.nextjs",
+      "type": "prompt",
+      "name": "nextjs",
+      "path": "prompts/awesome-claude-md/nextjs/",
+      "license": "MIT",
+      "source_repo": "https://github.com/jnMetaCode/awesome-claude-md",
+      "language": "bilingual",
+      "target_agents": [
+        "claude-code",
+        "cursor",
+        "codex"
+      ]
+    },
+    {
+      "id": "prompt.awesome-agents-md.nextjs-15",
+      "type": "prompt",
+      "name": "nextjs-15",
+      "path": "prompts/awesome-agents-md/nextjs-15/",
+      "license": "MIT",
+      "source_repo": "https://github.com/bradleybeatz1313/awesome-agents-md",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex"
+      ]
+    },
+    {
+      "id": "prompt.awesome-claude-md.python",
+      "type": "prompt",
+      "name": "python",
+      "path": "prompts/awesome-claude-md/python/",
+      "license": "MIT",
+      "source_repo": "https://github.com/jnMetaCode/awesome-claude-md",
+      "language": "bilingual",
+      "target_agents": [
+        "claude-code",
+        "cursor",
+        "codex"
+      ]
+    },
+    {
+      "id": "prompt.awesome-agents-md.python-fastapi",
+      "type": "prompt",
+      "name": "python-fastapi",
+      "path": "prompts/awesome-agents-md/python-fastapi/",
+      "license": "MIT",
+      "source_repo": "https://github.com/bradleybeatz1313/awesome-agents-md",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex"
+      ]
+    },
+    {
+      "id": "prompt.awesome-claude-md.react",
+      "type": "prompt",
+      "name": "react",
+      "path": "prompts/awesome-claude-md/react/",
+      "license": "MIT",
+      "source_repo": "https://github.com/jnMetaCode/awesome-claude-md",
+      "language": "bilingual",
+      "target_agents": [
+        "claude-code",
+        "cursor",
+        "codex"
+      ]
+    },
+    {
+      "id": "prompt.awesome-claude-md.rust",
+      "type": "prompt",
+      "name": "rust",
+      "path": "prompts/awesome-claude-md/rust/",
+      "license": "MIT",
+      "source_repo": "https://github.com/jnMetaCode/awesome-claude-md",
+      "language": "bilingual",
+      "target_agents": [
+        "claude-code",
+        "cursor",
+        "codex"
+      ]
+    },
+    {
+      "id": "prompt.awesome-agents-md.rust-axum",
+      "type": "prompt",
+      "name": "rust-axum",
+      "path": "prompts/awesome-agents-md/rust-axum/",
+      "license": "MIT",
+      "source_repo": "https://github.com/bradleybeatz1313/awesome-agents-md",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex"
+      ]
+    },
+    {
+      "id": "prompt.awesome-agents-md.svelte-kit",
+      "type": "prompt",
+      "name": "svelte-kit",
+      "path": "prompts/awesome-agents-md/svelte-kit/",
+      "license": "MIT",
+      "source_repo": "https://github.com/bradleybeatz1313/awesome-agents-md",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex"
+      ]
+    },
+    {
+      "id": "prompt.awesome-claude-md.tauri",
+      "type": "prompt",
+      "name": "tauri",
+      "path": "prompts/awesome-claude-md/tauri/",
+      "license": "MIT",
+      "source_repo": "https://github.com/jnMetaCode/awesome-claude-md",
+      "language": "bilingual",
+      "target_agents": [
+        "claude-code",
+        "cursor",
+        "codex"
+      ]
+    },
+    {
+      "id": "prompt.awesome-agents-md.tauri",
+      "type": "prompt",
+      "name": "tauri",
+      "path": "prompts/awesome-agents-md/tauri/",
+      "license": "MIT",
+      "source_repo": "https://github.com/bradleybeatz1313/awesome-agents-md",
+      "language": "en",
+      "target_agents": [
+        "cursor",
+        "claude-code",
+        "codex"
+      ]
+    },
+    {
+      "id": "prompt.awesome-claude-md.typescript",
+      "type": "prompt",
+      "name": "typescript",
+      "path": "prompts/awesome-claude-md/typescript/",
+      "license": "MIT",
+      "source_repo": "https://github.com/jnMetaCode/awesome-claude-md",
+      "language": "bilingual",
+      "target_agents": [
+        "claude-code",
+        "cursor",
+        "codex"
+      ]
+    },
+    {
+      "id": "prompt.awesome-claude-md.vue-nuxt",
+      "type": "prompt",
+      "name": "vue-nuxt",
+      "path": "prompts/awesome-claude-md/vue-nuxt/",
+      "license": "MIT",
+      "source_repo": "https://github.com/jnMetaCode/awesome-claude-md",
+      "language": "bilingual",
+      "target_agents": [
+        "claude-code",
+        "cursor",
+        "codex"
+      ]
+    },
+    {
+      "id": "prompt.awesome-claude-md.wechat-miniprogram",
+      "type": "prompt",
+      "name": "wechat-miniprogram",
+      "path": "prompts/awesome-claude-md/wechat-miniprogram/",
+      "license": "MIT",
+      "source_repo": "https://github.com/jnMetaCode/awesome-claude-md",
+      "language": "bilingual",
+      "target_agents": [
+        "claude-code",
+        "cursor",
+        "codex"
+      ]
+    },
+    {
+      "id": "agent_profile.cross-tool-mount",
+      "type": "agent_profile",
+      "name": "cross-tool-mount",
+      "path": "agents/cross-tool-mount/",
+      "license": "mixed",
+      "source_repo": "https://github.com/vvnocode/AGENTS.md",
+      "language": "en",
+      "target_agents": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "other"
+      ],
+      "notes": "Wiring profile; Habitpack remains rule body"
+    }
+  ]
+}

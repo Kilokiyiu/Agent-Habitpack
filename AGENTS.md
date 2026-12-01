@@ -105,9 +105,11 @@ prefer existing style variables.
   - `rules/` — 13 bilingual rule pages + hubs (`README.md` 简体中文, `README.en.md` English)
   - `docs/` — combined prompt packs (`AGENTS.en.md` preferred, `AGENTS.md` 简体中文)
   - `skills/agent-habitpack/` — Cursor Skill / Agensi package (optional hard gates in `hooks/`)
+  - `inventory/` — platform catalog (vendored skills, prompt templates, cross-tool agent profiles); see `inventory/README.md`
+  - `desktop/` — Tauri 2 + React/TS/Vite local manager (`npm run tauri dev` from `desktop/`); reads `inventory/catalog.json`
   - `assets/` — branding (e.g. `agensi-skill-icon-habits.jpg`)
 - Landing docs: `README.md` (English default), `README.zh.md` (简体中文)
-- No app build/test toolchain — this is a documentation + skill repo; verify by link/path checks and markdown review
+- Desktop toolchain: Node/npm + Rust stable + Windows MSVC; inventory/docs still verified by path checks; desktop verified with `cargo check` / `npm run build` / `npm run tauri dev`
 - State snapshot: `STATE.md` at repo root (gitignored; update before every session ends)
 - Agensi listing: https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent
 - GitHub: https://github.com/Kilokiyiu/Agent-Habitpack

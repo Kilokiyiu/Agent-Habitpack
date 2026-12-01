@@ -1,0 +1,50 @@
+# Cursor rules — FastAPI + SQLAlchemy 2.0 (async) + Pydantic v2
+
+You're working in a FastAPI project. See AGENTS.md for full conventions.
+
+## Five rules that matter most
+
+1. **Routes are thin.** Parse → call service → return. No business logic in route handlers.
+2. **Services don't import FastAPI.** They take an `AsyncSession` and inputs, return models or raise domain exceptions.
+3. **Async everywhere.** No sync DB calls in async handlers — they block the loop.
+4. **Pydantic v2 syntax.** `model_dump()` / `model_validate()`, not `.dict()` / `.parse_obj()`.
+5. **Don't return ORM models from routes.** Convert via Pydantic schemas first.
+
+## Stack details
+
+- Python 3.12, FastAPI, SQLAlchemy 2.0 async, Alembic, Pydantic v2
+- Package manager: `uv` (run everything with `uv run ...`)
+- Linter: ruff (lint + format)
+- Type-checker: mypy strict
+- Tests: pytest + pytest-asyncio (auto mode)
+
+## File layout
+
+```
+app/api/v1/<resource>.py     ← routes (thin)
+app/services/<resource>.py   ← business logic
+app/schemas/<resource>.py    ← Pydantic request/response
+app/models/<resource>.py     ← SQLAlchemy ORM
+```
+
+## When you generate a new resource
+
+Create the four files together: route, service, schema, ORM model. Add tests in `tests/test_<resource>.py` with at least:
+- Happy-path create + read
+- Validation failure (bad payload)
+- Auth failure (no token)
+
+## Forbidden
+
+- Sync DB calls in async handlers (`session.query(...)` instead of `await session.execute(...)`)
+- Returning ORM models directly from a route
+- `HTTPException` raised from services (raise domain exceptions instead)
+- Pydantic v1 patterns
+- Editing an existing migration that has run in production
+
+## Pitfall reminders
+
+- `Depends()` is cached per request by default — be careful if you change scope
+- `from_attributes=True` in Pydantic config is required for ORM-to-schema conversion
+- `selectinload`/`joinedload` to avoid N+1 queries
+- Migration `--autogenerate` doesn't always get renames right — review the diff
