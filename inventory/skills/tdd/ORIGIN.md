@@ -10,6 +10,6 @@ This file is inventory metadata. Upstream `SKILL.md` body is unchanged.
 | source_repo | https://github.com/mxyhi/ok-skills |
 | upstream_path | `tdd/` |
 | absorb_status | absorb |
-| inventory_notes | Red-green-refactor skill; may reference sibling docs in folder. |
+| inventory_notes | When: red-green-refactor / test-first features or bugfixes. Pair Habitpack test verification — do not delete tests to go green. |
 
 See `../../ATTRIBUTION.md` and `../../INSTALL.md`.

@@ -1,6 +1,58 @@
 import { useEffect, useMemo, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { openPath, openUrl } from "@tauri-apps/plugin-opener";
+import { open as openDialog } from "@tauri-apps/plugin-dialog";
+import {
+  MEMORY_SKILL_ID,
+  MOUNT_PRESETS,
+  type MountPreset,
+} from "./mountPresets";
+import {
+  ALL_CONSTRAINT_IDS,
+  CONSTRAINT_PRESETS,
+  type ConstraintPreset,
+} from "./constraintPresets";
+import {
+  PRESET_I18N,
+  detectDefaultLocale,
+  persistLocale,
+  t,
+  type UiLocale,
+} from "./i18n";
 import "./App.css";
+
+type HabitpackConstraintInfo = {
+  id: string;
+  number: number;
+  title_en: string;
+  title_zh: string;
+};
+
+const CONSTRAINT_STORAGE_KEY = "habitpack-enabled-constraints";
+
+function loadStoredConstraintIds(): string[] {
+  try {
+    const raw = localStorage.getItem(CONSTRAINT_STORAGE_KEY);
+    if (!raw) return [...ALL_CONSTRAINT_IDS];
+    const parsed = JSON.parse(raw) as string[];
+    if (!Array.isArray(parsed) || parsed.length === 0) {
+      return [...ALL_CONSTRAINT_IDS];
+    }
+    const known = new Set<string>(ALL_CONSTRAINT_IDS);
+    const filtered = parsed.filter((id) => known.has(id));
+    return filtered.length > 0 ? filtered : [...ALL_CONSTRAINT_IDS];
+  } catch {
+    return [...ALL_CONSTRAINT_IDS];
+  }
+}
+
+function persistConstraintIds(ids: string[]) {
+  try {
+    localStorage.setItem(CONSTRAINT_STORAGE_KEY, JSON.stringify(ids));
+  } catch {
+    /* ignore */
+  }
+}
 
 type CatalogAsset = {
   id: string;
@@ -13,6 +65,12 @@ type CatalogAsset = {
   language?: string;
   target_agents?: string[];
   notes?: string;
+  /** Guide fields (catalog schema_version ≥ 2) */
+  summary?: string;
+  when_to_use?: string;
+  how_to_use?: string;
+  tips?: string;
+  docs_path?: string;
 };
 
 type Catalog = {
@@ -74,7 +132,133 @@ function looksLikeFilePath(p: string): boolean {
   return /\.[a-z0-9]+$/i.test(p.replace(/\\/g, "/"));
 }
 
+function defaultPromptTarget(source: string): string {
+  if (source === "CLAUDE.en.md") return "CLAUDE.md";
+  if (source === "AGENTS.en.md") return "AGENTS.md";
+  return source;
+}
+
+function preferredDocsRel(asset: CatalogAsset): string {
+  if (asset.docs_path?.trim()) return asset.docs_path.trim();
+  if (looksLikeFilePath(asset.path)) return asset.path;
+  if (asset.type === "skill") {
+    return joinInventoryPath(asset.path, "SKILL.md");
+  }
+  if (asset.type === "agent_profile") {
+    return joinInventoryPath(asset.path, "README.md");
+  }
+  return asset.path;
+}
+
+function AssetGuide({
+  asset,
+  tr,
+}: {
+  asset: CatalogAsset;
+  tr: (key: string, vars?: Record<string, string | number>) => string;
+}) {
+  const [guideMsg, setGuideMsg] = useState("");
+  const summary = asset.summary?.trim() ?? "";
+  const whenToUse = asset.when_to_use?.trim() ?? "";
+  const notes = asset.notes?.trim() ?? "";
+  const leadParagraphs = [summary, whenToUse].filter(Boolean);
+  if (leadParagraphs.length === 0) {
+    leadParagraphs.push(notes || tr("guideFallbackWhat"));
+  }
+  const howBody = asset.how_to_use || tr("guideFallbackHow");
+  const tipsBody = asset.tips || tr("guideFallbackTips");
+  const docsRel = preferredDocsRel(asset);
+
+  useEffect(() => {
+    setGuideMsg("");
+  }, [asset.id]);
+
+  async function openUpstream() {
+    const url = asset.source_repo?.trim();
+    if (!url) {
+      setGuideMsg(tr("errNoSourceRepo"));
+      return;
+    }
+    try {
+      await openUrl(url);
+      setGuideMsg(tr("openedUrl", { url }));
+    } catch (e) {
+      setGuideMsg(String(e));
+    }
+  }
+
+  async function openLocalDoc() {
+    try {
+      const abs = await invoke<string>("resolve_asset_path", {
+        relativePath: docsRel,
+        pathRoot: asset.path_root === "repo" ? "repo" : null,
+      });
+      await openPath(abs);
+      setGuideMsg(tr("openedPath", { path: abs }));
+    } catch (e) {
+      setGuideMsg(String(e));
+    }
+  }
+
+  return (
+    <div className="asset-guide">
+      <section className="guide-lead">
+        {leadParagraphs.map((p, i) => (
+          <p key={i} className={i === 0 ? "guide-lead-main" : "guide-lead-sub"}>
+            {p}
+          </p>
+        ))}
+      </section>
+
+      <section className="guide-section">
+        <h3 className="guide-heading">{tr("guideHow")}</h3>
+        <p className="guide-copy">{howBody}</p>
+      </section>
+
+      <section className="guide-section">
+        <h3 className="guide-heading">{tr("guideTips")}</h3>
+        <p className="guide-copy">{tipsBody}</p>
+      </section>
+
+      <section className="guide-more">
+        <h3 className="guide-heading">{tr("guideDeeper")}</h3>
+        <p className="guide-copy quiet">{tr("guideDeeperHint")}</p>
+        <div className="guide-actions">
+          <button type="button" className="guide-link-btn" onClick={openLocalDoc}>
+            {tr("openLocalDoc")}
+          </button>
+          <button
+            type="button"
+            className="guide-link-btn"
+            onClick={openUpstream}
+            disabled={!asset.source_repo}
+          >
+            {tr("openUpstream")}
+          </button>
+        </div>
+        <p className="guide-meta">
+          <span>{tr("guideDocsLabel")}</span> {docsRel}
+        </p>
+        {guideMsg && <p className="install-msg">{guideMsg}</p>}
+      </section>
+    </div>
+  );
+}
+
+function PanelHint({ text }: { text: string }) {
+  return <p className="panel-hint">{text}</p>;
+}
+
 function App() {
+  const [uiLocale, setUiLocale] = useState<UiLocale>(() => detectDefaultLocale());
+  const tr = (key: string, vars?: Record<string, string | number>) =>
+    t(uiLocale, key, vars);
+
+  useEffect(() => {
+    persistLocale(uiLocale);
+    document.documentElement.lang = uiLocale === "zh" ? "zh-CN" : "en";
+  }, [uiLocale]);
+
   const [tab, setTab] = useState<"catalog" | "agents" | "keys">("catalog");
   const [repo, setRepo] = useState<RepoInfo | null>(null);
   const [catalog, setCatalog] = useState<Catalog | null>(null);
@@ -88,6 +272,29 @@ function App() {
   const [destDir, setDestDir] = useState("");
   const [installMsg, setInstallMsg] = useState<string>("");
   const [skillOverwrite, setSkillOverwrite] = useState(false);
+  const [promptProjectDir, setPromptProjectDir] = useState("");
+  const [promptFiles, setPromptFiles] = useState<string[]>([]);
+  const [promptSource, setPromptSource] = useState("");
+  const [promptTarget, setPromptTarget] = useState("");
+  const [promptOverwrite, setPromptOverwrite] = useState(false);
+  const [constraintTool, setConstraintTool] = useState("claude-code");
+  const [constraintProjectDir, setConstraintProjectDir] = useState("");
+  const [constraintOverwrite, setConstraintOverwrite] = useState(false);
+  const [constraintLang, setConstraintLang] = useState<"en" | "zh">("en");
+  const [constraintDetectMsg, setConstraintDetectMsg] = useState("");
+  const [habitpackConstraints, setHabitpackConstraints] = useState<
+    HabitpackConstraintInfo[]
+  >([]);
+  const [enabledConstraintIds, setEnabledConstraintIds] = useState<string[]>(
+    () => loadStoredConstraintIds(),
+  );
+  const [activeConstraintPresetId, setActiveConstraintPresetId] = useState<
+    string | null
+  >("all");
+
+  useEffect(() => {
+    persistConstraintIds(enabledConstraintIds);
+  }, [enabledConstraintIds]);
 
   const [targets, setTargets] = useState<ToolTarget[]>([]);
   const [tool, setTool] = useState("claude-code");
@@ -98,6 +305,19 @@ function App() {
   const [selectedSkillIds, setSelectedSkillIds] = useState<string[]>([]);
   const [skillFilter, setSkillFilter] = useState("");
   const [agentMsg, setAgentMsg] = useState("");
+  const [activePresetId, setActivePresetId] = useState<string | null>(null);
+  const [presetHostNote, setPresetHostNote] = useState<string | null>(null);
+
+  const [profileTools, setProfileTools] = useState<string[]>([
+    "claude-code",
+    "codex",
+  ]);
+  const [profileLang, setProfileLang] = useState<"en" | "zh">("en");
+  const [profileProjectDir, setProfileProjectDir] = useState("");
+  const [profileOverwrite, setProfileOverwrite] = useState(false);
+  const [profileIncludeMemory, setProfileIncludeMemory] = useState(true);
+  const [profileCopyPrefs, setProfileCopyPrefs] = useState(false);
+  const [profileMsg, setProfileMsg] = useState("");
 
   const [providers, setProviders] = useState<ProviderInfo[]>([]);
   const [providerId, setProviderId] = useState("deepseek");
@@ -127,6 +347,13 @@ function App() {
           setTargets(await invoke<ToolTarget[]>("tool_targets"));
         } catch {
           setTargets([]);
+        }
+        try {
+          setHabitpackConstraints(
+            await invoke<HabitpackConstraintInfo[]>("list_habitpack_constraints"),
+          );
+        } catch {
+          setHabitpackConstraints([]);
         }
         try {
           const list = await invoke<ProviderInfo[]>("list_providers");
@@ -217,6 +444,33 @@ function App() {
   async function loadPreview(asset: CatalogAsset) {
     setSelectedId(asset.id);
     setInstallMsg("");
+    setProfileMsg("");
+    setConstraintDetectMsg("");
+    setPromptFiles([]);
+    setPromptSource("");
+    setPromptTarget("");
+    if (asset.type === "constraint") {
+      setConstraintLang(habitpackLangFromAsset(asset));
+    }
+
+    if (asset.type === "prompt") {
+      try {
+        const files = await invoke<string[]>("list_prompt_files", {
+          relativePromptDir: asset.path,
+        });
+        setPromptFiles(files);
+        const preferred =
+          files.find((f) => f === "CLAUDE.md") ??
+          files.find((f) => f === "AGENTS.md") ??
+          files[0] ??
+          "";
+        setPromptSource(preferred);
+        setPromptTarget(preferred ? defaultPromptTarget(preferred) : "");
+      } catch (e) {
+        setPromptFiles([]);
+        setInstallMsg(String(e));
+      }
+    }
 
     if (asset.path_root === "repo" && looksLikeFilePath(asset.path)) {
       try {
@@ -252,7 +506,7 @@ function App() {
 
   async function installSelected() {
     if (!selected || selected.type !== "skill") {
-      setInstallMsg("Install currently supports skill folders only.");
+      setInstallMsg(tr("errSkillOnly"));
       return;
     }
     try {
@@ -261,9 +515,215 @@ function App() {
         destinationDir: destDir.trim(),
         overwrite: skillOverwrite,
       });
-      setInstallMsg(`Installed to ${out}`);
+      setInstallMsg(tr("installedTo", { path: out }));
     } catch (e) {
       setInstallMsg(String(e));
+    }
+  }
+
+  async function installSelectedPrompt() {
+    if (!selected || selected.type !== "prompt") {
+      setInstallMsg(tr("errPromptSelect"));
+      return;
+    }
+    if (!promptSource.trim()) {
+      setInstallMsg(tr("errPromptSource"));
+      return;
+    }
+    try {
+      const out = await invoke<string>("install_prompt_file", {
+        relativePromptDir: selected.path,
+        sourceFile: promptSource.trim(),
+        projectDir: promptProjectDir.trim(),
+        targetFile: promptTarget.trim() || null,
+        overwrite: promptOverwrite,
+      });
+      setInstallMsg(out);
+    } catch (e) {
+      setInstallMsg(String(e));
+    }
+  }
+
+  function habitpackLangFromAsset(asset: CatalogAsset): "en" | "zh" {
+    if (asset.language === "zh" || asset.id.endsWith("-zh")) return "zh";
+    return "en";
+  }
+
+  function toggleConstraint(id: string) {
+    setActiveConstraintPresetId(null);
+    setEnabledConstraintIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+    );
+  }
+
+  function applyConstraintPreset(preset: ConstraintPreset) {
+    setEnabledConstraintIds([...preset.constraintIds]);
+    setActiveConstraintPresetId(preset.id);
+  }
+
+  function constraintTitle(c: HabitpackConstraintInfo): string {
+    return uiLocale === "zh" ? c.title_zh : c.title_en;
+  }
+
+  const constraintPicker = (
+    <div className="constraint-picker">
+      <div className="preset-block">
+        <div className="preset-head">{tr("constraintPresets")}</div>
+        <div className="preset-row">
+          {CONSTRAINT_PRESETS.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              className={
+                activeConstraintPresetId === p.id
+                  ? "chip active"
+                  : "chip preset-chip"
+              }
+              title={tr(p.descKey)}
+              onClick={() => applyConstraintPreset(p)}
+            >
+              {tr(p.labelKey)}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="skill-picker-head">
+        <span>
+          {tr("constraintPicker")} —{" "}
+          {tr("constraintsSelected", {
+            n: enabledConstraintIds.length,
+            total: habitpackConstraints.length || ALL_CONSTRAINT_IDS.length,
+          })}
+        </span>
+        <div className="row-actions">
+          <button
+            type="button"
+            className="secondary"
+            onClick={() =>
+              applyConstraintPreset(
+                CONSTRAINT_PRESETS.find((p) => p.id === "all")!,
+              )
+            }
+          >
+            {tr("selectAllConstraints")}
+          </button>
+          <button
+            type="button"
+            className="secondary"
+            onClick={() => {
+              setActiveConstraintPresetId(null);
+              setEnabledConstraintIds([]);
+            }}
+          >
+            {tr("clearConstraints")}
+          </button>
+        </div>
+      </div>
+      <div className="skill-picker-list constraint-list">
+        {(habitpackConstraints.length > 0
+          ? habitpackConstraints
+          : ALL_CONSTRAINT_IDS.map((id, i) => ({
+              id,
+              number: i + 1,
+              title_en: id,
+              title_zh: id,
+            }))
+        ).map((c) => (
+          <label key={c.id} className="check skill-row">
+            <input
+              type="checkbox"
+              checked={enabledConstraintIds.includes(c.id)}
+              onChange={() => toggleConstraint(c.id)}
+            />
+            <span>
+              <strong>
+                {String(c.number).padStart(2, "0")} · {constraintTitle(c)}
+              </strong>
+              <span className="skill-id">{c.id}</span>
+            </span>
+          </label>
+        ))}
+      </div>
+    </div>
+  );
+
+  async function installSelectedHabitpack() {
+    if (!selected || selected.type !== "constraint") {
+      setInstallMsg(tr("errConstraintSelect"));
+      return;
+    }
+    if (enabledConstraintIds.length === 0) {
+      setInstallMsg(tr("errNoConstraints"));
+      return;
+    }
+    try {
+      const out = await invoke<string>("install_habitpack_agent", {
+        tool: constraintTool,
+        lang: constraintLang,
+        projectDir: constraintProjectDir.trim() || null,
+        overwrite: constraintOverwrite,
+        constraintIds: enabledConstraintIds,
+      });
+      setInstallMsg(out);
+    } catch (e) {
+      setInstallMsg(String(e));
+    }
+  }
+
+  async function switchHabitpackOnProject(opts: {
+    tool: string;
+    lang: "en" | "zh";
+    projectDir: string;
+    setMsg: (s: string) => void;
+  }) {
+    const dir = opts.projectDir.trim();
+    if (!dir) {
+      opts.setMsg(tr("errProjectRequiredSwitch"));
+      return;
+    }
+    if (enabledConstraintIds.length === 0) {
+      opts.setMsg(tr("errNoConstraints"));
+      return;
+    }
+    try {
+      const out = await invoke<string>("switch_habitpack_language", {
+        tool: opts.tool,
+        lang: opts.lang,
+        projectDir: dir,
+        constraintIds: enabledConstraintIds,
+      });
+      opts.setMsg(out);
+    } catch (e) {
+      opts.setMsg(String(e));
+    }
+  }
+
+  async function detectHabitpackOnProject(
+    projectDir: string,
+    setMsg: (s: string) => void,
+    setLangValue?: (lang: "en" | "zh") => void,
+  ) {
+    const dir = projectDir.trim();
+    if (!dir) {
+      setMsg(tr("errProjectRequiredSwitch"));
+      return;
+    }
+    try {
+      const detected = await invoke<string>("detect_project_habitpack_lang", {
+        projectDir: dir,
+      });
+      if (detected === "en" || detected === "zh") {
+        setLangValue?.(detected);
+        setMsg(
+          tr("detectedLang", {
+            lang: detected === "zh" ? tr("langPackZh") : tr("langPackEn"),
+          }),
+        );
+      } else {
+        setMsg(tr("detectedUnknown"));
+      }
+    } catch (e) {
+      setMsg(String(e));
     }
   }
 
@@ -271,6 +731,78 @@ function App() {
     setSelectedSkillIds((prev) =>
       prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
     );
+    setActivePresetId(null);
+  }
+
+  function presetLabel(preset: MountPreset): string {
+    const keys = PRESET_I18N[preset.id];
+    return keys ? tr(keys.label) : preset.label;
+  }
+
+  function presetDescription(preset: MountPreset): string {
+    const keys = PRESET_I18N[preset.id];
+    return keys ? tr(keys.description) : preset.description;
+  }
+
+  function presetHostNoteText(preset: MountPreset): string | null {
+    const keys = PRESET_I18N[preset.id];
+    if (keys?.hostNote) return tr(keys.hostNote);
+    return preset.hostNote ?? null;
+  }
+
+  function applyMountPreset(preset: MountPreset) {
+    const available = new Set(skillAssets.map((s) => s.id));
+    const ids = preset.skillIds.filter((id) => available.has(id));
+    setInstallConstraints(preset.installConstraints);
+    setSelectedSkillIds(ids);
+    setActivePresetId(preset.id);
+    setPresetHostNote(presetHostNoteText(preset));
+    setSkillFilter("");
+    const missing = preset.skillIds.length - ids.length;
+    const label = presetLabel(preset);
+    setAgentMsg(
+      missing > 0
+        ? tr("presetAppliedMissing", {
+            label,
+            n: ids.length,
+            missing,
+          })
+        : tr("presetApplied", { label, n: ids.length }),
+    );
+  }
+
+  function toggleProfileTool(id: string) {
+    setProfileTools((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+    );
+  }
+
+  async function applyAgentProfile() {
+    setProfileMsg("");
+    try {
+      const out = await invoke<string>("mount_agent_profile", {
+        tools: profileTools,
+        lang: profileLang,
+        projectDir: profileProjectDir.trim() || null,
+        overwrite: profileOverwrite,
+        includeMemorySkill: profileIncludeMemory,
+        copyOptionalPrefs: profileCopyPrefs,
+        constraintIds: enabledConstraintIds,
+      });
+      setProfileMsg(out);
+    } catch (e) {
+      setProfileMsg(String(e));
+    }
+  }
+
+  function sendProfileToAgentsTab() {
+    setTab("agents");
+    const preset =
+      MOUNT_PRESETS.find((p) => p.id === "cross-tool-memory") ?? null;
+    if (preset) applyMountPreset(preset);
+    if (profileProjectDir.trim()) setProjectDir(profileProjectDir.trim());
+    setLang(profileLang);
+    setOverwrite(profileOverwrite);
   }
 
   async function mountBundle() {
@@ -286,6 +818,7 @@ function App() {
         overwrite,
         installConstraints,
         relativeSkillDirs: paths,
+        constraintIds: installConstraints ? enabledConstraintIds : null,
       });
       setAgentMsg(out);
     } catch (e) {
@@ -318,164 +851,503 @@ function App() {
       <header className="header">
         <div>
           <h1>Agent Habitpack</h1>
-          <p className="sub">
-            Constraints · inventory · per-tool mount · local API keys
-          </p>
+          <p className="sub">{tr("subtitle")}</p>
         </div>
         <div className="meta">
+          <div className="lang-switch" role="group" aria-label="UI language">
+            <button
+              type="button"
+              className={uiLocale === "en" ? "chip active" : "chip"}
+              onClick={() => setUiLocale("en")}
+            >
+              {tr("langEn")}
+            </button>
+            <button
+              type="button"
+              className={uiLocale === "zh" ? "chip active" : "chip"}
+              onClick={() => setUiLocale("zh")}
+            >
+              {tr("langZh")}
+            </button>
+          </div>
           {repo ? (
             <>
-              <span title={repo.root}>Repo OK</span>
-              <span>{catalog ? `${catalog.assets.length} assets` : "…"}</span>
+              <span title={repo.root}>{tr("repoOk")}</span>
+              <span>
+                {catalog
+                  ? tr("assetsCount", { n: catalog.assets.length })
+                  : "…"}
+              </span>
             </>
           ) : (
-            <span>Resolving repo…</span>
+            <span>{tr("resolvingRepo")}</span>
           )}
         </div>
       </header>
 
       {error && <div className="banner error">{error}</div>}
 
-      <div className="toolbar">
+      <nav className="nav-tabs" aria-label="Main">
         <button
           type="button"
-          className={tab === "catalog" ? "chip active" : "chip"}
+          className={tab === "catalog" ? "nav-tab active" : "nav-tab"}
           onClick={() => setTab("catalog")}
         >
-          Catalog
+          {tr("tabCatalog")}
         </button>
         <button
           type="button"
-          className={tab === "agents" ? "chip active" : "chip"}
+          className={tab === "agents" ? "nav-tab active" : "nav-tab"}
           onClick={() => setTab("agents")}
         >
-          Agents
+          {tr("tabAgents")}
         </button>
         <button
           type="button"
-          className={tab === "keys" ? "chip active" : "chip"}
+          className={tab === "keys" ? "nav-tab active" : "nav-tab"}
           onClick={() => setTab("keys")}
         >
-          Keys
+          {tr("tabKeys")}
         </button>
-        {tab === "catalog" &&
-          (
-            ["all", "constraint", "skill", "prompt", "agent_profile"] as const
-          ).map((t) => (
-            <button
-              key={t}
-              type="button"
-              className={filter === t ? "chip active" : "chip"}
-              onClick={() => setFilter(t)}
-            >
-              {t}
-            </button>
-          ))}
-      </div>
+      </nav>
 
       {tab === "catalog" ? (
         <div className="layout">
-          <aside className="list">
-            {assets.map((a) => (
-              <button
-                key={a.id}
-                type="button"
-                className={selectedId === a.id ? "item active" : "item"}
-                onClick={() => loadPreview(a)}
-              >
-                <span className="type">{a.type}</span>
-                <span className="name">{a.name}</span>
-                <span className="lic">{a.license ?? ""}</span>
-              </button>
-            ))}
+          <aside className="list-pane">
+            <div className="list-filters" role="group" aria-label={tr("filterLabel")}>
+              <span className="list-filters-label">{tr("filterLabel")}</span>
+              <div className="list-filters-row">
+                {(
+                  [
+                    "all",
+                    "constraint",
+                    "skill",
+                    "prompt",
+                    "agent_profile",
+                  ] as const
+                ).map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    className={filter === f ? "filter-chip active" : "filter-chip"}
+                    onClick={() => setFilter(f)}
+                  >
+                    {tr(
+                      f === "all"
+                        ? "filterAll"
+                        : f === "constraint"
+                          ? "filterConstraint"
+                          : f === "skill"
+                            ? "filterSkill"
+                            : f === "prompt"
+                              ? "filterPrompt"
+                              : "filterAgentProfile",
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="list">
+              {assets.length === 0 ? (
+                <p className="empty list-empty">{tr("emptyFilter")}</p>
+              ) : (
+                assets.map((a) => (
+                  <button
+                    key={a.id}
+                    type="button"
+                    className={selectedId === a.id ? "item active" : "item"}
+                    onClick={() => loadPreview(a)}
+                  >
+                    <span className="type">{a.type}</span>
+                    <span className="name">{a.name}</span>
+                    <span className="lic">{a.license ?? ""}</span>
+                  </button>
+                ))
+              )}
+            </div>
           </aside>
 
           <section className="detail">
+            <PanelHint text={tr("catalogHint")} />
             {selected ? (
               <>
                 <h2>{selected.name}</h2>
                 <p className="id">{selected.id}</p>
                 <p className="path">{previewPath || selected.path}</p>
-                {selected.notes && <p className="src">{selected.notes}</p>}
-                {selected.source_repo && (
-                  <p className="src">{selected.source_repo}</p>
-                )}
-                {selected.type === "constraint" && (
+                {selected.license && (
                   <p className="src">
-                    Seed constraint pack — mount via Agents. Individual rule
-                    pages are under rules/ in the repo (not separate Catalog
-                    rows).
+                    {tr("license")}: {selected.license}
                   </p>
+                )}
+                <AssetGuide asset={selected} tr={tr} />
+                {selected.type === "constraint" && (
+                  <div className="install">
+                    <p className="src">{tr("constraintHelp")}</p>
+                    <p className="src">{tr("switchHabitpackLangHelp")}</p>
+                    {constraintPicker}
+                    <label>
+                      {tr("tool")}
+                      <select
+                        value={constraintTool}
+                        onChange={(e) => setConstraintTool(e.target.value)}
+                      >
+                        {targets.map((tg) => (
+                          <option key={tg.tool} value={tg.tool}>
+                            {tg.label} ({tg.scope})
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label>
+                      {tr("projectDirCursor")}
+                      <input
+                        value={constraintProjectDir}
+                        onChange={(e) =>
+                          setConstraintProjectDir(e.target.value)
+                        }
+                        placeholder={tr("projectDirPlaceholder")}
+                      />
+                    </label>
+                    <label>
+                      {tr("habitpackLanguage")}
+                      <select
+                        value={constraintLang}
+                        onChange={(e) =>
+                          setConstraintLang(e.target.value as "en" | "zh")
+                        }
+                      >
+                        <option value="en">{tr("optionEn")}</option>
+                        <option value="zh">{tr("optionZh")}</option>
+                      </select>
+                    </label>
+                    <label className="check">
+                      <input
+                        type="checkbox"
+                        checked={constraintOverwrite}
+                        onChange={(e) =>
+                          setConstraintOverwrite(e.target.checked)
+                        }
+                      />
+                      {tr("overwriteRules")}
+                    </label>
+                    <div className="row-actions">
+                      <button type="button" onClick={installSelectedHabitpack}>
+                        {tr("installHabitpack")}
+                      </button>
+                      <button
+                        type="button"
+                        className="secondary"
+                        onClick={() =>
+                          switchHabitpackOnProject({
+                            tool: constraintTool,
+                            lang: constraintLang,
+                            projectDir: constraintProjectDir,
+                            setMsg: setInstallMsg,
+                          })
+                        }
+                      >
+                        {tr("switchHabitpackLang")}
+                      </button>
+                      <button
+                        type="button"
+                        className="secondary"
+                        onClick={() =>
+                          detectHabitpackOnProject(
+                            constraintProjectDir,
+                            setConstraintDetectMsg,
+                            setConstraintLang,
+                          )
+                        }
+                      >
+                        {tr("detectLang")}
+                      </button>
+                      <button
+                        type="button"
+                        className="secondary"
+                        onClick={() => {
+                          setTab("agents");
+                          setLang(constraintLang);
+                          if (constraintProjectDir.trim()) {
+                            setProjectDir(constraintProjectDir.trim());
+                          }
+                          setTool(constraintTool);
+                          setOverwrite(constraintOverwrite);
+                          setInstallConstraints(true);
+                          const preset =
+                            MOUNT_PRESETS.find((p) => p.id === "daily-dev") ??
+                            null;
+                          if (preset) applyMountPreset(preset);
+                        }}
+                      >
+                        {tr("continueInAgents")}
+                      </button>
+                    </div>
+                    {constraintDetectMsg && (
+                      <p className="install-msg">{constraintDetectMsg}</p>
+                    )}
+                    {installMsg && (
+                      <p className="install-msg">{installMsg}</p>
+                    )}
+                  </div>
+                )}
+                {selected.type === "agent_profile" && (
+                  <div className="install">
+                    <p className="src">
+                      {tr("profileHelp")} ({MEMORY_SKILL_ID.split(".").pop()})
+                    </p>
+                    <div className="check-row">
+                      {(
+                        [
+                          ["claude-code", "Claude Code"],
+                          ["codex", "Codex"],
+                          ["cursor", "Cursor"],
+                        ] as const
+                      ).map(([id, label]) => (
+                        <label key={id} className="check">
+                          <input
+                            type="checkbox"
+                            checked={profileTools.includes(id)}
+                            onChange={() => toggleProfileTool(id)}
+                          />
+                          {label}
+                        </label>
+                      ))}
+                    </div>
+                    <label>
+                      {tr("habitpackLanguage")}
+                      <select
+                        value={profileLang}
+                        onChange={(e) =>
+                          setProfileLang(e.target.value as "en" | "zh")
+                        }
+                      >
+                        <option value="en">{tr("optionEn")}</option>
+                        <option value="zh">{tr("optionZh")}</option>
+                      </select>
+                    </label>
+                    <label>
+                      {tr("projectDirProfile")}
+                      <input
+                        value={profileProjectDir}
+                        onChange={(e) => setProfileProjectDir(e.target.value)}
+                        placeholder={tr("projectDirPlaceholder")}
+                      />
+                    </label>
+                    <label className="check">
+                      <input
+                        type="checkbox"
+                        checked={profileIncludeMemory}
+                        onChange={(e) =>
+                          setProfileIncludeMemory(e.target.checked)
+                        }
+                      />
+                      {tr("includeMemory")}
+                    </label>
+                    <label className="check">
+                      <input
+                        type="checkbox"
+                        checked={profileCopyPrefs}
+                        onChange={(e) => setProfileCopyPrefs(e.target.checked)}
+                      />
+                      {tr("copyOptionalPrefs")}
+                    </label>
+                    <label className="check">
+                      <input
+                        type="checkbox"
+                        checked={profileOverwrite}
+                        onChange={(e) => setProfileOverwrite(e.target.checked)}
+                      />
+                      {tr("overwriteProfile")}
+                    </label>
+                    <div className="row-actions">
+                      <button type="button" onClick={applyAgentProfile}>
+                        {tr("applyProfile")}
+                      </button>
+                      <button
+                        type="button"
+                        className="secondary"
+                        onClick={sendProfileToAgentsTab}
+                      >
+                        {tr("fineTuneAgents")}
+                      </button>
+                    </div>
+                    {profileMsg && (
+                      <p className="install-msg">{profileMsg}</p>
+                    )}
+                  </div>
+                )}
+                {selected.type === "prompt" && (
+                  <div className="install">
+                    <p className="src">{tr("promptHelp")}</p>
+                    <label>
+                      {tr("projectDirectory")}
+                      <input
+                        value={promptProjectDir}
+                        onChange={(e) => setPromptProjectDir(e.target.value)}
+                        placeholder={tr("projectDirPlaceholder")}
+                      />
+                    </label>
+                    <label>
+                      {tr("sourceTemplate")}
+                      <select
+                        value={promptSource}
+                        onChange={(e) => {
+                          const next = e.target.value;
+                          setPromptSource(next);
+                          setPromptTarget(defaultPromptTarget(next));
+                        }}
+                        disabled={promptFiles.length === 0}
+                      >
+                        {promptFiles.length === 0 ? (
+                          <option value="">{tr("noTemplates")}</option>
+                        ) : (
+                          promptFiles.map((f) => (
+                            <option key={f} value={f}>
+                              {f}
+                            </option>
+                          ))
+                        )}
+                      </select>
+                    </label>
+                    <label>
+                      {tr("targetFilename")}
+                      <input
+                        value={promptTarget}
+                        onChange={(e) => setPromptTarget(e.target.value)}
+                        placeholder={tr("targetPlaceholder")}
+                      />
+                    </label>
+                    <label className="check">
+                      <input
+                        type="checkbox"
+                        checked={promptOverwrite}
+                        onChange={(e) => setPromptOverwrite(e.target.checked)}
+                      />
+                      {tr("overwriteTarget")}
+                    </label>
+                    <button type="button" onClick={installSelectedPrompt}>
+                      {tr("installPrompt")}
+                    </button>
+                    {installMsg && <p className="install-msg">{installMsg}</p>}
+                  </div>
                 )}
                 {selected.type === "skill" && (
                   <div className="install">
-                    <label>
-                      Install destination (parent folder)
-                      <input
-                        value={destDir}
-                        onChange={(e) => setDestDir(e.target.value)}
-                        placeholder="C:\Users\you\.claude\skills"
-                      />
-                    </label>
+                    <div className="path-field">
+                      <span className="path-field-label">{tr("installDest")}</span>
+                      <div className="path-field-row">
+                        <input
+                          value={destDir}
+                          readOnly
+                          placeholder={tr("pickFolderPlaceholder")}
+                          title={destDir}
+                        />
+                        <button
+                          type="button"
+                          className="secondary"
+                          onClick={async () => {
+                            try {
+                              const picked = await openDialog({
+                                directory: true,
+                                multiple: false,
+                                title: tr("pickFolderTitle"),
+                                defaultPath: destDir.trim() || undefined,
+                              });
+                              if (typeof picked === "string" && picked) {
+                                setDestDir(picked);
+                              }
+                            } catch (e) {
+                              setInstallMsg(String(e));
+                            }
+                          }}
+                        >
+                          {tr("browseFolder")}
+                        </button>
+                      </div>
+                    </div>
                     <label className="check">
                       <input
                         type="checkbox"
                         checked={skillOverwrite}
                         onChange={(e) => setSkillOverwrite(e.target.checked)}
                       />
-                      Overwrite existing skill folder
+                      {tr("overwriteSkill")}
                     </label>
                     <button type="button" onClick={installSelected}>
-                      Install skill folder
+                      {tr("installSkill")}
                     </button>
                     {installMsg && <p className="install-msg">{installMsg}</p>}
                   </div>
                 )}
-                <pre className="preview">{preview || "Select an asset to preview."}</pre>
+                <pre className="preview">
+                  {preview || tr("previewPlaceholder")}
+                </pre>
               </>
             ) : (
-              <p className="empty">Select an asset from the catalog.</p>
+              <p className="empty">{tr("emptySelect")}</p>
             )}
           </section>
         </div>
       ) : tab === "agents" ? (
         <section className="detail agents-panel">
-          <h2>Mount Habitpack + inventory skills</h2>
-          <p className="empty">
-            Habitpack is the constraint base. Optionally stack inventory skills
-            into the same tool’s skills directory in one step.
-          </p>
+          <h2>{tr("agentsTitle")}</h2>
+          <PanelHint text={tr("agentsHint")} />
 
           <div className="install">
+            <div className="preset-block">
+              <div className="preset-head">{tr("mountPresets")}</div>
+              <div className="preset-row">
+                {MOUNT_PRESETS.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    className={
+                      activePresetId === p.id
+                        ? "chip active"
+                        : "chip preset-chip"
+                    }
+                    title={presetDescription(p)}
+                    onClick={() => applyMountPreset(p)}
+                  >
+                    {presetLabel(p)}
+                  </button>
+                ))}
+              </div>
+              {presetHostNote && (
+                <p className="src preset-note">
+                  {tr("hostNote")} {presetHostNote}
+                </p>
+              )}
+            </div>
+
             <label>
-              Tool
+              {tr("tool")}
               <select value={tool} onChange={(e) => setTool(e.target.value)}>
-                {targets.map((t) => (
-                  <option key={t.tool} value={t.tool}>
-                    {t.label} ({t.scope})
+                {targets.map((tg) => (
+                  <option key={tg.tool} value={tg.tool}>
+                    {tg.label} ({tg.scope})
                   </option>
                 ))}
               </select>
             </label>
 
             <label>
-              Habitpack language
+              {tr("habitpackLanguageLabel")}
               <select
                 value={lang}
                 onChange={(e) => setLang(e.target.value as "en" | "zh")}
               >
-                <option value="en">English (docs/AGENTS.en.md)</option>
-                <option value="zh">简体中文 (docs/AGENTS.md)</option>
+                <option value="en">{tr("optionEn")}</option>
+                <option value="zh">{tr("optionZh")}</option>
               </select>
             </label>
 
             <label>
-              Project directory (required for Cursor; optional for Claude/Codex
-              project scope)
+              {tr("projectDirCursor")}
               <input
                 value={projectDir}
                 onChange={(e) => setProjectDir(e.target.value)}
-                placeholder="G:\path\to\your\project"
+                placeholder={tr("projectDirPlaceholder")}
               />
             </label>
 
@@ -485,8 +1357,37 @@ function App() {
                 checked={installConstraints}
                 onChange={(e) => setInstallConstraints(e.target.checked)}
               />
-              Install Habitpack constraints (rules body)
+              {tr("installConstraints")}
             </label>
+
+            {installConstraints && constraintPicker}
+
+            <p className="src">{tr("switchHabitpackLangHelp")}</p>
+            <div className="row-actions">
+              <button
+                type="button"
+                className="secondary"
+                onClick={() =>
+                  switchHabitpackOnProject({
+                    tool,
+                    lang,
+                    projectDir,
+                    setMsg: setAgentMsg,
+                  })
+                }
+              >
+                {tr("switchHabitpackLang")}
+              </button>
+              <button
+                type="button"
+                className="secondary"
+                onClick={() =>
+                  detectHabitpackOnProject(projectDir, setAgentMsg, setLang)
+                }
+              >
+                {tr("detectLang")}
+              </button>
+            </div>
 
             <label className="check">
               <input
@@ -494,14 +1395,14 @@ function App() {
                 checked={overwrite}
                 onChange={(e) => setOverwrite(e.target.checked)}
               />
-              Overwrite existing rules / skill folders
+              {tr("overwriteRulesSkills")}
             </label>
 
             {activeTarget && (
               <p className="src">
-                Default rules path: {activeTarget.rules_path}
+                {tr("defaultRulesPath")} {activeTarget.rules_path}
                 <br />
-                Skills install dir: {activeTarget.skills_dir}
+                {tr("skillsInstallDir")} {activeTarget.skills_dir}
                 <br />
                 {activeTarget.notes}
               </p>
@@ -510,12 +1411,12 @@ function App() {
             <div className="skill-picker">
               <div className="skill-picker-head">
                 <span>
-                  Inventory skills ({selectedSkillIds.length} selected)
+                  {tr("inventorySkills", { n: selectedSkillIds.length })}
                 </span>
                 <input
                   value={skillFilter}
                   onChange={(e) => setSkillFilter(e.target.value)}
-                  placeholder="Filter skills…"
+                  placeholder={tr("filterSkills")}
                 />
               </div>
               <div className="skill-picker-list">
@@ -541,21 +1442,21 @@ function App() {
                     setSelectedSkillIds(filteredSkills.map((s) => s.id))
                   }
                 >
-                  Select filtered
+                  {tr("selectFiltered")}
                 </button>
                 <button
                   type="button"
                   className="secondary"
                   onClick={() => setSelectedSkillIds([])}
                 >
-                  Clear skills
+                  {tr("clearSkills")}
                 </button>
               </div>
             </div>
 
             <div className="row-actions">
               <button type="button" onClick={mountBundle}>
-                Mount selected
+                {tr("mountSelected")}
               </button>
             </div>
             {agentMsg && <p className="install-msg">{agentMsg}</p>}
@@ -563,16 +1464,12 @@ function App() {
         </section>
       ) : (
         <section className="detail agents-panel">
-          <h2>Provider API keys (local only)</h2>
-          <p className="empty">
-            Saves keys to Claude Code settings and/or Windows User env + Codex
-            config on this machine. Nothing is written under inventory/ or the
-            git repo. Cursor stays manual (Settings → Models).
-          </p>
+          <h2>{tr("keysTitle")}</h2>
+          <PanelHint text={tr("keysHint")} />
 
           <div className="install">
             <label>
-              Provider
+              {tr("provider")}
               <select
                 value={providerId}
                 onChange={(e) => setProviderId(e.target.value)}
@@ -586,18 +1483,18 @@ function App() {
             </label>
 
             <label>
-              API key
+              {tr("apiKey")}
               <input
                 type="password"
                 autoComplete="off"
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
-                placeholder="paste key — cleared from the form after save"
+                placeholder={tr("apiKeyPlaceholder")}
               />
             </label>
 
             <label>
-              Base URL
+              {tr("baseUrl")}
               <input
                 value={baseUrl}
                 onChange={(e) => setBaseUrl(e.target.value)}
@@ -613,7 +1510,7 @@ function App() {
                 disabled={!activeProvider?.claude_supported}
                 onChange={(e) => setWriteClaude(e.target.checked)}
               />
-              Write Claude Code (~/.claude/settings.json env)
+              {tr("writeClaude")}
             </label>
 
             <label className="check">
@@ -623,7 +1520,7 @@ function App() {
                 disabled={!activeProvider?.codex_supported}
                 onChange={(e) => setWriteCodex(e.target.checked)}
               />
-              Write Codex (~/.codex/config.toml + Windows User env)
+              {tr("writeCodex")}
             </label>
 
             <label className="check">
@@ -633,7 +1530,7 @@ function App() {
                 disabled={!writeCodex || !activeProvider?.codex_supported}
                 onChange={(e) => setActivateCodex(e.target.checked)}
               />
-              Set as active Codex model_provider
+              {tr("activateCodex")}
             </label>
 
             {activeProvider && (
@@ -646,22 +1543,26 @@ function App() {
 
             {providerStatus && (
               <p className="src status-block">
-                Status (no key values shown):
+                {tr("statusHeading")}
                 <br />
                 Claude ({providerStatus.claude_path}):{" "}
-                {providerStatus.claude_configured ? "env present" : "not set"}
+                {providerStatus.claude_configured
+                  ? tr("envPresent")
+                  : tr("notSet")}
                 <br />
                 Codex provider in {providerStatus.codex_config_path}:{" "}
-                {providerStatus.codex_provider_present ? "present" : "missing"}
+                {providerStatus.codex_provider_present
+                  ? tr("present")
+                  : tr("missing")}
                 <br />
                 User env {providerStatus.codex_env_key || "(n/a)"}:{" "}
-                {providerStatus.codex_env_set ? "set" : "not set"}
+                {providerStatus.codex_env_set ? tr("envPresent") : tr("notSet")}
               </p>
             )}
 
             <div className="row-actions">
               <button type="button" onClick={saveProviderKey}>
-                Save locally
+                {tr("saveLocally")}
               </button>
             </div>
             {keyMsg && <p className="install-msg">{keyMsg}</p>}

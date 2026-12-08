@@ -10,6 +10,6 @@ This file is inventory metadata. Upstream `SKILL.md` body is unchanged.
 | source_repo | https://github.com/jnMetaCode/superpowers-zh |
 | upstream_path | `skills/chinese-commit-conventions/` |
 | absorb_status | absorb |
-| inventory_notes | Explicit invoke; commit/changelog zh adaptations. |
+| inventory_notes | When: zh Conventional Commits / changelog templates. Slash-oriented reference. Pair Habitpack git hygiene. |
 
 See `../../ATTRIBUTION.md` and `../../INSTALL.md`.

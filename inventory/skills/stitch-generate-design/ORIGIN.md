@@ -10,6 +10,6 @@ This file is inventory metadata. Upstream `SKILL.md` body is unchanged.
 | source_repo | https://github.com/google-labs-code/stitch-skills |
 | upstream_path | `plugins/stitch-design/skills/generate-design/` |
 | absorb_status | absorb |
-| inventory_notes | Requires Stitch MCP configured on the host. Folder renamed with `stitch-` prefix for inventory clarity; skill frontmatter name may still use upstream form. |
+| inventory_notes | When: generate UI designs via Google Stitch (design). Host: Stitch MCP. Start here for new screens; install related stitch-* together. |
 
 See `../../ATTRIBUTION.md` and `../../INSTALL.md`.

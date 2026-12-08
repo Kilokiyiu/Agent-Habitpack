@@ -80,13 +80,22 @@ Small tasks → paste **P0 only** (`01`–`03`), then add one:
 </tr>
 </table>
 
-### Skill / marketplace
+### C · Desktop app (recommended for exploring more)
+
+New here? Start with the **why** above, then use the local desktop app to learn each asset in place:
+
+1. **Understand** — Habitpack is shareable agent habits (constraints / tips / keywords), not a stronger model.
+2. **Run the app** — from [`desktop/`](desktop/README.md): `npm install` then `npm run tauri dev` (needs Node + Rust; see that README).
+3. **Learn in Catalog** — each item shows **what it’s for**, **how to use**, **tips**, and links to **local docs** or the **upstream repo**.
+4. **Install** — Habitpack into your coding tool, or mount skill presets from the Agents tab.
+
+Copy-paste (A/B) still works without the app. The app is the guided path when you want inventory skills and prompts explained before installing.
 
 | Path | Use when |
 |------|----------|
+| [`desktop/`](desktop/README.md) | Browse + learn + install Habitpack / inventory (developer runbook) |
 | [`skills/agent-habitpack/`](skills/agent-habitpack/) | Local Cursor Skill (`SKILL.md` + bilingual prompts) |
 | [`inventory/`](inventory/README.md) | Extra skills, project prompt templates, cross-tool agent mount |
-| [`desktop/`](desktop/README.md) | Local Tauri app to browse/install inventory assets |
 | [Agensi · Agent Habitpack](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent) | One-step load via Agensi MCP |
 
 ---

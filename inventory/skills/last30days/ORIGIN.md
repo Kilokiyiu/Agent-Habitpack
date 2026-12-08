@@ -10,6 +10,6 @@ This file is inventory metadata. Upstream `SKILL.md` body is unchanged.
 | source_repo | https://github.com/mvanhorn/last30days-skill |
 | upstream_path | `skills/last30days/` |
 | absorb_status | absorb |
-| inventory_notes | Multi-source research skill (Reddit/X/YouTube/HN/Polymarket/web). Ships Python engine under `scripts/`; needs Python 3.12+ and optional provider API keys per SKILL.md. Demo media under `assets/` retained. |
+| inventory_notes | When: multi-source research over ~last 30 days (web/social). Host: Python 3.12+; optional API keys per SKILL.md. Pair Habitpack honesty — do not claim run success from WebSearch alone. |
 
 See `../../ATTRIBUTION.md` and `../../INSTALL.md`.

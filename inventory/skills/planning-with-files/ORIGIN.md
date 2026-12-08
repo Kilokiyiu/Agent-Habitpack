@@ -10,6 +10,6 @@ This file is inventory metadata. Upstream `SKILL.md` body is unchanged.
 | source_repo | https://github.com/mxyhi/ok-skills |
 | upstream_path | `planning-with-files/` |
 | absorb_status | absorb |
-| inventory_notes | Includes hooks and scripts; see INSTALL.md. |
+| inventory_notes | When: multi-step work needs persistent task_plan.md / findings.md (optional host hooks). Differs from planning-and-task-breakdown (in-chat task list). Pair Habitpack session continuity. |
 
 See `../../ATTRIBUTION.md` and `../../INSTALL.md`.

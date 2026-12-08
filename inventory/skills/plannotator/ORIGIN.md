@@ -10,6 +10,6 @@ This file is inventory metadata. Upstream `SKILL.md` body is unchanged.
 | source_repo | https://github.com/backnotprop/plannotator |
 | upstream_path | `apps/skills/core/plannotator/` |
 | absorb_status | absorb |
-| inventory_notes | Agent skill for the Plannotator local review app (group: core). Host still needs the Plannotator binary/app installed separately; this tree is skill markdown only, not the full monorepo. |
+| inventory_notes | When: drive the Plannotator local plan-review app from the agent. Host: Plannotator binary/app. Core entry skill; install siblings as needed. |
 
 See `../../ATTRIBUTION.md` and `../../INSTALL.md`.

@@ -12,6 +12,21 @@ Counts move as absorbs land; treat `catalog.json` as the live total.
 4. Agent profiles under `agents/`.  
 5. Install: [INSTALL.md](INSTALL.md). Desktop **Agents** mounts Habitpack constraints plus selected inventory skills together.
 
+## Notes field (desktop + tools)
+
+Every `catalog.json` asset has a short `notes` string aimed at day-to-day use: **when to use**, **host prerequisites** (if any), **how it differs from near-duplicates**, and **Habitpack pairing**. The same text is mirrored as `inventory_notes` in each asset’s `ORIGIN.md`. Upstream `SKILL.md` / prompt bodies are not rewritten for style.
+
+### Quick disambiguation
+
+| If you want… | Prefer | Not the same as |
+|--------------|--------|-----------------|
+| General pre-merge review | `code-review-and-quality` | `chinese-code-review` (slash-only zh talk); `open-code-review*` (needs `ocr` CLI) |
+| Hard bug / perf diagnosis loop | `diagnosing-bugs` | `debugging-and-error-recovery` (broader recovery coaching) |
+| Discover/install skills | `find-skills` | `using-agent-skills` (meta: which skill to call now) |
+| Persistent plan files | `planning-with-files` | `planning-and-task-breakdown` (in-chat tasks) |
+| Project `CLAUDE.md` stack template | `prompt.awesome-claude-md.*` (desktop Catalog can install) | `prompt.awesome-agents-md.*` (`AGENTS.md` agent guide) |
+| Stitch / Plannotator / FFmpeg / last30days / OCR | matching host family | Markdown-only eng skills — see host bullets in [INSTALL.md](INSTALL.md) |
+
 ## Wave summary
 
 | Wave | Sources | What landed |

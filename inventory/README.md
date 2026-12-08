@@ -26,7 +26,7 @@ Habitpack’s thirteen constraints remain the **seed** defaults under `rules/` a
 
 ## Pack notes
 
-- Upstream skill bodies are not rewritten for style; provenance lives in `ORIGIN.md`.  
+- Upstream skill bodies are not rewritten for style; provenance and day-to-use clarity live in `ORIGIN.md` (`inventory_notes`) and matching `catalog.json` `notes` (when to use, host deps, near-duplicate picks, Habitpack pairing).  
 - `unslop` is **CC-BY-4.0** (not Apache-2.0); keep author credit. Reference images are retained.  
 - `planning-with-files` and `agent-memory-setup` include scripts; read their `SKILL.md` before relying on hooks.  
 - `last30days` vendors the upstream skill tree (Python research engine + references); optional API keys stay on the host machine, never in this repo.  

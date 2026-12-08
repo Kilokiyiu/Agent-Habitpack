@@ -79,13 +79,22 @@ CLAUDE.md
 </tr>
 </table>
 
-### 技能包 / 商店
+### C · 桌面软件（想系统了解时推荐）
+
+第一次接触？先读上面的「为什么需要」，再用本地桌面端在软件里学懂每一项再安装：
+
+1. **先理解** — Habitpack 分享的是可复用的 Agent 习惯（约束 / 技巧 / 关键词），不是更强的模型。
+2. **启动软件** — 见 [`desktop/`](desktop/README.md)：在该目录执行 `npm install` 与 `npm run tauri dev`（需 Node + Rust，细节在该 README）。
+3. **在「目录」里学习** — 每项都会说明 **做什么**、**怎么用**、**技巧建议**，并可打开 **本地文档** 或 **上游仓库**。
+4. **再安装** — 把 Habitpack 装进你的编码工具，或在「挂载」页使用技能预设。
+
+不会用软件时，上面的 A/B 复制粘贴仍然有效。软件适合在安装库存技能/提示词之前先看懂说明。
 
 | 路径 | 场景 |
 |------|------|
+| [`desktop/`](desktop/README.md) | 浏览 + 学习 + 安装 Habitpack / 库存（开发者运行说明） |
 | [`skills/agent-habitpack/`](skills/agent-habitpack/) | 本地 Cursor Skill |
 | [`inventory/`](inventory/README.md) | 扩展技能、项目提示词模板、跨工具 Agent 挂载 |
-| [`desktop/`](desktop/README.md) | 本地 Tauri 管理端（浏览/安装库存） |
 | [Agensi · Agent Habitpack](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent) | 经 Agensi MCP 一键加载 |
 
 ---

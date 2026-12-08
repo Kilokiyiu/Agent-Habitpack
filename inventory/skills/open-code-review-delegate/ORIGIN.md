@@ -10,6 +10,6 @@ This file is inventory metadata. Upstream `SKILL.md` body is unchanged.
 | source_repo | https://github.com/alibaba/open-code-review |
 | upstream_path | `skills/open-code-review-delegate/` |
 | absorb_status | absorb |
-| inventory_notes | Uses the host agent model without separate OCR provider credentials. Pair with installed `ocr` CLI when needed. |
+| inventory_notes | When: OCR review but LLM work stays on the host agent model (delegate). Host: ocr CLI. Pair with open-code-review docs; not a substitute for Habitpack constraints. |
 
 See `../../ATTRIBUTION.md` and `../../INSTALL.md`.

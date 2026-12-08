@@ -10,6 +10,6 @@ This file is inventory metadata. Upstream `SKILL.md` body is unchanged.
 | source_repo | https://github.com/jnMetaCode/superpowers-zh |
 | upstream_path | `skills/chinese-documentation/` |
 | absorb_status | absorb |
-| inventory_notes | Explicit invoke; Chinese copywriting conventions. |
+| inventory_notes | When: zh docs typography (CJK spacing/punctuation). Slash-only. Pair Habitpack documentation writing. |
 
 See `../../ATTRIBUTION.md` and `../../INSTALL.md`.

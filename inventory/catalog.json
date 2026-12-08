@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "pack": "agent-habitpack-inventory",
   "seed": {
     "id": "pack.habitpack.core",
@@ -26,7 +26,12 @@
         "codex",
         "other"
       ],
-      "notes": "十三条约合并包 — Agents 挂载用的规则正文"
+      "summary": "这是本仓库的核心：十三条约束合在一起，让编码 Agent 按你的做事习惯来，而不是自作主张。",
+      "when_to_use": "只要你觉得 Agent 容易越界——偷偷重构、没跑测试却说测过、不打招呼就删文件——就可以先装这一套。适合大多数认真开发的项目，作为默认行为底线。",
+      "how_to_use": "在本页下方选好工具和语言，点「安装 Habitpack」即可写入对应规则文件。不想用软件时，也可以直接把 docs/AGENTS.md 复制进项目的 AGENTS.md 或 CLAUDE.md。若还要一并装常用技能，可以再到「挂载」页选一个预设。",
+      "tips": "小事不必十三条全开，用约束预设里的「最小集」就够；日常写代码用「日常开发」更省心。想看每一条在讲什么，打开仓库里的 rules/ 单页说明。库存里的技能是「怎么干活」的流程，不要当成另一套全局规矩叠上去。",
+      "docs_path": "docs/AGENTS.md",
+      "notes": "十三条约合并包（seed）。Desktop Catalog 可一键 Install Habitpack 到选定工具；也可在 Agents 叠加 skills/presets。"
     },
     {
       "id": "constraint.habitpack.core-en",
@@ -43,7 +48,12 @@
         "codex",
         "other"
       ],
-      "notes": "Thirteen constraints combined pack — seed rule body for Agents mount"
+      "summary": "This is the seed of the project: thirteen habits bundled so a coding agent follows how you work, instead of freelancing.",
+      "when_to_use": "Reach for it whenever agents drift—drive-by refactors, “tests passed” with no run, deletes without asking. It fits most real projects as a default behavior floor.",
+      "how_to_use": "Below, pick your tool and language, then click Install Habitpack to write the rules file. Prefer copy-paste? Drop docs/AGENTS.en.md into the project’s AGENTS.md or CLAUDE.md. To add common skills in one go, switch to the Agents tab and choose a preset.",
+      "tips": "Tiny tasks don’t need all thirteen—use the Minimal constraint preset. For normal coding, Daily coding is a comfortable default. Each rule has its own page under rules/. Inventory skills teach workflows; don’t stack them as a second global rulebook.",
+      "docs_path": "docs/AGENTS.en.md",
+      "notes": "Thirteen constraints combined pack (seed). Desktop Catalog can one-click Install Habitpack into a tool; Agents adds skills/presets."
     },
     {
       "id": "skill.agent-guide.core",
@@ -58,7 +68,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: audit/simplify AGENTS.md / CLAUDE.md / GEMINI.md without losing meaning. Pair Habitpack; keep seed constraints intact.",
+      "summary": "帮你把写得又长又散的 AGENTS.md / CLAUDE.md 收干净，尽量不丢掉原意。",
+      "when_to_use": "项目说明膨胀了、多份规则互相打架，或你想合并成一份更清楚的 Agent 配置时再用。",
+      "how_to_use": "在本页安装技能后，让 Agent 按 agent-guide 审计或精简现有说明文件。改完请自己过一眼，别盲信自动删减。",
+      "tips": "Habitpack 这类行为底线建议留着；它擅长整理「项目怎么说清楚」，不是再发明一套全局规矩。",
+      "docs_path": "skills/agent-guide/SKILL.md"
     },
     {
       "id": "skill.vvnocode.agent-memory-setup",
@@ -73,7 +89,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: shared .memory/ across multiple coding agents. Script-heavy — use setup scripts, not blind copy. Pair Habitpack session continuity; optional with cross-tool-mount profile.",
+      "summary": "给多个编码 Agent 搭一套可共用的 .memory/ 记忆目录。",
+      "when_to_use": "你同时用 Cursor、Claude Code、Codex 等，希望跨工具还能接上上次上下文时。",
+      "how_to_use": "安装后请先跑技能自带的 setup 脚本，不要整目录盲拷。也可在「挂载」里选跨工具+记忆预设，或从 cross-tool-mount 配置一并带上。",
+      "tips": "脚本偏多，装前读一眼 SKILL。和 Habitpack 的会话连续性很搭；密钥不要写进记忆文件。",
+      "docs_path": "skills/agent-memory-setup/SKILL.md"
     },
     {
       "id": "skill.superpowers-zh.chinese-code-review",
@@ -88,7 +110,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: zh review phrasing / severity labels for CN teams. Slash-only — do not auto-trigger. Not a full eng review framework (see code-review-and-quality / code-review). Pair Habitpack.",
+      "summary": "中文语境下的代码审查话术与严重级别参考，方便国内团队对齐表达。",
+      "when_to_use": "审查意见要用中文写、且希望严重程度说法统一时。它不是完整的工程审查框架。",
+      "how_to_use": "安装后用斜杠显式调用（例如 /chinese-code-review），不要设成每轮自动跑。",
+      "tips": "全面审查更适合 code-review-and-quality 或 self-ai-spec 的 code-review；本技能偏「怎么用中文说清楚」。",
+      "docs_path": "skills/chinese-code-review/SKILL.md"
     },
     {
       "id": "skill.superpowers-zh.chinese-commit-conventions",
@@ -103,7 +131,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: zh Conventional Commits / changelog templates. Slash-oriented reference. Pair Habitpack git hygiene.",
+      "summary": "中文 Conventional Commits / changelog 写法参考。",
+      "when_to_use": "团队用中文写提交说明或变更记录，又想保持约定式提交结构时。",
+      "how_to_use": "安装后按需斜杠调用，当作模板与示例，而不是自动替你 commit。",
+      "tips": "和 Habitpack 的 git 规范一起用：仍然要你点头才提交。",
+      "docs_path": "skills/chinese-commit-conventions/SKILL.md"
     },
     {
       "id": "skill.superpowers-zh.chinese-documentation",
@@ -118,7 +152,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: zh docs typography (CJK spacing/punctuation). Slash-only. Pair Habitpack documentation writing.",
+      "summary": "面向中文文档的排版与标点习惯（含中英文混排间距等）。",
+      "when_to_use": "主要交付物是中文文档，或你想统一 CJK 书写细节时。",
+      "how_to_use": "斜杠显式调用；可与 Habitpack 文档写作约束一起开。",
+      "tips": "它管的是中文表达与版式，不管架构决策怎么写——那是 documentation-and-adrs 的事。",
+      "docs_path": "skills/chinese-documentation/SKILL.md"
     },
     {
       "id": "skill.superpowers-zh.chinese-git-workflow",
@@ -133,7 +173,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: CN Git hosts (Gitee/Coding/GitLab CN/CNB) setup differences. Slash-only. Pair Habitpack git hygiene.",
+      "summary": "说明国内常见 Git 托管（Gitee、Coding、GitLab CN、CNB 等）和通用流程的差异点。",
+      "when_to_use": "仓库不在 GitHub，或团队流程跟「默认 GitHub 教程」对不上时。",
+      "how_to_use": "斜杠调用查阅；真正 push / 改远程仍要遵守 Habitpack：先说明再经你确认。",
+      "tips": "这是工作流备忘，不是替代 git 卫生约束。",
+      "docs_path": "skills/chinese-git-workflow/SKILL.md"
     },
     {
       "id": "skill.self-ai-spec.code-review",
@@ -148,7 +194,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: multilingual markdown code-review framework (checklist + report). No host CLI. Prefer vs open-code-review when ocr is unavailable. Differs from chinese-code-review (zh talk track, slash-only) and code-review-and-quality (Addy multi-dimension pre-merge). Pair Habitpack honesty/tests.",
+      "summary": "用 Markdown 做多语言代码审查：清单、步骤和报告结构都有。",
+      "when_to_use": "想要规整的审查报告，但又不想装 OCR 一类主机工具时。",
+      "how_to_use": "安装技能后，让 Agent 按该框架审查当前 diff 或 PR，并产出报告。",
+      "tips": "没有主机 CLI。和 Addy 的多维审查、中文 slash 审查各有侧重；装了 Habitpack 时记得要求真实核对，别空口说「没问题」。",
+      "docs_path": "skills/code-review/SKILL.md"
     },
     {
       "id": "skill.addyosmani.code-review-and-quality",
@@ -163,7 +215,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: multi-dimension quality review before merge (diff/PR). Markdown skill; no ocr CLI. Prefer for general eng review; use chinese-code-review only on explicit /chinese-code-review; use open-code-review* when OCR CLI is set up. Pair Habitpack.",
+      "summary": "合并前从多个质量维度做一次认真的 diff / PR 审查。",
+      "when_to_use": "发 PR 或合并前想系统看一遍，而不是只扫一眼语法。",
+      "how_to_use": "Catalog 或「日常开发 / 审查」预设安装后，直接让 Agent 按此技能审查。",
+      "tips": "纯 Markdown，不依赖 OCR。中文话术用 chinese-code-review；有 Alibaba OCR CLI 时再考虑 open-code-review。",
+      "docs_path": "skills/code-review-and-quality/SKILL.md"
     },
     {
       "id": "skill.ok-skills.codebase-design",
@@ -178,7 +236,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: design deep modules / shared design vocabulary. Pair Habitpack style consistency + scope control.",
+      "summary": "帮你把模块边界、共享概念和设计用语说清楚，再动手堆代码。",
+      "when_to_use": "要做比较深的模块设计，或团队对同一概念各说各话时。",
+      "how_to_use": "安装后，在大改前先让 Agent 按此技能梳理设计词汇与结构。",
+      "tips": "和 Habitpack 的风格一致、范围控制很配：先对齐说法，再小步改。",
+      "docs_path": "skills/codebase-design/SKILL.md"
     },
     {
       "id": "skill.addyosmani.constraint-driven-development",
@@ -193,7 +257,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: write project quality contracts (CONSTRAINTS.md) and guard silent bar-lowering. Complements Habitpack; does not replace the thirteen seed rules.",
+      "summary": "帮项目写下 CONSTRAINTS.md 一类质量契约，避免标准被悄悄放低。",
+      "when_to_use": "你已经有 Habitpack，还想把「这个项目额外不能碰的底线」写成可检查的约定时。",
+      "how_to_use": "安装后让 Agent 协助起草或更新约束文档；定稿前请你本人确认。",
+      "tips": "它补充 Habitpack，不能替换那十三条种子规则。",
+      "docs_path": "skills/constraint-driven-development/SKILL.md"
     },
     {
       "id": "skill.addyosmani.context-engineering",
@@ -208,7 +278,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: tune agent context/rules for better session quality. Pair Habitpack; do not duplicate seed constraints into ad-hoc rules.",
+      "summary": "调整 Agent 读到的上下文与规则，让这一轮对话更稳、更贴任务。",
+      "when_to_use": "同样的模型，换个项目或任务就变笨，你怀疑是上下文堆叠方式有问题时。",
+      "how_to_use": "安装后，针对当前仓库一起整理该保留、该压缩、该外置的上下文。",
+      "tips": "别把 Habitpack 原文再复制进一堆临时规则里；种子约束保持一份权威来源即可。",
+      "docs_path": "skills/context-engineering/SKILL.md"
     },
     {
       "id": "skill.addyosmani.debugging-and-error-recovery",
@@ -223,7 +299,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: systematic debug + recovery after failures/build breaks. Prefer diagnosing-bugs for hard regressions with a dedicated diagnosis loop. Pair Habitpack bug order (repro→cause→fix→verify).",
+      "summary": "构建失败、运行报错之后，按步骤排查并恢复，而不是无头苍蝇乱改。",
+      "when_to_use": "日常报错、构建挂掉、需要快速止血时。",
+      "how_to_use": "安装后在出错时唤起该技能；特别难啃的回归更推荐 diagnosing-bugs。",
+      "tips": "和 Habitpack 一致：复现 → 定位 → 修复 → 用真实输出验证。",
+      "docs_path": "skills/debugging-and-error-recovery/SKILL.md"
     },
     {
       "id": "skill.ok-skills.diagnosing-bugs",
@@ -238,7 +320,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "summary": "教 Agent 用一套诊断循环去啃难 bug 和性能回退，而不是瞎猜着改。",
+      "when_to_use": "问题说不清、偶现、或性能突然变差时很有用。一行就能修的小错，不必搬出这套流程。",
+      "how_to_use": "用本页的「安装技能文件夹」，或在「挂载」里选「日常开发 / 审查与调试」一类预设装上。装好后，直接让 Agent「按 diagnosing-bugs 排查」即可。",
+      "tips": "比一般的 debugging 技能更适合深挖。请和 Habitpack 的诚实性、测试验证一起用：先复现，再定因，再改，最后用真实输出证明。不需要额外安装主机程序。",
+      "docs_path": "skills/diagnosing-bugs/SKILL.md",
+      "notes": "When: hard bugs / perf regressions needing a diagnosis loop. Prefer over debugging-and-error-recovery for deep investigate. Strong Habitpack pair (test verification + honesty)."
     },
     {
       "id": "skill.plannotator.diagram",
@@ -254,7 +342,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream apps/skills/core/diagram/; Plannotator app installed separately"
+      "notes": "When: diagram help inside Plannotator review UI. Host: Plannotator app (not vendored). Skill markdown only.",
+      "summary": "在 Plannotator 审计划的界面里，协助处理示意图相关操作。",
+      "when_to_use": "你已经在用 Plannotator，并且需要图示辅助理解计划时。",
+      "how_to_use": "本机先装 Plannotator 应用，再装本技能，在审阅流程里按需调用。",
+      "tips": "只含技能 Markdown，应用本身不在本仓库。没有宿主应用就先别装。",
+      "docs_path": "skills/diagram/SKILL.md"
     },
     {
       "id": "skill.addyosmani.documentation-and-adrs",
@@ -269,7 +362,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: ADRs / decision docs for humans+agents. Pair Habitpack documentation writing.",
+      "summary": "把重要技术决策写成人和 Agent 都读得懂的 ADR / 决策记录。",
+      "when_to_use": "架构取舍需要留痕，或怕几周后没人记得「为什么这样」时。",
+      "how_to_use": "安装后让 Agent 按模板起草；你负责拍板措辞与结论。",
+      "tips": "可与 Habitpack 文档写作一起开；中文版式细节可再配 chinese-documentation。",
+      "docs_path": "skills/documentation-and-adrs/SKILL.md"
     },
     {
       "id": "skill.mattpocock.domain-modeling",
@@ -284,7 +383,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: sharpen domain language / model before coding. Pair Habitpack plan-first.",
+      "summary": "先把领域语言和模型谈清楚，再写代码，减少各说各话。",
+      "when_to_use": "业务名词混乱、边界不清，或开干前需要统一说法时。",
+      "how_to_use": "安装后，在编码前先跑一轮领域建模对话。",
+      "tips": "和 Habitpack 计划先行很搭；模型稳定后再进 to-spec / 实现。",
+      "docs_path": "skills/domain-modeling/SKILL.md"
     },
     {
       "id": "skill.kajisho5.ffmpeg-skill",
@@ -300,7 +405,12 @@
         "codex",
         "other"
       ],
-      "notes": "Local FFmpeg tools; host FFmpeg required; site/tests not vendored"
+      "notes": "When: agent needs local video/audio convert, trim, probe. Host: ffmpeg on PATH. Pair Habitpack for scope/honesty; not a cloud editor.",
+      "summary": "让 Agent 在本机用 FFmpeg 做音视频转换、裁剪、探测等操作。",
+      "when_to_use": "任务确实需要处理媒体文件，而不是纯写代码时。",
+      "how_to_use": "先确认本机 PATH 里有 ffmpeg，再安装本技能并说明你要的处理结果。",
+      "tips": "没有 ffmpeg 就装了也跑不动。范围要说清楚，避免 Agent 扫整盘媒体文件。",
+      "docs_path": "skills/ffmpeg-skill/SKILL.md"
     },
     {
       "id": "skill.ok-skills.find-docs",
@@ -315,7 +425,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: locate authoritative docs for a library/API. Pair Habitpack honesty (check docs before inventing APIs).",
+      "summary": "帮你找到某个库或 API 的权威文档，而不是凭印象编造。",
+      "when_to_use": "不确定接口、版本差异大，或 Habitpack 诚实性要求先查证时。",
+      "how_to_use": "安装后，在提问里点名要查官方文档；让 Agent 给出出处再动手。",
+      "tips": "和「不要发明 API」直接配套；查到的链接建议你点开确认一眼。",
+      "docs_path": "skills/find-docs/SKILL.md"
     },
     {
       "id": "skill.ok-skills.find-skills",
@@ -330,7 +446,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: discover/install skills for a capability question. Differs from using-agent-skills (meta governance of which skill to call in-session). Pair Habitpack scope control.",
+      "summary": "按你想要的能力，去发现或安装合适的 Agent Skill。",
+      "when_to_use": "你知道要干什么，但不知道该装哪一个 skill 时。",
+      "how_to_use": "安装后描述目标能力，让它帮你找候选；选中后再装具体技能。",
+      "tips": "和 using-agent-skills 不同：那个管「这次会话用哪个已装技能」，这个管「去哪发现新技能」。",
+      "docs_path": "skills/find-skills/SKILL.md"
     },
     {
       "id": "skill.addyosmani.git-workflow-and-versioning",
@@ -345,7 +467,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: commits, branches, PRs, atomic history cleanup. Pair Habitpack git hygiene (no commit/push without confirm).",
+      "summary": "围绕提交、分支、PR 和历史整理的一套稳妥 Git 工作流。",
+      "when_to_use": "协作规范要统一，或历史已经有点乱、需要干净地收一收时。",
+      "how_to_use": "安装后按技能建议操作；涉及 push、rebase、删分支仍需你明确确认。",
+      "tips": "Habitpack 的 git 卫生仍然有效：没有你的点头，不要提交或强推。",
+      "docs_path": "skills/git-workflow-and-versioning/SKILL.md"
     },
     {
       "id": "skill.mattpocock.grill-with-docs",
@@ -360,7 +488,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: relentlessly interview a plan and emit ADRs/glossary. Differs from to-spec (no interview). Pair Habitpack plan-first.",
+      "summary": "把计划拷问到底，并沉淀成 ADR、术语表等文档。",
+      "when_to_use": "方案还经不起追问，你希望在写码前把坑挖出来时。",
+      "how_to_use": "安装后丢给它你的计划或草稿，让它持续追问并输出文档。",
+      "tips": "和 to-spec 不同：这里强调访谈与拷问。适合配 Habitpack 计划先行。",
+      "docs_path": "skills/grill-with-docs/SKILL.md"
     },
     {
       "id": "skill.mattpocock.handoff",
@@ -375,7 +509,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "summary": "把当前对话收成一份交接说明，方便下一个 Agent 或下一班人接着干。",
+      "when_to_use": "长对话要收尾、换工具、换人或隔几天再开时最合适。你不想让下一轮再从零猜上下文，就用它。",
+      "how_to_use": "在本页安装技能，或用「挂载」里的「日常开发」预设一并装上。结束前跟 Agent 说一声：按 handoff 整理交接文档。",
+      "tips": "和 Habitpack 的会话连续性、目标锚定很搭；项目里若有 STATE.md，交接内容可以和它对齐。下一步路线已经清楚时，也可以再配 wayfinder 或 implement-spec。",
+      "docs_path": "skills/handoff/SKILL.md",
+      "notes": "When: compact this chat into a handoff doc for another agent. Strong Habitpack pair (session continuity / STATE.md)."
     },
     {
       "id": "skill.mattpocock.implement-spec",
@@ -390,7 +530,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: implement after to-spec / to-tickets. Differs from incremental-implementation (thin verifiable slices without Matt ticket flow). Pair Habitpack test verification.",
+      "summary": "在已有规格 / 工单之后，按规格把实现做完。",
+      "when_to_use": "to-spec 或 to-tickets 已经就绪，进入编码阶段时。",
+      "how_to_use": "先装好规格相关技能与本技能，再让 Agent「按规格实现」。",
+      "tips": "和 incremental-implementation 侧重点不同：一个跟 Matt 规格链路，一个强调可验证薄切片。",
+      "docs_path": "skills/implement-spec/SKILL.md"
     },
     {
       "id": "skill.ok-skills.improve-codebase-architecture",
@@ -405,7 +551,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: scan for deepening opportunities + HTML report + grill. Pair Habitpack plan-first; large refactors need confirm.",
+      "summary": "扫描代码里值得「加深」的设计点，给出报告，并可继续拷问取舍。",
+      "when_to_use": "你感觉架构变薄、重复变多，想系统性找改进点，而不是局部瞎重构时。",
+      "how_to_use": "安装后让它扫描并生成报告；大改前先用 Habitpack 计划先行对齐范围。",
+      "tips": "输出可能含 HTML 报告。大范围重构一定先确认文件清单，避免顺手大扫除。",
+      "docs_path": "skills/improve-codebase-architecture/SKILL.md"
     },
     {
       "id": "skill.addyosmani.incremental-implementation",
@@ -420,7 +572,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: deliver thin verifiable slices / feature-flagged rollouts. Differs from implement-spec (Matt ticket pipeline) and long-term-task (no mid-stop automation). Pair Habitpack.",
+      "summary": "把功能拆成可验证的薄切片推进，必要时用功能开关控制发布。",
+      "when_to_use": "需求不小，但你希望每一步都能看见可运行结果时。",
+      "how_to_use": "安装后明确「这一刀只做哪一小片」，完成就验证再切下一刀。",
+      "tips": "和 Matt 的 implement-spec 不同：这里更强调可验证增量。别在一个切片里塞进重构大礼包。",
+      "docs_path": "skills/incremental-implementation/SKILL.md"
     },
     {
       "id": "skill.mvanhorn.last30days",
@@ -436,7 +594,12 @@
         "codex",
         "other"
       ],
-      "notes": "Python 3.12+ engine + optional API keys; see SKILL.md / ORIGIN.md"
+      "notes": "When: multi-source research over ~last 30 days (web/social). Host: Python 3.12+; optional API keys per SKILL.md. Pair Habitpack honesty — do not claim run success from WebSearch alone.",
+      "summary": "围绕「最近大约三十天」做多来源检索与整理（网页 / 社交等）。",
+      "when_to_use": "你要的是近期动态调研，而不是仓库里的编码任务时。",
+      "how_to_use": "需要本机 Python 3.12+；按 SKILL 配置可选 API Key 后再安装使用。密钥只放本机。",
+      "tips": "依赖宿主环境。编码约束仍用 Habitpack；别把密钥写进仓库。",
+      "docs_path": "skills/last30days/SKILL.md"
     },
     {
       "id": "skill.self-ai-spec.long-term-task",
@@ -451,7 +614,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: long continuous execute-until-done tasks. Differs from wayfinder (map first) and incremental-implementation (slice discipline). Pair Habitpack goal anchoring.",
+      "summary": "支撑那种要连续推进、直到做完的长任务，减少中途散架。",
+      "when_to_use": "任务跨很多步、需要一路执行到底，而不是先画地图或只切一小片时。",
+      "how_to_use": "安装后说明完成定义，让 Agent 按长任务方式推进，并定期向你汇报卡点。",
+      "tips": "和 wayfinder（先地图）、incremental-implementation（薄切片）互补，按任务形态挑选。",
+      "docs_path": "skills/long-term-task/SKILL.md"
     },
     {
       "id": "skill.self-ai-spec.merge-agents-md",
@@ -466,7 +635,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: merge language AGENTS templates into an existing project AGENTS.md. Pair Habitpack as the behavior seed; templates are stack facts.",
+      "summary": "把某语言 / 栈的 AGENTS 模板，合并进项目里已有的 AGENTS.md。",
+      "when_to_use": "项目已有说明，又想吸收一份上游模板，而不想整文件覆盖时。",
+      "how_to_use": "安装后指明现有文件与模板来源，让 Agent 做合并草案，你再审一遍。",
+      "tips": "行为底线继续以 Habitpack 为准；模板只补充项目事实与栈约定。",
+      "docs_path": "skills/merge-agents-md/SKILL.md"
     },
     {
       "id": "skill.alibaba.open-code-review",
@@ -482,7 +657,12 @@
         "codex",
         "other"
       ],
-      "notes": "Requires host ocr CLI + LLM provider; scripts/review_pr.py included"
+      "notes": "When: structured PR/diff review via Alibaba OCR CLI (native + LLM provider). Host: ocr CLI. Prefer over markdown-only review skills when CLI is installed. Pair Habitpack test/honesty rules.",
+      "summary": "通过阿里 OCR CLI，对 PR / diff 做结构化审查（本地 CLI + 模型服务）。",
+      "when_to_use": "你已经装好 ocr，并且希望审查流程产品化、而不只靠对话里的 Markdown 时。",
+      "how_to_use": "先安装并配置主机上的 ocr CLI 与模型提供商，再装本技能按文档触发。",
+      "tips": "没有 CLI 就用不了。只想轻量审查时，优先 markdown 审查技能。",
+      "docs_path": "skills/open-code-review/SKILL.md"
     },
     {
       "id": "skill.alibaba.open-code-review-delegate",
@@ -498,7 +678,12 @@
         "codex",
         "other"
       ],
-      "notes": "Delegate mode using host agent model; pair with ocr CLI"
+      "notes": "When: OCR review but LLM work stays on the host agent model (delegate). Host: ocr CLI. Pair with open-code-review docs; not a substitute for Habitpack constraints.",
+      "summary": "同样走 OCR 审查流程，但把推理尽量留在你当前 Agent 所用的模型上。",
+      "when_to_use": "OCR 管流程，模型推理想复用现在这个对话里的模型时。",
+      "how_to_use": "主机仍需 ocr CLI；装好后按技能说明走 delegate 模式。",
+      "tips": "和 open-code-review 主技能配套阅读；宿主配置没好就先别装。",
+      "docs_path": "skills/open-code-review-delegate/SKILL.md"
     },
     {
       "id": "skill.addyosmani.planning-and-task-breakdown",
@@ -513,7 +698,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: break an existing spec into ordered tasks (Addy). Differs from to-tickets (tracer tickets) and planning-with-files (persistent md plan files). Pair Habitpack.",
+      "summary": "把已经有的规格拆成有顺序的任务列表（Addy 路线）。",
+      "when_to_use": "规格在手，需要可执行任务序，而又不是 Matt 那套 tracer ticket 时。",
+      "how_to_use": "安装后贴上规格，让 Agent 拆任务并标明依赖与验收。",
+      "tips": "和 to-tickets、planning-with-files 可对照选：一个偏工单子弹，一个偏落盘计划文件。",
+      "docs_path": "skills/planning-and-task-breakdown/SKILL.md"
     },
     {
       "id": "skill.ok-skills.planning-with-files",
@@ -528,7 +719,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: multi-step work needs persistent task_plan.md / findings.md (optional host hooks). Differs from planning-and-task-breakdown (in-chat task list). Pair Habitpack session continuity.",
+      "summary": "用 task_plan.md、findings.md 等文件把多步工作钉在磁盘上，换会话也不丢。",
+      "when_to_use": "步骤多、跨会话，或你希望计划和发现可随时打开查看时。",
+      "how_to_use": "安装技能（可选主机 hooks）；开始任务时让 Agent 维护这些计划文件。",
+      "tips": "和纯对话计划不同，重点是落盘。可与 Habitpack 会话连续性、STATE.md 一起用。",
+      "docs_path": "skills/planning-with-files/SKILL.md"
     },
     {
       "id": "skill.plannotator.plannotator",
@@ -544,7 +741,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream apps/skills/core/plannotator/; Plannotator app installed separately"
+      "notes": "When: drive the Plannotator local plan-review app from the agent. Host: Plannotator binary/app. Core entry skill; install siblings as needed.",
+      "summary": "从 Agent 侧驱动本机 Plannotator，做计划审阅的主入口技能。",
+      "when_to_use": "你用 Plannotator 看计划、收反馈，并希望 Agent 能打开和操作它时。",
+      "how_to_use": "安装 Plannotator 应用与本技能后，按 SKILL 说明启动审阅流程。",
+      "tips": "这是核心入口；annotate / review 等是配套能力。没有应用则无法使用。",
+      "docs_path": "skills/plannotator/SKILL.md"
     },
     {
       "id": "skill.plannotator.plannotator-annotate",
@@ -560,7 +762,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream apps/skills/core/plannotator-annotate/; Plannotator app installed separately"
+      "notes": "When: annotate plans in Plannotator. Host: Plannotator app. Pair with plannotator core.",
+      "summary": "在 Plannotator 里给计划加批注。",
+      "when_to_use": "审阅中需要留下具体批注时。",
+      "how_to_use": "先具备 Plannotator 与核心技能，再安装本技能并在审阅中调用。",
+      "tips": "宿主依赖与核心技能相同。",
+      "docs_path": "skills/plannotator-annotate/SKILL.md"
     },
     {
       "id": "skill.plannotator.plannotator-compound",
@@ -576,7 +783,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream apps/skills/extra/plannotator-compound/; Plannotator app installed separately"
+      "notes": "When: compound/multi-step Plannotator flows (extra). Host: Plannotator app.",
+      "summary": "Plannotator 的多步 / 组合流程（扩展能力）。",
+      "when_to_use": "单步审阅不够，需要组合动作时。",
+      "how_to_use": "在核心技能可用的前提下安装，并按扩展说明使用。",
+      "tips": "依赖本机 Plannotator。",
+      "docs_path": "skills/plannotator-compound/SKILL.md"
     },
     {
       "id": "skill.plannotator.plannotator-inbox",
@@ -592,7 +804,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream apps/skills/core/plannotator-inbox/; Plannotator app installed separately"
+      "notes": "When: triage Plannotator inbox items. Host: Plannotator app.",
+      "summary": "整理 Plannotator 收件箱里的待办项。",
+      "when_to_use": "inbox 里堆了多条反馈或任务，需要分流时。",
+      "how_to_use": "安装后在 Plannotator 工作流中调用。",
+      "tips": "依赖本机应用。",
+      "docs_path": "skills/plannotator-inbox/SKILL.md"
     },
     {
       "id": "skill.plannotator.plannotator-last",
@@ -608,7 +825,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream apps/skills/core/plannotator-last/; Plannotator app installed separately"
+      "notes": "When: resume/open the last Plannotator session. Host: Plannotator app.",
+      "summary": "打开或回到最近一次 Plannotator 会话。",
+      "when_to_use": "想接着上次审阅继续，而不是从头找文件时。",
+      "how_to_use": "安装后让 Agent 唤起 last 流程即可。",
+      "tips": "依赖本机应用。",
+      "docs_path": "skills/plannotator-last/SKILL.md"
     },
     {
       "id": "skill.plannotator.plannotator-review",
@@ -624,7 +846,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream apps/skills/core/plannotator-review/; Plannotator app installed separately"
+      "notes": "When: run a Plannotator review pass. Host: Plannotator app. Not the same as markdown code-review skills.",
+      "summary": "在 Plannotator 里跑一轮计划审阅。",
+      "when_to_use": "计划需要可视化审阅与反馈，而不是只在聊天里做 Markdown 代码审查时。",
+      "how_to_use": "装好应用与技能后启动 review；它和仓库里的 markdown 审查技能不是同一回事。",
+      "tips": "没有 Plannotator 就用不了。",
+      "docs_path": "skills/plannotator-review/SKILL.md"
     },
     {
       "id": "skill.plannotator.plannotator-setup-goal",
@@ -640,7 +867,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream apps/skills/extra/plannotator-setup-goal/; Plannotator app installed separately"
+      "notes": "When: set/clarify goals inside Plannotator (extra). Host: Plannotator app.",
+      "summary": "在 Plannotator 里设定或澄清目标（扩展）。",
+      "when_to_use": "开审前要先把目标写清楚时。",
+      "how_to_use": "配合核心技能安装使用。",
+      "tips": "依赖本机应用。",
+      "docs_path": "skills/plannotator-setup-goal/SKILL.md"
     },
     {
       "id": "skill.plannotator.plannotator-visual-explainer",
@@ -656,7 +888,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream apps/skills/extra/plannotator-visual-explainer/; Plannotator app installed separately"
+      "notes": "When: visual explanation aids in Plannotator (extra). Host: Plannotator app.",
+      "summary": "在 Plannotator 里用可视化方式辅助解释（扩展）。",
+      "when_to_use": "文字不足以说明计划或方案时。",
+      "how_to_use": "配合核心技能安装使用。",
+      "tips": "依赖本机应用。",
+      "docs_path": "skills/plannotator-visual-explainer/SKILL.md"
     },
     {
       "id": "skill.self-ai-spec.requirement-collect",
@@ -671,7 +908,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: reverse-engineer requirements from existing source. Differs from spec-driven-development (forward spec). Pair Habitpack honesty.",
+      "summary": "从现有代码反推、整理需求，补齐「现在系统到底在承诺什么」。",
+      "when_to_use": "接手老项目、文档缺失，或需求只活在代码里时。",
+      "how_to_use": "安装后指定范围，让 Agent 从源码归纳需求草案，你再确认优先级。",
+      "tips": "和从零写 PRD 的 spec-driven-development 方向相反：一个逆向，一个正向。",
+      "docs_path": "skills/requirement-collect/SKILL.md"
     },
     {
       "id": "skill.addyosmani.security-and-hardening",
@@ -686,7 +929,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: input handling, auth, OWASP-minded hardening. Pair Habitpack security floor (secrets/env, parameterized SQL).",
+      "summary": "从输入处理、鉴权、常见 OWASP 视角做一轮安全加固检查。",
+      "when_to_use": "上线前、涉及用户输入或权限改动时，想多一道安全审视。",
+      "how_to_use": "安装后让 Agent 按清单检查相关改动，并给出可落地的修复建议。",
+      "tips": "Habitpack 安全底线（密钥进环境变量、参数化查询等）仍然是最低要求。",
+      "docs_path": "skills/security-and-hardening/SKILL.md"
     },
     {
       "id": "skill.addyosmani.source-driven-development",
@@ -701,7 +950,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: ground implementation in official docs/citations. Pair Habitpack honesty (unverified labels).",
+      "summary": "实现要对着官方文档与可引用出处来，而不是靠模型记忆瞎写。",
+      "when_to_use": "框架版本敏感、API 易变，或你要求每句关键结论都有来源时。",
+      "how_to_use": "安装后要求 Agent 先引用文档再改代码；不确定就标未核实。",
+      "tips": "和 Habitpack 诚实性一致；也可搭配 find-docs 先定位权威页。",
+      "docs_path": "skills/source-driven-development/SKILL.md"
     },
     {
       "id": "skill.addyosmani.spec-driven-development",
@@ -716,7 +971,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: write a spec/PRD before coding (Addy). Differs from to-spec (Matt: conversation→spec+tracker) and requirement-collect (reverse-engineer legacy). Pair Habitpack plan-first.",
+      "summary": "动手写码前，先写出规格 / PRD（Addy 路线）。",
+      "when_to_use": "需求还在脑子里或聊天里，需要先变成可评审的规格时。",
+      "how_to_use": "安装后从目标与约束开始起草规格，你确认后再进入任务拆解或实现。",
+      "tips": "和 Matt 的 to-spec（从当前对话沉淀规格+跟踪）不一样，可按工作习惯二选一。",
+      "docs_path": "skills/spec-driven-development/SKILL.md"
     },
     {
       "id": "skill.stitch-skills.stitch-code-to-design",
@@ -732,7 +993,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream plugins/stitch-design/skills/code-to-design/; needs Stitch MCP"
+      "notes": "When: reverse existing UI code into Stitch designs (design). Host: Stitch MCP.",
+      "summary": "把现有界面代码反推成 Stitch 设计稿。",
+      "when_to_use": "你已经（或准备）接入 Stitch MCP，并且当前任务确实在做设计生成 / 导出 / 构建时。",
+      "how_to_use": "先在本机配好 Stitch MCP，再安装本技能，按 SKILL 说明触发。不会配 MCP 时，装了也无法调用。",
+      "tips": "整组 stitch-* 都依赖宿主 MCP。不必一次装全，按当前步骤选一个即可；编码行为仍建议保留 Habitpack。",
+      "docs_path": "skills/stitch-code-to-design/SKILL.md"
     },
     {
       "id": "skill.stitch-skills.stitch-design-md",
@@ -748,7 +1014,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream plugins/stitch-utilities/skills/design-md/; needs Stitch MCP"
+      "notes": "When: design-md utility workflows for Stitch (utilities). Host: Stitch MCP.",
+      "summary": "围绕 design-md 做 Stitch 相关的小工具流。",
+      "when_to_use": "你已经（或准备）接入 Stitch MCP，并且当前任务确实在做设计生成 / 导出 / 构建时。",
+      "how_to_use": "先在本机配好 Stitch MCP，再安装本技能，按 SKILL 说明触发。不会配 MCP 时，装了也无法调用。",
+      "tips": "整组 stitch-* 都依赖宿主 MCP。不必一次装全，按当前步骤选一个即可；编码行为仍建议保留 Habitpack。",
+      "docs_path": "skills/stitch-design-md/SKILL.md"
     },
     {
       "id": "skill.stitch-skills.stitch-enhance-prompt",
@@ -764,7 +1035,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream plugins/stitch-utilities/skills/enhance-prompt/; needs Stitch MCP"
+      "notes": "When: improve prompts before Stitch generation (utilities). Host: Stitch MCP.",
+      "summary": "在生成前先把提示词打磨得更清楚。",
+      "when_to_use": "你已经（或准备）接入 Stitch MCP，并且当前任务确实在做设计生成 / 导出 / 构建时。",
+      "how_to_use": "先在本机配好 Stitch MCP，再安装本技能，按 SKILL 说明触发。不会配 MCP 时，装了也无法调用。",
+      "tips": "整组 stitch-* 都依赖宿主 MCP。不必一次装全，按当前步骤选一个即可；编码行为仍建议保留 Habitpack。",
+      "docs_path": "skills/stitch-enhance-prompt/SKILL.md"
     },
     {
       "id": "skill.stitch-skills.stitch-extract-design-md",
@@ -780,7 +1056,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream plugins/stitch-design/skills/extract-design-md/; needs Stitch MCP"
+      "notes": "When: extract design notes/md from Stitch (design). Host: Stitch MCP.",
+      "summary": "从 Stitch 设计里抽出设计说明 Markdown。",
+      "when_to_use": "你已经（或准备）接入 Stitch MCP，并且当前任务确实在做设计生成 / 导出 / 构建时。",
+      "how_to_use": "先在本机配好 Stitch MCP，再安装本技能，按 SKILL 说明触发。不会配 MCP 时，装了也无法调用。",
+      "tips": "整组 stitch-* 都依赖宿主 MCP。不必一次装全，按当前步骤选一个即可；编码行为仍建议保留 Habitpack。",
+      "docs_path": "skills/stitch-extract-design-md/SKILL.md"
     },
     {
       "id": "skill.stitch-skills.stitch-extract-static-html",
@@ -796,7 +1077,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream plugins/stitch-design/skills/extract-static-html/; needs Stitch MCP"
+      "notes": "When: export static HTML from Stitch designs (design). Host: Stitch MCP.",
+      "summary": "把 Stitch 设计导出成静态 HTML。",
+      "when_to_use": "你已经（或准备）接入 Stitch MCP，并且当前任务确实在做设计生成 / 导出 / 构建时。",
+      "how_to_use": "先在本机配好 Stitch MCP，再安装本技能，按 SKILL 说明触发。不会配 MCP 时，装了也无法调用。",
+      "tips": "整组 stitch-* 都依赖宿主 MCP。不必一次装全，按当前步骤选一个即可；编码行为仍建议保留 Habitpack。",
+      "docs_path": "skills/stitch-extract-static-html/SKILL.md"
     },
     {
       "id": "skill.stitch-skills.stitch-generate-design",
@@ -812,7 +1098,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream plugins/stitch-design/skills/generate-design/; needs Stitch MCP"
+      "notes": "When: generate UI designs via Google Stitch (design). Host: Stitch MCP. Start here for new screens; install related stitch-* together.",
+      "summary": "用 Google Stitch 生成界面设计；新画面通常从这里开始。",
+      "when_to_use": "你已经（或准备）接入 Stitch MCP，并且当前任务确实在做设计生成 / 导出 / 构建时。",
+      "how_to_use": "先在本机配好 Stitch MCP，再安装本技能，按 SKILL 说明触发。不会配 MCP 时，装了也无法调用。",
+      "tips": "整组 stitch-* 都依赖宿主 MCP。不必一次装全，按当前步骤选一个即可；编码行为仍建议保留 Habitpack。",
+      "docs_path": "skills/stitch-generate-design/SKILL.md"
     },
     {
       "id": "skill.stitch-skills.stitch-manage-design-system",
@@ -828,7 +1119,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream plugins/stitch-design/skills/manage-design-system/; needs Stitch MCP"
+      "notes": "When: manage design-system context in Stitch (design). Host: Stitch MCP.",
+      "summary": "在 Stitch 里维护设计系统相关上下文。",
+      "when_to_use": "你已经（或准备）接入 Stitch MCP，并且当前任务确实在做设计生成 / 导出 / 构建时。",
+      "how_to_use": "先在本机配好 Stitch MCP，再安装本技能，按 SKILL 说明触发。不会配 MCP 时，装了也无法调用。",
+      "tips": "整组 stitch-* 都依赖宿主 MCP。不必一次装全，按当前步骤选一个即可；编码行为仍建议保留 Habitpack。",
+      "docs_path": "skills/stitch-manage-design-system/SKILL.md"
     },
     {
       "id": "skill.stitch-skills.stitch-react-components",
@@ -844,7 +1140,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream plugins/stitch-build/skills/react-components/; needs Stitch MCP"
+      "notes": "When: build React components from Stitch (build). Host: Stitch MCP.",
+      "summary": "从 Stitch 走向 React 组件实现。",
+      "when_to_use": "你已经（或准备）接入 Stitch MCP，并且当前任务确实在做设计生成 / 导出 / 构建时。",
+      "how_to_use": "先在本机配好 Stitch MCP，再安装本技能，按 SKILL 说明触发。不会配 MCP 时，装了也无法调用。",
+      "tips": "整组 stitch-* 都依赖宿主 MCP。不必一次装全，按当前步骤选一个即可；编码行为仍建议保留 Habitpack。",
+      "docs_path": "skills/stitch-react-components/SKILL.md"
     },
     {
       "id": "skill.stitch-skills.stitch-react-native",
@@ -860,7 +1161,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream plugins/stitch-build/skills/react-native/; needs Stitch MCP"
+      "notes": "When: build React Native UI from Stitch (build). Host: Stitch MCP.",
+      "summary": "从 Stitch 走向 React Native 界面。",
+      "when_to_use": "你已经（或准备）接入 Stitch MCP，并且当前任务确实在做设计生成 / 导出 / 构建时。",
+      "how_to_use": "先在本机配好 Stitch MCP，再安装本技能，按 SKILL 说明触发。不会配 MCP 时，装了也无法调用。",
+      "tips": "整组 stitch-* 都依赖宿主 MCP。不必一次装全，按当前步骤选一个即可；编码行为仍建议保留 Habitpack。",
+      "docs_path": "skills/stitch-react-native/SKILL.md"
     },
     {
       "id": "skill.stitch-skills.stitch-react-vite-dashboard",
@@ -876,7 +1182,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream plugins/stitch-build/skills/react-vite-dashboard/; needs Stitch MCP"
+      "notes": "When: scaffold React+Vite dashboard from Stitch (build). Host: Stitch MCP.",
+      "summary": "从 Stitch 脚手架出 React + Vite 后台类页面。",
+      "when_to_use": "你已经（或准备）接入 Stitch MCP，并且当前任务确实在做设计生成 / 导出 / 构建时。",
+      "how_to_use": "先在本机配好 Stitch MCP，再安装本技能，按 SKILL 说明触发。不会配 MCP 时，装了也无法调用。",
+      "tips": "整组 stitch-* 都依赖宿主 MCP。不必一次装全，按当前步骤选一个即可；编码行为仍建议保留 Habitpack。",
+      "docs_path": "skills/stitch-react-vite-dashboard/SKILL.md"
     },
     {
       "id": "skill.stitch-skills.stitch-remotion",
@@ -892,7 +1203,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream plugins/stitch-build/skills/remotion/; needs Stitch MCP"
+      "notes": "When: Remotion video UI from Stitch (build). Host: Stitch MCP.",
+      "summary": "从 Stitch 走向 Remotion 视频界面相关产出。",
+      "when_to_use": "你已经（或准备）接入 Stitch MCP，并且当前任务确实在做设计生成 / 导出 / 构建时。",
+      "how_to_use": "先在本机配好 Stitch MCP，再安装本技能，按 SKILL 说明触发。不会配 MCP 时，装了也无法调用。",
+      "tips": "整组 stitch-* 都依赖宿主 MCP。不必一次装全，按当前步骤选一个即可；编码行为仍建议保留 Habitpack。",
+      "docs_path": "skills/stitch-remotion/SKILL.md"
     },
     {
       "id": "skill.stitch-skills.stitch-shadcn-ui",
@@ -908,7 +1224,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream plugins/stitch-build/skills/shadcn-ui/; needs Stitch MCP"
+      "notes": "When: shadcn/ui-oriented Stitch build (build). Host: Stitch MCP.",
+      "summary": "偏 shadcn/ui 路线的 Stitch 构建流程。",
+      "when_to_use": "你已经（或准备）接入 Stitch MCP，并且当前任务确实在做设计生成 / 导出 / 构建时。",
+      "how_to_use": "先在本机配好 Stitch MCP，再安装本技能，按 SKILL 说明触发。不会配 MCP 时，装了也无法调用。",
+      "tips": "整组 stitch-* 都依赖宿主 MCP。不必一次装全，按当前步骤选一个即可；编码行为仍建议保留 Habitpack。",
+      "docs_path": "skills/stitch-shadcn-ui/SKILL.md"
     },
     {
       "id": "skill.stitch-skills.stitch-site-md",
@@ -924,7 +1245,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream plugins/stitch-utilities/skills/site-md/; needs Stitch MCP"
+      "notes": "When: site-md utility for Stitch sites (utilities). Host: Stitch MCP.",
+      "summary": "站点类 site-md 工具流。",
+      "when_to_use": "你已经（或准备）接入 Stitch MCP，并且当前任务确实在做设计生成 / 导出 / 构建时。",
+      "how_to_use": "先在本机配好 Stitch MCP，再安装本技能，按 SKILL 说明触发。不会配 MCP 时，装了也无法调用。",
+      "tips": "整组 stitch-* 都依赖宿主 MCP。不必一次装全，按当前步骤选一个即可；编码行为仍建议保留 Habitpack。",
+      "docs_path": "skills/stitch-site-md/SKILL.md"
     },
     {
       "id": "skill.stitch-skills.stitch-stitch-loop",
@@ -940,7 +1266,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream plugins/stitch-utilities/skills/stitch-loop/; needs Stitch MCP"
+      "notes": "When: iterative stitch-loop refine cycle (utilities). Host: Stitch MCP.",
+      "summary": "在 Stitch 里做迭代打磨的循环流程。",
+      "when_to_use": "你已经（或准备）接入 Stitch MCP，并且当前任务确实在做设计生成 / 导出 / 构建时。",
+      "how_to_use": "先在本机配好 Stitch MCP，再安装本技能，按 SKILL 说明触发。不会配 MCP 时，装了也无法调用。",
+      "tips": "整组 stitch-* 都依赖宿主 MCP。不必一次装全，按当前步骤选一个即可；编码行为仍建议保留 Habitpack。",
+      "docs_path": "skills/stitch-stitch-loop/SKILL.md"
     },
     {
       "id": "skill.stitch-skills.stitch-taste-design",
@@ -956,7 +1287,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream plugins/stitch-utilities/skills/taste-design/; needs Stitch MCP"
+      "notes": "When: taste/direction passes for Stitch designs (utilities). Host: Stitch MCP.",
+      "summary": "做设计方向 / 品味筛选的一轮。",
+      "when_to_use": "你已经（或准备）接入 Stitch MCP，并且当前任务确实在做设计生成 / 导出 / 构建时。",
+      "how_to_use": "先在本机配好 Stitch MCP，再安装本技能，按 SKILL 说明触发。不会配 MCP 时，装了也无法调用。",
+      "tips": "整组 stitch-* 都依赖宿主 MCP。不必一次装全，按当前步骤选一个即可；编码行为仍建议保留 Habitpack。",
+      "docs_path": "skills/stitch-taste-design/SKILL.md"
     },
     {
       "id": "skill.stitch-skills.stitch-upload-to-stitch",
@@ -972,7 +1308,12 @@
         "codex",
         "other"
       ],
-      "notes": "Upstream plugins/stitch-design/skills/upload-to-stitch/; needs Stitch MCP"
+      "notes": "When: upload assets/designs into Stitch (design). Host: Stitch MCP.",
+      "summary": "把素材或设计上传进 Stitch。",
+      "when_to_use": "你已经（或准备）接入 Stitch MCP，并且当前任务确实在做设计生成 / 导出 / 构建时。",
+      "how_to_use": "先在本机配好 Stitch MCP，再安装本技能，按 SKILL 说明触发。不会配 MCP 时，装了也无法调用。",
+      "tips": "整组 stitch-* 都依赖宿主 MCP。不必一次装全，按当前步骤选一个即可；编码行为仍建议保留 Habitpack。",
+      "docs_path": "skills/stitch-upload-to-stitch/SKILL.md"
     },
     {
       "id": "skill.ok-skills.tdd",
@@ -987,7 +1328,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: red-green-refactor / test-first features or bugfixes. Pair Habitpack test verification — do not delete tests to go green.",
+      "summary": "按红-绿-重构推进功能或修 bug，先定测试再写实现。",
+      "when_to_use": "你希望行为有测试托底，或 bug 修复必须先锁再现条件时。",
+      "how_to_use": "安装后明确「先写失败测试」；每一步都要看到真实测试输出。",
+      "tips": "Habitpack 测试验证：没有跑过就不要说做完。",
+      "docs_path": "skills/tdd/SKILL.md"
     },
     {
       "id": "skill.mattpocock.to-spec",
@@ -1002,7 +1349,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: turn current chat into a published spec (Matt). Differs from spec-driven-development (greenfield PRD) and grill-with-docs (interview+ADRs). Pair Habitpack plan-first.",
+      "summary": "把当前对话沉淀成一份可发布的规格（Matt 路线）。",
+      "when_to_use": "聊了很久方案，需要收成正式规格再往下拆时。",
+      "how_to_use": "安装后让 Agent 从本会话导出规格；确认后再 to-tickets 或实现。",
+      "tips": "偏「对话 → 规格」。从零写 PRD 也可用 Addy 的 spec-driven-development。",
+      "docs_path": "skills/to-spec/SKILL.md"
     },
     {
       "id": "skill.mattpocock.to-tickets",
@@ -1017,7 +1370,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: break plan/spec into tracer-bullet tickets (Matt). Differs from planning-and-task-breakdown. Follow with implement-spec. Pair Habitpack.",
+      "summary": "把计划或规格拆成可执行的 tracer-bullet 工单。",
+      "when_to_use": "规格有了，需要一组能穿云破雾的小工单时。",
+      "how_to_use": "在 to-spec 之后调用；让 Agent 产出工单列表并标明验收。",
+      "tips": "和 Addy 的任务拆解、planning-with-files 可以对照，看你更想要工单还是计划文件。",
+      "docs_path": "skills/to-tickets/SKILL.md"
     },
     {
       "id": "skill.ok-skills.unslop",
@@ -1032,7 +1391,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: de-AI-slop UI toward distinctive design. Host: none beyond images in skill. Pair Habitpack frontend constraints if UI work. License CC-BY-4.0 — keep credit.",
+      "summary": "把偏「AI 味」的界面，往更有辨识度的设计上收。",
+      "when_to_use": "UI 看起来千篇一律、像生成模板，你想拉开风格时。",
+      "how_to_use": "安装后带上现状截图或页面，按技能流程改视觉方向。",
+      "tips": "技能内含参考图。前端改动仍要遵守项目既有设计约束（Habitpack 前端条）。",
+      "docs_path": "skills/unslop/SKILL.md"
     },
     {
       "id": "skill.addyosmani.using-agent-skills",
@@ -1047,7 +1412,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: meta — decide which installed skill to invoke this session. Differs from find-skills (discover/install new ones). Pair Habitpack + mounted inventory.",
+      "summary": "元技能：帮你决定「这一轮该调用哪个已安装技能」。",
+      "when_to_use": "技能装多了，开工前想先挑对工具时。",
+      "how_to_use": "安装后先问它本次任务该唤起哪些技能，再去执行那些技能。",
+      "tips": "发现新技能用 find-skills；这里不管下载，只管选用。",
+      "docs_path": "skills/using-agent-skills/SKILL.md"
     },
     {
       "id": "skill.mattpocock.wayfinder",
@@ -1062,7 +1433,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: map work too large for one agent session as decision tickets. Differs from long-term-task (continuous execute-to-done). Pair Habitpack goal anchoring.",
+      "summary": "把大到单会话做不完的工作，拆成决策型工单地图。",
+      "when_to_use": "范围太大、路径不明，需要先画「怎么走」而不是埋头干时。",
+      "how_to_use": "安装后描述最终目标，让它产出决策票与路径；再按票执行。",
+      "tips": "和 long-term-task（持续执行）不同：wayfinder 先地图。",
+      "docs_path": "skills/wayfinder/SKILL.md"
     },
     {
       "id": "skill.mattpocock.writing-for-agents",
@@ -1077,7 +1454,13 @@
         "claude-code",
         "codex",
         "other"
-      ]
+      ],
+      "notes": "When: authoring skills or editing AGENTS/CLAUDE for agents. Pair Habitpack documentation writing.",
+      "summary": "教你怎么写给 Agent 读的技能说明，或改好 AGENTS / CLAUDE。",
+      "when_to_use": "你在创作 skill，或发现现有说明 Agent 总读歪时。",
+      "how_to_use": "安装后带着草稿一起改结构、触发词与边界说明。",
+      "tips": "可与 Habitpack 文档写作一起用；写完用真实对话试触发。",
+      "docs_path": "skills/writing-for-agents/SKILL.md"
     },
     {
       "id": "prompt.awesome-claude-md.cli-tool",
@@ -1091,7 +1474,13 @@
         "claude-code",
         "cursor",
         "codex"
-      ]
+      ],
+      "notes": "When: drop-in CLAUDE.md stack template (cli-tool). Family: awesome-claude-md (CLAUDE.md project facts). Differs from awesome-agents-md (AGENTS.md agent guide). Pair Habitpack for behavior; edit paths after copy. Desktop Catalog can copy the template into a project root.",
+      "summary": "一份可放入项目的 CLAUDE.md 模板，面向「cli-tool」技术栈的常见事实与约定。",
+      "when_to_use": "你在用 Claude Code（或兼容 CLAUDE.md 的环境）做 cli-tool 项目，想快速有一份像样的项目说明时。",
+      "how_to_use": "在本页选模板文件，填好项目目录后安装到仓库根目录。行为约束请另外安装 Habitpack，不要指望模板单独管住 Agent。",
+      "tips": "同一仓库不要同时丢两套互相打架的全局说明。若更偏向 AGENTS.md，看 awesome-agents-md 家族。",
+      "docs_path": "prompts/awesome-claude-md/cli-tool/CLAUDE.md"
     },
     {
       "id": "prompt.awesome-claude-md.fullstack-saas",
@@ -1105,7 +1494,13 @@
         "claude-code",
         "cursor",
         "codex"
-      ]
+      ],
+      "notes": "When: drop-in CLAUDE.md stack template (fullstack-saas). Family: awesome-claude-md (CLAUDE.md project facts). Differs from awesome-agents-md (AGENTS.md agent guide). Pair Habitpack for behavior; edit paths after copy. Desktop Catalog can copy the template into a project root.",
+      "summary": "一份可放入项目的 CLAUDE.md 模板，面向「fullstack-saas」技术栈的常见事实与约定。",
+      "when_to_use": "你在用 Claude Code（或兼容 CLAUDE.md 的环境）做 fullstack-saas 项目，想快速有一份像样的项目说明时。",
+      "how_to_use": "在本页选模板文件，填好项目目录后安装到仓库根目录。行为约束请另外安装 Habitpack，不要指望模板单独管住 Agent。",
+      "tips": "同一仓库不要同时丢两套互相打架的全局说明。若更偏向 AGENTS.md，看 awesome-agents-md 家族。",
+      "docs_path": "prompts/awesome-claude-md/fullstack-saas/CLAUDE.md"
     },
     {
       "id": "prompt.awesome-claude-md.go",
@@ -1119,7 +1514,13 @@
         "claude-code",
         "cursor",
         "codex"
-      ]
+      ],
+      "notes": "When: drop-in CLAUDE.md stack template (go). Family: awesome-claude-md (CLAUDE.md project facts). Differs from awesome-agents-md (AGENTS.md agent guide). Pair Habitpack for behavior; edit paths after copy. Desktop Catalog can copy the template into a project root.",
+      "summary": "一份可放入项目的 CLAUDE.md 模板，面向「go」技术栈的常见事实与约定。",
+      "when_to_use": "你在用 Claude Code（或兼容 CLAUDE.md 的环境）做 go 项目，想快速有一份像样的项目说明时。",
+      "how_to_use": "在本页选模板文件，填好项目目录后安装到仓库根目录。行为约束请另外安装 Habitpack，不要指望模板单独管住 Agent。",
+      "tips": "同一仓库不要同时丢两套互相打架的全局说明。若更偏向 AGENTS.md，看 awesome-agents-md 家族。",
+      "docs_path": "prompts/awesome-claude-md/go/CLAUDE.md"
     },
     {
       "id": "prompt.awesome-agents-md.go-stdlib",
@@ -1133,7 +1534,13 @@
         "cursor",
         "claude-code",
         "codex"
-      ]
+      ],
+      "notes": "When: drop-in AGENTS.md stack guide (go-stdlib). Family: awesome-agents-md (agent-oriented). Differs from awesome-claude-md (CLAUDE.md). Pair Habitpack for behavior; edit after copy. Desktop Catalog can copy the template into a project root.",
+      "summary": "一份面向 Agent 的 AGENTS.md 栈指南模板（go-stdlib）。",
+      "when_to_use": "项目以 AGENTS.md 为主配置，且技术栈接近 go-stdlib 时。",
+      "how_to_use": "用 Catalog 安装到项目根目录，文件名按你工具链选择 AGENTS.md。建议再装 Habitpack 作为行为底线。",
+      "tips": "和 awesome-claude-md 是不同家族：一个偏 AGENTS，一个偏 CLAUDE。一般选一族即可。",
+      "docs_path": "prompts/awesome-agents-md/go-stdlib/AGENTS.md"
     },
     {
       "id": "prompt.awesome-claude-md.monorepo",
@@ -1147,7 +1554,13 @@
         "claude-code",
         "cursor",
         "codex"
-      ]
+      ],
+      "notes": "When: drop-in CLAUDE.md stack template (monorepo). Family: awesome-claude-md (CLAUDE.md project facts). Differs from awesome-agents-md (AGENTS.md agent guide). Pair Habitpack for behavior; edit paths after copy. Desktop Catalog can copy the template into a project root.",
+      "summary": "一份可放入项目的 CLAUDE.md 模板，面向「monorepo」技术栈的常见事实与约定。",
+      "when_to_use": "你在用 Claude Code（或兼容 CLAUDE.md 的环境）做 monorepo 项目，想快速有一份像样的项目说明时。",
+      "how_to_use": "在本页选模板文件，填好项目目录后安装到仓库根目录。行为约束请另外安装 Habitpack，不要指望模板单独管住 Agent。",
+      "tips": "同一仓库不要同时丢两套互相打架的全局说明。若更偏向 AGENTS.md，看 awesome-agents-md 家族。",
+      "docs_path": "prompts/awesome-claude-md/monorepo/CLAUDE.md"
     },
     {
       "id": "prompt.awesome-agents-md.nestjs",
@@ -1161,7 +1574,13 @@
         "cursor",
         "claude-code",
         "codex"
-      ]
+      ],
+      "notes": "When: drop-in AGENTS.md stack guide (nestjs). Family: awesome-agents-md (agent-oriented). Differs from awesome-claude-md (CLAUDE.md). Pair Habitpack for behavior; edit after copy. Desktop Catalog can copy the template into a project root.",
+      "summary": "一份面向 Agent 的 AGENTS.md 栈指南模板（nestjs）。",
+      "when_to_use": "项目以 AGENTS.md 为主配置，且技术栈接近 nestjs 时。",
+      "how_to_use": "用 Catalog 安装到项目根目录，文件名按你工具链选择 AGENTS.md。建议再装 Habitpack 作为行为底线。",
+      "tips": "和 awesome-claude-md 是不同家族：一个偏 AGENTS，一个偏 CLAUDE。一般选一族即可。",
+      "docs_path": "prompts/awesome-agents-md/nestjs/AGENTS.md"
     },
     {
       "id": "prompt.awesome-claude-md.nextjs",
@@ -1175,7 +1594,13 @@
         "claude-code",
         "cursor",
         "codex"
-      ]
+      ],
+      "notes": "When: drop-in CLAUDE.md stack template (nextjs). Family: awesome-claude-md (CLAUDE.md project facts). Differs from awesome-agents-md (AGENTS.md agent guide). Pair Habitpack for behavior; edit paths after copy. Desktop Catalog can copy the template into a project root.",
+      "summary": "一份可放入项目的 CLAUDE.md 模板，面向「nextjs」技术栈的常见事实与约定。",
+      "when_to_use": "你在用 Claude Code（或兼容 CLAUDE.md 的环境）做 nextjs 项目，想快速有一份像样的项目说明时。",
+      "how_to_use": "在本页选模板文件，填好项目目录后安装到仓库根目录。行为约束请另外安装 Habitpack，不要指望模板单独管住 Agent。",
+      "tips": "同一仓库不要同时丢两套互相打架的全局说明。若更偏向 AGENTS.md，看 awesome-agents-md 家族。",
+      "docs_path": "prompts/awesome-claude-md/nextjs/CLAUDE.md"
     },
     {
       "id": "prompt.awesome-agents-md.nextjs-15",
@@ -1189,7 +1614,13 @@
         "cursor",
         "claude-code",
         "codex"
-      ]
+      ],
+      "notes": "When: drop-in AGENTS.md stack guide (nextjs-15). Family: awesome-agents-md (agent-oriented). Differs from awesome-claude-md (CLAUDE.md). Pair Habitpack for behavior; edit after copy. Desktop Catalog can copy the template into a project root.",
+      "summary": "一份面向 Agent 的 AGENTS.md 栈指南模板（nextjs-15）。",
+      "when_to_use": "项目以 AGENTS.md 为主配置，且技术栈接近 nextjs-15 时。",
+      "how_to_use": "用 Catalog 安装到项目根目录，文件名按你工具链选择 AGENTS.md。建议再装 Habitpack 作为行为底线。",
+      "tips": "和 awesome-claude-md 是不同家族：一个偏 AGENTS，一个偏 CLAUDE。一般选一族即可。",
+      "docs_path": "prompts/awesome-agents-md/nextjs-15/AGENTS.md"
     },
     {
       "id": "prompt.awesome-claude-md.python",
@@ -1203,7 +1634,13 @@
         "claude-code",
         "cursor",
         "codex"
-      ]
+      ],
+      "notes": "When: drop-in CLAUDE.md stack template (python). Family: awesome-claude-md (CLAUDE.md project facts). Differs from awesome-agents-md (AGENTS.md agent guide). Pair Habitpack for behavior; edit paths after copy. Desktop Catalog can copy the template into a project root.",
+      "summary": "一份可放入项目的 CLAUDE.md 模板，面向「python」技术栈的常见事实与约定。",
+      "when_to_use": "你在用 Claude Code（或兼容 CLAUDE.md 的环境）做 python 项目，想快速有一份像样的项目说明时。",
+      "how_to_use": "在本页选模板文件，填好项目目录后安装到仓库根目录。行为约束请另外安装 Habitpack，不要指望模板单独管住 Agent。",
+      "tips": "同一仓库不要同时丢两套互相打架的全局说明。若更偏向 AGENTS.md，看 awesome-agents-md 家族。",
+      "docs_path": "prompts/awesome-claude-md/python/CLAUDE.md"
     },
     {
       "id": "prompt.awesome-agents-md.python-fastapi",
@@ -1217,7 +1654,13 @@
         "cursor",
         "claude-code",
         "codex"
-      ]
+      ],
+      "notes": "When: drop-in AGENTS.md stack guide (python-fastapi). Family: awesome-agents-md (agent-oriented). Differs from awesome-claude-md (CLAUDE.md). Pair Habitpack for behavior; edit after copy. Desktop Catalog can copy the template into a project root.",
+      "summary": "一份面向 Agent 的 AGENTS.md 栈指南模板（python-fastapi）。",
+      "when_to_use": "项目以 AGENTS.md 为主配置，且技术栈接近 python-fastapi 时。",
+      "how_to_use": "用 Catalog 安装到项目根目录，文件名按你工具链选择 AGENTS.md。建议再装 Habitpack 作为行为底线。",
+      "tips": "和 awesome-claude-md 是不同家族：一个偏 AGENTS，一个偏 CLAUDE。一般选一族即可。",
+      "docs_path": "prompts/awesome-agents-md/python-fastapi/AGENTS.md"
     },
     {
       "id": "prompt.awesome-claude-md.react",
@@ -1231,7 +1674,13 @@
         "claude-code",
         "cursor",
         "codex"
-      ]
+      ],
+      "notes": "When: drop-in CLAUDE.md stack template (react). Family: awesome-claude-md (CLAUDE.md project facts). Differs from awesome-agents-md (AGENTS.md agent guide). Pair Habitpack for behavior; edit paths after copy. Desktop Catalog can copy the template into a project root.",
+      "summary": "一份可放入项目的 CLAUDE.md 模板，面向「react」技术栈的常见事实与约定。",
+      "when_to_use": "你在用 Claude Code（或兼容 CLAUDE.md 的环境）做 react 项目，想快速有一份像样的项目说明时。",
+      "how_to_use": "在本页选模板文件，填好项目目录后安装到仓库根目录。行为约束请另外安装 Habitpack，不要指望模板单独管住 Agent。",
+      "tips": "同一仓库不要同时丢两套互相打架的全局说明。若更偏向 AGENTS.md，看 awesome-agents-md 家族。",
+      "docs_path": "prompts/awesome-claude-md/react/CLAUDE.md"
     },
     {
       "id": "prompt.awesome-claude-md.rust",
@@ -1245,7 +1694,13 @@
         "claude-code",
         "cursor",
         "codex"
-      ]
+      ],
+      "notes": "When: drop-in CLAUDE.md stack template (rust). Family: awesome-claude-md (CLAUDE.md project facts). Differs from awesome-agents-md (AGENTS.md agent guide). Pair Habitpack for behavior; edit paths after copy. Desktop Catalog can copy the template into a project root.",
+      "summary": "一份可放入项目的 CLAUDE.md 模板，面向「rust」技术栈的常见事实与约定。",
+      "when_to_use": "你在用 Claude Code（或兼容 CLAUDE.md 的环境）做 rust 项目，想快速有一份像样的项目说明时。",
+      "how_to_use": "在本页选模板文件，填好项目目录后安装到仓库根目录。行为约束请另外安装 Habitpack，不要指望模板单独管住 Agent。",
+      "tips": "同一仓库不要同时丢两套互相打架的全局说明。若更偏向 AGENTS.md，看 awesome-agents-md 家族。",
+      "docs_path": "prompts/awesome-claude-md/rust/CLAUDE.md"
     },
     {
       "id": "prompt.awesome-agents-md.rust-axum",
@@ -1259,7 +1714,13 @@
         "cursor",
         "claude-code",
         "codex"
-      ]
+      ],
+      "notes": "When: drop-in AGENTS.md stack guide (rust-axum). Family: awesome-agents-md (agent-oriented). Differs from awesome-claude-md (CLAUDE.md). Pair Habitpack for behavior; edit after copy. Desktop Catalog can copy the template into a project root.",
+      "summary": "一份面向 Agent 的 AGENTS.md 栈指南模板（rust-axum）。",
+      "when_to_use": "项目以 AGENTS.md 为主配置，且技术栈接近 rust-axum 时。",
+      "how_to_use": "用 Catalog 安装到项目根目录，文件名按你工具链选择 AGENTS.md。建议再装 Habitpack 作为行为底线。",
+      "tips": "和 awesome-claude-md 是不同家族：一个偏 AGENTS，一个偏 CLAUDE。一般选一族即可。",
+      "docs_path": "prompts/awesome-agents-md/rust-axum/AGENTS.md"
     },
     {
       "id": "prompt.awesome-agents-md.svelte-kit",
@@ -1273,7 +1734,13 @@
         "cursor",
         "claude-code",
         "codex"
-      ]
+      ],
+      "notes": "When: drop-in AGENTS.md stack guide (svelte-kit). Family: awesome-agents-md (agent-oriented). Differs from awesome-claude-md (CLAUDE.md). Pair Habitpack for behavior; edit after copy. Desktop Catalog can copy the template into a project root.",
+      "summary": "一份面向 Agent 的 AGENTS.md 栈指南模板（svelte-kit）。",
+      "when_to_use": "项目以 AGENTS.md 为主配置，且技术栈接近 svelte-kit 时。",
+      "how_to_use": "用 Catalog 安装到项目根目录，文件名按你工具链选择 AGENTS.md。建议再装 Habitpack 作为行为底线。",
+      "tips": "和 awesome-claude-md 是不同家族：一个偏 AGENTS，一个偏 CLAUDE。一般选一族即可。",
+      "docs_path": "prompts/awesome-agents-md/svelte-kit/AGENTS.md"
     },
     {
       "id": "prompt.awesome-claude-md.tauri",
@@ -1287,7 +1754,13 @@
         "claude-code",
         "cursor",
         "codex"
-      ]
+      ],
+      "notes": "When: drop-in CLAUDE.md stack template (tauri). Family: awesome-claude-md (CLAUDE.md project facts). Differs from awesome-agents-md (AGENTS.md agent guide). Pair Habitpack for behavior; edit paths after copy. Desktop Catalog can copy the template into a project root.",
+      "summary": "一份可放入项目的 CLAUDE.md 模板，面向「tauri」技术栈的常见事实与约定。",
+      "when_to_use": "你在用 Claude Code（或兼容 CLAUDE.md 的环境）做 tauri 项目，想快速有一份像样的项目说明时。",
+      "how_to_use": "在本页选模板文件，填好项目目录后安装到仓库根目录。行为约束请另外安装 Habitpack，不要指望模板单独管住 Agent。",
+      "tips": "同一仓库不要同时丢两套互相打架的全局说明。若更偏向 AGENTS.md，看 awesome-agents-md 家族。",
+      "docs_path": "prompts/awesome-claude-md/tauri/CLAUDE.md"
     },
     {
       "id": "prompt.awesome-agents-md.tauri",
@@ -1301,7 +1774,13 @@
         "cursor",
         "claude-code",
         "codex"
-      ]
+      ],
+      "notes": "When: drop-in AGENTS.md stack guide (tauri). Family: awesome-agents-md (agent-oriented). Differs from awesome-claude-md (CLAUDE.md). Pair Habitpack for behavior; edit after copy. Desktop Catalog can copy the template into a project root.",
+      "summary": "一份面向 Agent 的 AGENTS.md 栈指南模板（tauri）。",
+      "when_to_use": "项目以 AGENTS.md 为主配置，且技术栈接近 tauri 时。",
+      "how_to_use": "用 Catalog 安装到项目根目录，文件名按你工具链选择 AGENTS.md。建议再装 Habitpack 作为行为底线。",
+      "tips": "和 awesome-claude-md 是不同家族：一个偏 AGENTS，一个偏 CLAUDE。一般选一族即可。",
+      "docs_path": "prompts/awesome-agents-md/tauri/AGENTS.md"
     },
     {
       "id": "prompt.awesome-claude-md.typescript",
@@ -1315,7 +1794,13 @@
         "claude-code",
         "cursor",
         "codex"
-      ]
+      ],
+      "notes": "When: drop-in CLAUDE.md stack template (typescript). Family: awesome-claude-md (CLAUDE.md project facts). Differs from awesome-agents-md (AGENTS.md agent guide). Pair Habitpack for behavior; edit paths after copy. Desktop Catalog can copy the template into a project root.",
+      "summary": "一份可放入项目的 CLAUDE.md 模板，面向「typescript」技术栈的常见事实与约定。",
+      "when_to_use": "你在用 Claude Code（或兼容 CLAUDE.md 的环境）做 typescript 项目，想快速有一份像样的项目说明时。",
+      "how_to_use": "在本页选模板文件，填好项目目录后安装到仓库根目录。行为约束请另外安装 Habitpack，不要指望模板单独管住 Agent。",
+      "tips": "同一仓库不要同时丢两套互相打架的全局说明。若更偏向 AGENTS.md，看 awesome-agents-md 家族。",
+      "docs_path": "prompts/awesome-claude-md/typescript/CLAUDE.md"
     },
     {
       "id": "prompt.awesome-claude-md.vue-nuxt",
@@ -1329,7 +1814,13 @@
         "claude-code",
         "cursor",
         "codex"
-      ]
+      ],
+      "notes": "When: drop-in CLAUDE.md stack template (vue-nuxt). Family: awesome-claude-md (CLAUDE.md project facts). Differs from awesome-agents-md (AGENTS.md agent guide). Pair Habitpack for behavior; edit paths after copy. Desktop Catalog can copy the template into a project root.",
+      "summary": "一份可放入项目的 CLAUDE.md 模板，面向「vue-nuxt」技术栈的常见事实与约定。",
+      "when_to_use": "你在用 Claude Code（或兼容 CLAUDE.md 的环境）做 vue-nuxt 项目，想快速有一份像样的项目说明时。",
+      "how_to_use": "在本页选模板文件，填好项目目录后安装到仓库根目录。行为约束请另外安装 Habitpack，不要指望模板单独管住 Agent。",
+      "tips": "同一仓库不要同时丢两套互相打架的全局说明。若更偏向 AGENTS.md，看 awesome-agents-md 家族。",
+      "docs_path": "prompts/awesome-claude-md/vue-nuxt/CLAUDE.md"
     },
     {
       "id": "prompt.awesome-claude-md.wechat-miniprogram",
@@ -1343,7 +1834,13 @@
         "claude-code",
         "cursor",
         "codex"
-      ]
+      ],
+      "notes": "When: drop-in CLAUDE.md stack template (wechat-miniprogram). Family: awesome-claude-md (CLAUDE.md project facts). Differs from awesome-agents-md (AGENTS.md agent guide). Pair Habitpack for behavior; edit paths after copy. Desktop Catalog can copy the template into a project root.",
+      "summary": "一份可放入项目的 CLAUDE.md 模板，面向「wechat-miniprogram」技术栈的常见事实与约定。",
+      "when_to_use": "你在用 Claude Code（或兼容 CLAUDE.md 的环境）做 wechat-miniprogram 项目，想快速有一份像样的项目说明时。",
+      "how_to_use": "在本页选模板文件，填好项目目录后安装到仓库根目录。行为约束请另外安装 Habitpack，不要指望模板单独管住 Agent。",
+      "tips": "同一仓库不要同时丢两套互相打架的全局说明。若更偏向 AGENTS.md，看 awesome-agents-md 家族。",
+      "docs_path": "prompts/awesome-claude-md/wechat-miniprogram/CLAUDE.md"
     },
     {
       "id": "agent_profile.cross-tool-mount",
@@ -1359,7 +1856,12 @@
         "cursor",
         "other"
       ],
-      "notes": "Wiring profile; Habitpack remains rule body"
+      "notes": "When: wire the same Habitpack body across Cursor/Claude/Codex. Desktop Catalog can Apply profile (multi-tool Habitpack + optional agent-memory-setup / optional-prefs). Habitpack remains the rule body; this profile is mapping + mount helper.",
+      "summary": "把同一份 Habitpack 规则，挂到 Cursor / Claude Code / Codex 等多个工具上。",
+      "when_to_use": "你希望各工具读到同一套行为底线，并可选带上共享记忆技能时。",
+      "how_to_use": "在本页勾选工具与语言，按需带上 agent-memory-setup，然后点应用配置。需要细调技能组合时再到「挂载」页。",
+      "tips": "Habitpack 仍是规则正文；这个配置解决的是「装到哪、怎么对齐」，不是另一套约束。",
+      "docs_path": "agents/cross-tool-mount/README.md"
     }
   ]
 }

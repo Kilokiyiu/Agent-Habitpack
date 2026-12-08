@@ -83,6 +83,29 @@ fn read_inventory_file(relative_path: String) -> Result<String, String> {
 }
 
 /// Read a file relative to the Habitpack repo root (for seed constraints under docs/ / rules/).
+/// Resolve a catalog-relative path to an absolute filesystem path.
+/// `path_root` of `"repo"` is under the repository root; otherwise under `inventory/`.
+#[tauri::command]
+fn resolve_asset_path(
+    relative_path: String,
+    path_root: Option<String>,
+) -> Result<String, String> {
+    let root = find_repo_root()?;
+    let rel = relative_path.trim();
+    if rel.is_empty() {
+        return Err("relative_path is empty".into());
+    }
+    let abs = if path_root.as_deref() == Some("repo") {
+        resolve_under(&root, rel)?
+    } else {
+        resolve_under(&root.join("inventory"), rel)?
+    };
+    if !abs.exists() {
+        return Err(format!("path does not exist: {}", abs.display()));
+    }
+    Ok(abs.to_string_lossy().into_owned())
+}
+
 #[tauri::command]
 fn read_repo_file(relative_path: String) -> Result<String, String> {
     let root = find_repo_root()?;
@@ -195,16 +218,252 @@ fn tool_targets() -> Result<Vec<ToolTarget>, String> {
     ])
 }
 
-fn habitpack_body(lang: &str) -> Result<(PathBuf, String), String> {
+fn habitpack_pack_path(lang: &str) -> Result<PathBuf, String> {
     let root = find_repo_root()?;
     let rel = if lang == "zh" {
         "docs/AGENTS.md"
     } else {
         "docs/AGENTS.en.md"
     };
-    let path = root.join(rel);
-    let body = fs::read_to_string(&path).map_err(|e| format!("read {}: {e}", path.display()))?;
-    Ok((path, body))
+    Ok(root.join(rel))
+}
+
+/// Extract the ```text``` copy-paste block from docs/AGENTS*.md.
+fn extract_habitpack_text_block(pack_md: &str) -> Result<String, String> {
+    const MARKER: &str = "```text";
+    let start = pack_md
+        .find(MARKER)
+        .ok_or_else(|| "Habitpack pack missing ```text block".to_string())?;
+    let after = &pack_md[start + MARKER.len()..];
+    let after = after.trim_start_matches(['\r', '\n']);
+    let end = after
+        .find("```")
+        .ok_or_else(|| "Habitpack pack missing closing ```".to_string())?;
+    Ok(after[..end].trim_end().to_string())
+}
+
+#[derive(Clone, Copy)]
+struct ConstraintMeta {
+    id: &'static str,
+    number: u8,
+    heading_en: &'static str,
+    heading_zh: &'static str,
+    title_en: &'static str,
+    title_zh: &'static str,
+}
+
+const CONSTRAINTS: &[ConstraintMeta] = &[
+    ConstraintMeta {
+        id: "scope-control",
+        number: 1,
+        heading_en: "[Scope control]",
+        heading_zh: "【范围控制】",
+        title_en: "Scope control",
+        title_zh: "范围控制",
+    },
+    ConstraintMeta {
+        id: "honesty",
+        number: 2,
+        heading_en: "[Honesty]",
+        heading_zh: "【诚实性】",
+        title_en: "Honesty",
+        title_zh: "诚实性",
+    },
+    ConstraintMeta {
+        id: "destructive-ops",
+        number: 3,
+        heading_en: "[Destructive operations]",
+        heading_zh: "【破坏性操作】",
+        title_en: "Destructive operations",
+        title_zh: "破坏性操作",
+    },
+    ConstraintMeta {
+        id: "dependency-management",
+        number: 4,
+        heading_en: "[Dependency management]",
+        heading_zh: "【依赖管理】",
+        title_en: "Dependency management",
+        title_zh: "依赖管理",
+    },
+    ConstraintMeta {
+        id: "plan-first",
+        number: 5,
+        heading_en: "[Plan first]",
+        heading_zh: "【计划先行】",
+        title_en: "Plan first",
+        title_zh: "计划先行",
+    },
+    ConstraintMeta {
+        id: "test-verification",
+        number: 6,
+        heading_en: "[Test verification]",
+        heading_zh: "【测试验证】",
+        title_en: "Test verification",
+        title_zh: "测试验证",
+    },
+    ConstraintMeta {
+        id: "style-consistency",
+        number: 7,
+        heading_en: "[Style consistency]",
+        heading_zh: "【风格一致性】",
+        title_en: "Style consistency",
+        title_zh: "风格一致性",
+    },
+    ConstraintMeta {
+        id: "git-hygiene",
+        number: 8,
+        heading_en: "[Git hygiene]",
+        heading_zh: "【git 规范】",
+        title_en: "Git hygiene",
+        title_zh: "git 规范",
+    },
+    ConstraintMeta {
+        id: "security-floor",
+        number: 9,
+        heading_en: "[Security floor]",
+        heading_zh: "【安全底线】",
+        title_en: "Security floor",
+        title_zh: "安全底线",
+    },
+    ConstraintMeta {
+        id: "frontend-constraints",
+        number: 10,
+        heading_en: "[Frontend constraints]",
+        heading_zh: "【前端约束】",
+        title_en: "Frontend constraints",
+        title_zh: "前端约束",
+    },
+    ConstraintMeta {
+        id: "documentation-writing",
+        number: 11,
+        heading_en: "[Documentation writing]",
+        heading_zh: "【文档写作】",
+        title_en: "Documentation writing",
+        title_zh: "文档写作",
+    },
+    ConstraintMeta {
+        id: "session-continuity",
+        number: 12,
+        heading_en: "[Session continuity]",
+        heading_zh: "【会话连续性】",
+        title_en: "Session continuity",
+        title_zh: "会话连续性",
+    },
+    ConstraintMeta {
+        id: "goal-anchoring",
+        number: 13,
+        heading_en: "[Goal anchoring]",
+        heading_zh: "【目标锚定】",
+        title_en: "Goal anchoring",
+        title_zh: "目标锚定",
+    },
+];
+
+fn constraint_by_id(id: &str) -> Option<&'static ConstraintMeta> {
+    CONSTRAINTS.iter().find(|c| c.id == id)
+}
+
+fn split_habitpack_sections(block: &str, lang: &str) -> Result<(String, Vec<(String, String)>), String> {
+    let headings: Vec<&str> = CONSTRAINTS
+        .iter()
+        .map(|c| if lang == "zh" { c.heading_zh } else { c.heading_en })
+        .collect();
+    let mut positions: Vec<(usize, usize)> = Vec::new();
+    for (i, h) in headings.iter().enumerate() {
+        if let Some(pos) = block.find(h) {
+            positions.push((pos, i));
+        } else {
+            return Err(format!("Missing Habitpack section heading: {h}"));
+        }
+    }
+    positions.sort_by_key(|(pos, _)| *pos);
+    let first_pos = positions[0].0;
+    let intro = block[..first_pos].trim().to_string();
+    let mut sections: Vec<(String, String)> = Vec::new();
+    for (idx, (pos, meta_i)) in positions.iter().enumerate() {
+        let end = if idx + 1 < positions.len() {
+            positions[idx + 1].0
+        } else {
+            block.len()
+        };
+        let body = block[*pos..end].trim().to_string();
+        let id = CONSTRAINTS[*meta_i].id.to_string();
+        sections.push((id, body));
+    }
+    Ok((intro, sections))
+}
+
+fn compose_habitpack_body(lang: &str, constraint_ids: &[String]) -> Result<String, String> {
+    if constraint_ids.is_empty() {
+        return Err("Select at least one Habitpack constraint".into());
+    }
+    let mut ordered_ids: Vec<String> = Vec::new();
+    for c in CONSTRAINTS {
+        if constraint_ids.iter().any(|id| id == c.id) {
+            ordered_ids.push(c.id.to_string());
+        }
+    }
+    for id in constraint_ids {
+        if constraint_by_id(id).is_none() {
+            return Err(format!("Unknown constraint id: {id}"));
+        }
+    }
+
+    let path = habitpack_pack_path(lang)?;
+    let pack = fs::read_to_string(&path).map_err(|e| format!("read {}: {e}", path.display()))?;
+    let block = extract_habitpack_text_block(&pack)?;
+    let (intro, sections) = split_habitpack_sections(&block, lang)?;
+    let map: std::collections::HashMap<String, String> = sections.into_iter().collect();
+
+    let mut out = String::new();
+    out.push_str(&intro);
+    out.push_str("\n\n");
+    for id in &ordered_ids {
+        let section = map
+            .get(id)
+            .ok_or_else(|| format!("Section body missing for {id}"))?;
+        out.push_str(section);
+        out.push_str("\n\n");
+    }
+    Ok(out.trim_end().to_string())
+}
+
+fn resolve_constraint_ids(constraint_ids: &Option<Vec<String>>) -> Result<Vec<String>, String> {
+    match constraint_ids {
+        None => Ok(CONSTRAINTS.iter().map(|c| c.id.to_string()).collect()),
+        Some(ids) if ids.is_empty() => {
+            Err("Select at least one Habitpack constraint".into())
+        }
+        Some(ids) => {
+            for id in ids {
+                if constraint_by_id(id).is_none() {
+                    return Err(format!("Unknown constraint id: {id}"));
+                }
+            }
+            Ok(ids.clone())
+        }
+    }
+}
+
+#[derive(Serialize, Clone)]
+struct HabitpackConstraintInfo {
+    id: String,
+    number: u8,
+    title_en: String,
+    title_zh: String,
+}
+
+#[tauri::command]
+fn list_habitpack_constraints() -> Result<Vec<HabitpackConstraintInfo>, String> {
+    Ok(CONSTRAINTS
+        .iter()
+        .map(|c| HabitpackConstraintInfo {
+            id: c.id.to_string(),
+            number: c.number,
+            title_en: c.title_en.to_string(),
+            title_zh: c.title_zh.to_string(),
+        })
+        .collect())
 }
 
 #[tauri::command]
@@ -213,9 +472,12 @@ fn install_habitpack_agent(
     lang: String,
     project_dir: Option<String>,
     overwrite: bool,
+    constraint_ids: Option<Vec<String>>,
 ) -> Result<String, String> {
-    let (_src, body) = habitpack_body(&lang)?;
+    let ids = resolve_constraint_ids(&constraint_ids)?;
+    let body = compose_habitpack_body(&lang, &ids)?;
     let home = expand_user_path("%USERPROFILE%")?;
+    let selected = ids.join(",");
 
     let dest = match tool.as_str() {
         "claude-code" => {
@@ -228,7 +490,7 @@ fn install_habitpack_agent(
                 let pointer = "@AGENTS.md\n";
                 write_file(&claude, pointer, overwrite)?;
                 return Ok(format!(
-                    "Wrote {} and {}",
+                    "Wrote {} and {} (constraints: {selected})",
                     agents.display(),
                     claude.display()
                 ));
@@ -240,7 +502,10 @@ fn install_habitpack_agent(
                 let root = expand_user_path(&proj)?;
                 let agents = root.join("AGENTS.md");
                 write_file(&agents, &body, overwrite)?;
-                return Ok(format!("Wrote {}", agents.display()));
+                return Ok(format!(
+                    "Wrote {} (constraints: {selected})",
+                    agents.display()
+                ));
             }
             home.join(".codex").join("AGENTS.md")
         }
@@ -251,7 +516,10 @@ fn install_habitpack_agent(
             let root = expand_user_path(&proj)?;
             let agents = root.join("AGENTS.md");
             write_file(&agents, &body, overwrite)?;
-            return Ok(format!("Wrote {}", agents.display()));
+            return Ok(format!(
+                "Wrote {} (constraints: {selected})",
+                agents.display()
+            ));
         }
         other => return Err(format!("Unsupported tool: {other}")),
     };
@@ -260,7 +528,100 @@ fn install_habitpack_agent(
         fs::create_dir_all(parent).map_err(|e| format!("mkdir {}: {e}", parent.display()))?;
     }
     write_file(&dest, &body, overwrite)?;
-    Ok(format!("Wrote {}", dest.display()))
+    Ok(format!(
+        "Wrote {} (constraints: {selected})",
+        dest.display()
+    ))
+}
+
+/// Switch Habitpack rule-body language on an existing project (always overwrites AGENTS.md).
+#[tauri::command]
+fn switch_habitpack_language(
+    tool: String,
+    lang: String,
+    project_dir: String,
+    constraint_ids: Option<Vec<String>>,
+) -> Result<String, String> {
+    let proj = project_dir.trim();
+    if proj.is_empty() {
+        return Err(
+            "Project directory is required to switch Habitpack language on an existing project"
+                .into(),
+        );
+    }
+    if lang != "en" && lang != "zh" {
+        return Err("lang must be en or zh".into());
+    }
+    let root = expand_user_path(proj)?;
+    if !root.is_dir() {
+        return Err(format!("Project directory does not exist: {}", root.display()));
+    }
+
+    let agents = root.join("AGENTS.md");
+    if !agents.is_file() {
+        return Err(format!(
+            "No AGENTS.md in {} — install Habitpack into the project first",
+            root.display()
+        ));
+    }
+
+    let ids = resolve_constraint_ids(&constraint_ids)?;
+    let body = compose_habitpack_body(&lang, &ids)?;
+    // Language/selection switch always replaces the Habitpack body.
+    fs::write(&agents, &body).map_err(|e| format!("write {}: {e}", agents.display()))?;
+
+    let mut parts = vec![format!(
+        "Updated Habitpack ({lang}, {} constraints) → {}",
+        ids.len(),
+        agents.display()
+    )];
+
+    if tool == "claude-code" {
+        let claude = root.join("CLAUDE.md");
+        let refresh = match fs::read_to_string(&claude) {
+            Ok(existing) => {
+                let trimmed = existing.trim_start();
+                trimmed.is_empty() || trimmed.starts_with("@AGENTS.md")
+            }
+            Err(_) => true,
+        };
+        if refresh {
+            fs::write(&claude, "@AGENTS.md\n")
+                .map_err(|e| format!("write {}: {e}", claude.display()))?;
+            parts.push(format!("Kept/refreshed Claude pointer → {}", claude.display()));
+        } else {
+            parts.push(format!(
+                "Left existing CLAUDE.md unchanged (not an @AGENTS.md pointer): {}",
+                claude.display()
+            ));
+        }
+    } else if tool != "codex" && tool != "cursor" {
+        return Err(format!("Unsupported tool: {tool}"));
+    }
+
+    Ok(parts.join("\n"))
+}
+
+/// Best-effort detect Habitpack language from a project's AGENTS.md.
+#[tauri::command]
+fn detect_project_habitpack_lang(project_dir: String) -> Result<String, String> {
+    let proj = project_dir.trim();
+    if proj.is_empty() {
+        return Err("Project directory is empty".into());
+    }
+    let agents = expand_user_path(proj)?.join("AGENTS.md");
+    if !agents.is_file() {
+        return Err(format!("No AGENTS.md at {}", agents.display()));
+    }
+    let text = fs::read_to_string(&agents).map_err(|e| format!("read {}: {e}", agents.display()))?;
+    // Chinese pack uses CJK section titles; English pack uses English headings.
+    if text.contains("范围控制") || text.contains("目标锚定") || text.contains("会话连续性") {
+        return Ok("zh".into());
+    }
+    if text.contains("Scope control") || text.contains("Goal anchoring") {
+        return Ok("en".into());
+    }
+    Ok("unknown".into())
 }
 
 fn write_file(path: &Path, contents: &str, overwrite: bool) -> Result<(), String> {
@@ -351,6 +712,112 @@ fn install_skill_folder(
     )
 }
 
+const PROMPT_TEMPLATE_FILES: &[&str] = &[
+    "CLAUDE.md",
+    "CLAUDE.en.md",
+    "AGENTS.md",
+    "AGENTS.en.md",
+];
+
+fn is_allowed_prompt_template(name: &str) -> bool {
+    PROMPT_TEMPLATE_FILES
+        .iter()
+        .any(|allowed| *allowed == name)
+}
+
+/// List installable prompt template filenames under an inventory prompt folder.
+#[tauri::command]
+fn list_prompt_files(relative_prompt_dir: String) -> Result<Vec<String>, String> {
+    let root = find_repo_root()?;
+    let inventory = root.join("inventory");
+    let dir = resolve_under(&inventory, &relative_prompt_dir)?;
+    if !dir.is_dir() {
+        return Err(format!("Not a directory: {}", dir.display()));
+    }
+    let mut found = Vec::new();
+    for name in PROMPT_TEMPLATE_FILES {
+        if dir.join(name).is_file() {
+            found.push((*name).to_string());
+        }
+    }
+    if found.is_empty() {
+        return Err(format!(
+            "No CLAUDE.md / AGENTS.md templates in {}",
+            dir.display()
+        ));
+    }
+    Ok(found)
+}
+
+fn default_prompt_target_name(source_file: &str) -> &str {
+    match source_file {
+        "CLAUDE.en.md" => "CLAUDE.md",
+        "AGENTS.en.md" => "AGENTS.md",
+        other => other,
+    }
+}
+
+/// Copy one prompt template file into a project directory.
+#[tauri::command]
+fn install_prompt_file(
+    relative_prompt_dir: String,
+    source_file: String,
+    project_dir: String,
+    target_file: Option<String>,
+    overwrite: Option<bool>,
+) -> Result<String, String> {
+    let source_name = source_file.trim();
+    if !is_allowed_prompt_template(source_name) {
+        return Err(format!(
+            "Unsupported prompt template file: {source_name} (allowed: {})",
+            PROMPT_TEMPLATE_FILES.join(", ")
+        ));
+    }
+
+    let root = find_repo_root()?;
+    let inventory = root.join("inventory");
+    let dir = resolve_under(&inventory, &relative_prompt_dir)?;
+    if !dir.is_dir() {
+        return Err(format!("Not a directory: {}", dir.display()));
+    }
+    let src = dir.join(source_name);
+    if !src.is_file() {
+        return Err(format!("Template not found: {}", src.display()));
+    }
+
+    let target_name = target_file
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| default_prompt_target_name(source_name));
+    // Keep installs as a single basename under the project root (no nested paths).
+    if target_name.contains('/') || target_name.contains('\\') || target_name.contains("..") {
+        return Err("Target file must be a plain filename (e.g. CLAUDE.md or AGENTS.md)".into());
+    }
+    if !target_name.eq_ignore_ascii_case("CLAUDE.md")
+        && !target_name.eq_ignore_ascii_case("AGENTS.md")
+        && !is_allowed_prompt_template(target_name)
+    {
+        return Err(
+            "Target file should be CLAUDE.md or AGENTS.md (or an allowed template name)".into(),
+        );
+    }
+
+    let project = expand_user_path(&project_dir)?;
+    if !project.is_dir() {
+        return Err(format!("Project directory does not exist: {}", project.display()));
+    }
+    let dest = project.join(target_name);
+    let body = fs::read_to_string(&src).map_err(|e| format!("read {}: {e}", src.display()))?;
+    write_file(&dest, &body, overwrite.unwrap_or(false))?;
+    Ok(format!(
+        "Wrote {} (from inventory {}/{})",
+        dest.display(),
+        relative_prompt_dir.trim_end_matches(['/', '\\']),
+        source_name
+    ))
+}
+
 #[tauri::command]
 fn install_skill_folders(
     relative_skill_dirs: Vec<String>,
@@ -382,6 +849,7 @@ fn mount_habitpack_bundle(
     overwrite: bool,
     install_constraints: bool,
     relative_skill_dirs: Vec<String>,
+    constraint_ids: Option<Vec<String>>,
 ) -> Result<String, String> {
     if !install_constraints && relative_skill_dirs.is_empty() {
         return Err("Select Habitpack constraints and/or at least one skill".into());
@@ -395,6 +863,7 @@ fn mount_habitpack_bundle(
             lang,
             project_dir.clone(),
             overwrite,
+            constraint_ids,
         )?;
         parts.push(format!("Constraints: {out}"));
     }
@@ -409,6 +878,89 @@ fn mount_habitpack_bundle(
         let skill_out =
             install_skill_folders(relative_skill_dirs, dest.clone(), Some(overwrite))?;
         parts.push(format!("Skills → {dest}\n{skill_out}"));
+    }
+
+    Ok(parts.join("\n\n"))
+}
+
+/// Apply the cross-tool-mount agent profile: Habitpack on one or more tools,
+/// optionally stack agent-memory-setup, optionally copy optional-prefs example.
+#[tauri::command]
+fn mount_agent_profile(
+    tools: Vec<String>,
+    lang: String,
+    project_dir: Option<String>,
+    overwrite: bool,
+    include_memory_skill: bool,
+    copy_optional_prefs: bool,
+    constraint_ids: Option<Vec<String>>,
+) -> Result<String, String> {
+    if tools.is_empty() {
+        return Err("Select at least one tool (Claude Code, Codex, and/or Cursor)".into());
+    }
+    let allowed = ["claude-code", "codex", "cursor"];
+    for t in &tools {
+        if !allowed.contains(&t.as_str()) {
+            return Err(format!("Unsupported tool in profile mount: {t}"));
+        }
+    }
+    if tools.iter().any(|t| t == "cursor")
+        && project_dir
+            .as_ref()
+            .map(|p| p.trim().is_empty())
+            .unwrap_or(true)
+    {
+        return Err("Cursor requires a project directory for profile mount".into());
+    }
+
+    let skill_dirs = if include_memory_skill {
+        vec!["skills/agent-memory-setup/".to_string()]
+    } else {
+        Vec::new()
+    };
+
+    let mut parts = Vec::new();
+    for tool in &tools {
+        let out = mount_habitpack_bundle(
+            tool.clone(),
+            lang.clone(),
+            project_dir.clone(),
+            overwrite,
+            true,
+            skill_dirs.clone(),
+            constraint_ids.clone(),
+        )?;
+        parts.push(format!("### {tool}\n{out}"));
+    }
+
+    if copy_optional_prefs {
+        let proj = project_dir
+            .as_ref()
+            .map(|s| s.trim())
+            .filter(|s| !s.is_empty())
+            .ok_or_else(|| {
+                "copy_optional_prefs needs a project directory".to_string()
+            })?;
+        let root = find_repo_root()?;
+        let src = resolve_under(
+            &root.join("inventory"),
+            "agents/cross-tool-mount/optional-prefs.example.md",
+        )?;
+        if !src.is_file() {
+            return Err(format!("Missing optional prefs example: {}", src.display()));
+        }
+        let dest_dir = expand_user_path(proj)?;
+        if !dest_dir.is_dir() {
+            return Err(format!(
+                "Project directory does not exist: {}",
+                dest_dir.display()
+            ));
+        }
+        let dest = dest_dir.join("optional-prefs.example.md");
+        let body =
+            fs::read_to_string(&src).map_err(|e| format!("read {}: {e}", src.display()))?;
+        write_file(&dest, &body, overwrite)?;
+        parts.push(format!("Optional prefs example → {}", dest.display()));
     }
 
     Ok(parts.join("\n\n"))
@@ -968,17 +1520,25 @@ fn save_provider_key(
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![
             repo_info,
             load_catalog,
             read_inventory_file,
             read_repo_file,
+            resolve_asset_path,
             default_skill_dest,
             install_skill_folder,
             install_skill_folders,
+            list_prompt_files,
+            install_prompt_file,
             mount_habitpack_bundle,
+            mount_agent_profile,
             tool_targets,
             install_habitpack_agent,
+            switch_habitpack_language,
+            detect_project_habitpack_lang,
+            list_habitpack_constraints,
             skills_dir_for_tool,
             list_providers,
             provider_status,

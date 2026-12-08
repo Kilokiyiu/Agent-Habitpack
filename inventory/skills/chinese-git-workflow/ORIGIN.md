@@ -10,6 +10,6 @@ This file is inventory metadata. Upstream `SKILL.md` body is unchanged.
 | source_repo | https://github.com/jnMetaCode/superpowers-zh |
 | upstream_path | `skills/chinese-git-workflow/` |
 | absorb_status | absorb |
-| inventory_notes | Explicit invoke; domestic Git platforms. |
+| inventory_notes | When: CN Git hosts (Gitee/Coding/GitLab CN/CNB) setup differences. Slash-only. Pair Habitpack git hygiene. |
 
 See `../../ATTRIBUTION.md` and `../../INSTALL.md`.

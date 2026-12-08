@@ -10,6 +10,6 @@ This file is inventory metadata. Upstream `SKILL.md` body is unchanged.
 | source_repo | https://github.com/vvnocode/AGENTS.md |
 | upstream_path | `skills/agent-memory-setup/` |
 | absorb_status | absorb |
-| inventory_notes | Use with agents/cross-tool-mount profile; run setup scripts per SKILL.md. |
+| inventory_notes | When: shared .memory/ across multiple coding agents. Script-heavy — use setup scripts, not blind copy. Pair Habitpack session continuity; optional with cross-tool-mount profile. |
 
 See `../../ATTRIBUTION.md` and `../../INSTALL.md`.

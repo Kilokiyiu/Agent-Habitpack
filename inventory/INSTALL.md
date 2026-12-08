@@ -2,7 +2,7 @@
 
 What is this? How to wire skills, prompt templates, and the cross-tool agent profile from `inventory/` into common coding agents. When do you need it? When you want to use a catalog item outside this repository. After following the matching section you will have a project- or user-level install you can verify by opening the agent and checking that the skill or rules file appears.
 
-Habitpack core still installs from `docs/AGENTS*.md` and `skills/agent-habitpack/`. This page covers **additive** inventory only.
+Habitpack core still installs from `docs/AGENTS*.md` and `skills/agent-habitpack/`. Desktop composes a custom pack from the thirteen rules: enable/disable each constraint, or apply constraint presets (All / Minimal / Core safe / Daily coding / Frontend / Docs-focused). **Catalog → constraint** and **Agents** both expose this picker; install and “switch language on project” write only the selected sections into `AGENTS.md`. Skill mount presets remain separate (which inventory skills to stack). This page covers **additive** inventory only.
 
 ## Skills — pick a target
 
@@ -41,6 +41,21 @@ Copy-Item -Recurse -Force inventory/skills/diagnosing-bugs .claude/skills/diagno
 - **plannotator-*** (and `diagram`) are skill docs for the separate Plannotator app; install the app/binary from upstream—this inventory does not vendor the full monorepo.
 - **open-code-review** / **open-code-review-delegate** require the host `ocr` CLI (npm `@alibaba-group/open-code-review` or a release binary). Native mode needs a configured LLM provider; delegate mode uses the host agent model. The Go application sources are not vendored here.
 
+### Choosing among similar skills
+
+Use catalog `notes` (and each folder’s `ORIGIN.md` `inventory_notes`) for the full line. Short picks:
+
+| Need | Install |
+|------|---------|
+| Everyday pre-merge review | `code-review-and-quality` (+ Habitpack) |
+| OCR CLI review pipeline | `open-code-review` or `open-code-review-delegate` |
+| Zh review phrasing only | `chinese-code-review` (explicit slash) |
+| Deep diagnosis loop | `diagnosing-bugs` |
+| Spec before code | `spec-driven-development` or Matt `to-spec` / `grill-with-docs` (see notes) |
+| Habitpack + multi-tool wiring | mount Habitpack via desktop Agents; optional `agents/cross-tool-mount` |
+
+Strong Habitpack pairs for daily coding (no host binary): `diagnosing-bugs`, `tdd`, `planning-with-files`, `incremental-implementation`, `git-workflow-and-versioning`, `security-and-hardening`, `handoff`, `context-engineering`, `find-docs`.
+
 ## Prompt templates
 
 Copy a template into the project root (or merge into an existing file):
@@ -48,6 +63,8 @@ Copy a template into the project root (or merge into an existing file):
 ```bash
 cp inventory/prompts/awesome-claude-md/nextjs/CLAUDE.md ./CLAUDE.md
 ```
+
+Desktop **Catalog** can install the same way: pick a prompt asset, choose source template (`CLAUDE.md` / `CLAUDE.en.md` / `AGENTS.md`), set the project directory and target filename, then install (optional overwrite).
 
 Edit stack-specific paths after copy. Pair with Habitpack for behavior rules; templates are project facts and stack conventions, not a second global constraint pack.
 
@@ -57,6 +74,11 @@ Edit stack-specific paths after copy. Pair with Habitpack for behavior rules; te
 2. Follow [agents/cross-tool-mount/README.md](agents/cross-tool-mount/README.md) for entry-file mapping.  
 3. Optionally add [optional-prefs.example.md](agents/cross-tool-mount/optional-prefs.example.md) as a user overlay.  
 4. Optionally install `skills/agent-memory-setup` for shared `.memory/`.
+
+Desktop shortcuts:
+
+- **Catalog → agent_profile (cross-tool-mount)** — Apply profile: mount Habitpack to Claude Code / Codex / Cursor in one action, optionally install `agent-memory-setup`, optionally copy `optional-prefs.example.md`.  
+- **Agents → Mount presets** — One-click skill bundles (Habitpack only, Daily coding, Review & debug, Spec & plan, 中文团队, Cross-tool + memory, Stitch design). Presets only pre-select; you still confirm tool/project and click Mount selected.
 
 ## Verify
 

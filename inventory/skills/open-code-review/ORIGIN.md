@@ -10,6 +10,6 @@ This file is inventory metadata. Upstream `SKILL.md` body is unchanged.
 | source_repo | https://github.com/alibaba/open-code-review |
 | upstream_path | `skills/open-code-review/` |
 | absorb_status | absorb |
-| inventory_notes | Requires host `ocr` CLI (`@alibaba-group/open-code-review` or release binary) + configured LLM provider. Includes `scripts/review_pr.py`. Full Go app not vendored. |
+| inventory_notes | When: structured PR/diff review via Alibaba OCR CLI (native + LLM provider). Host: ocr CLI. Prefer over markdown-only review skills when CLI is installed. Pair Habitpack test/honesty rules. |
 
 See `../../ATTRIBUTION.md` and `../../INSTALL.md`.
