@@ -106,7 +106,7 @@ prefer existing style variables.
   - `docs/` — combined prompt packs (`AGENTS.en.md` preferred, `AGENTS.md` 简体中文)
   - `skills/agent-habitpack/` — Cursor Skill / Agensi package (optional hard gates in `hooks/`)
   - `inventory/` — platform catalog (vendored skills, prompt templates, cross-tool agent profiles); see `inventory/README.md`
-  - `desktop/` — Tauri 2 + React/TS/Vite local manager (`npm run tauri dev` from `desktop/`); reads `inventory/catalog.json`
+  - `desktop/` — Tauri 2 + React/TS/Vite local manager (`npm run tauri dev` from `desktop/`); Resources / Batch setup / AI config over `inventory/catalog.json` (schema ≥ 3)
   - `assets/` — branding (e.g. `agensi-skill-icon-habits.jpg`)
 - Landing docs: `README.md` (English default), `README.zh.md` (简体中文)
 - Desktop toolchain: Node/npm + Rust stable + Windows MSVC; inventory/docs still verified by path checks; desktop verified with `cargo check` / `npm run build` / `npm run tauri dev`
