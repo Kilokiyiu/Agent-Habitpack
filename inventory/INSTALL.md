@@ -2,7 +2,7 @@
 
 What is this? How to wire skills, prompt templates, and the cross-tool agent profile from `inventory/` into common coding agents. When do you need it? When you want to use a catalog item outside this repository. After following the matching section you will have a project- or user-level install you can verify by opening the agent and checking that the skill or rules file appears.
 
-Habitpack core still installs from `docs/AGENTS*.md` and `skills/agent-habitpack/`. Desktop composes a custom pack from the thirteen rules: enable/disable each constraint, or apply constraint presets (All / Minimal / Core safe / Daily coding / Frontend / Docs-focused). **Catalog → constraint** and **Agents** both expose this picker; install and “switch language on project” write only the selected sections into `AGENTS.md`. Skill mount presets remain separate (which inventory skills to stack). This page covers **additive** inventory only.
+Habitpack core still installs from `docs/AGENTS*.md` and `skills/agent-habitpack/`. Desktop composes a custom pack from the thirteen rules: enable/disable each constraint, or apply constraint presets (All / Minimal / Core safe / Daily coding / Frontend / Docs-focused). **Resources → constraint** and **Batch setup** both expose this picker; install and “switch language on project” write only the selected sections into `AGENTS.md`. Skill mount presets remain separate (which inventory skills to stack). This page covers **additive** inventory only.
 
 ## Skills — pick a target
 
@@ -64,7 +64,7 @@ Copy a template into the project root (or merge into an existing file):
 cp inventory/prompts/awesome-claude-md/nextjs/CLAUDE.md ./CLAUDE.md
 ```
 
-Desktop **Catalog** can install the same way: pick a prompt asset, choose source template (`CLAUDE.md` / `CLAUDE.en.md` / `AGENTS.md`), set the project directory and target filename, then install (optional overwrite).
+Desktop **Resources** can install the same way: pick a prompt asset, choose source template (`CLAUDE.md` / `CLAUDE.en.md` / `AGENTS.md`), choose the project folder, set the target filename, then install (optional overwrite).
 
 Edit stack-specific paths after copy. Pair with Habitpack for behavior rules; templates are project facts and stack conventions, not a second global constraint pack.
 
@@ -77,8 +77,8 @@ Edit stack-specific paths after copy. Pair with Habitpack for behavior rules; te
 
 Desktop shortcuts:
 
-- **Catalog → agent_profile (cross-tool-mount)** — Apply profile: mount Habitpack to Claude Code / Codex / Cursor in one action, optionally install `agent-memory-setup`, optionally copy `optional-prefs.example.md`.  
-- **Agents → Mount presets** — One-click skill bundles (Habitpack only, Daily coding, Review & debug, Spec & plan, 中文团队, Cross-tool + memory, Stitch design). Presets only pre-select; you still confirm tool/project and click Mount selected.
+- **Resources → agent_profile (cross-tool-mount)** — Apply profile: write Habitpack to Claude Code / Codex / Cursor in one action, optionally install `agent-memory-setup`, optionally copy `optional-prefs.example.md`.  
+- **Batch setup → presets** — One-click skill bundles (Habitpack only, Daily coding, Review & debug, Spec & plan, 中文团队, Cross-tool + memory, Stitch design). Presets only pre-select; you still confirm tool/project and click Install selection. The skill list supports the same stage/function filters as Resources.
 
 ## Verify
 

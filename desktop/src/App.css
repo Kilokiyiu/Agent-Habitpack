@@ -22,38 +22,6 @@ body {
   flex-direction: column;
 }
 
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-  border-bottom: 1px solid #e2e8f0;
-  background: #fff;
-}
-
-.header h1 {
-  margin: 0;
-  font-size: 1.25rem;
-  letter-spacing: -0.02em;
-}
-
-.sub {
-  margin: 0.2rem 0 0;
-  color: #64748b;
-  font-size: 0.9rem;
-}
-
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.75rem;
-  color: #475569;
-  font-size: 0.85rem;
-}
-
 .lang-switch {
   display: inline-flex;
   gap: 0.35rem;
@@ -73,10 +41,29 @@ body {
 
 .nav-tabs {
   display: flex;
-  gap: 0.15rem;
-  padding: 0 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1rem 0 0.5rem;
   background: #fff;
   border-bottom: 1px solid #e2e8f0;
+}
+
+.nav-tabs-main {
+  display: flex;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.nav-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  color: #64748b;
+  font-size: 0.8rem;
+  padding: 0.35rem 0;
 }
 
 .nav-tab {
@@ -100,6 +87,18 @@ body {
 .nav-tab.active {
   color: #0f172a;
   border-bottom-color: #0f172a;
+}
+
+.tab-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.tab-panel > .layout {
+  flex: 1;
+  min-height: 0;
 }
 
 .chip {
@@ -131,18 +130,27 @@ body {
   min-height: 0;
   border-right: 1px solid #e2e8f0;
   background: #fff;
-  max-height: calc(100vh - 120px);
+  max-height: calc(100vh - 56px);
 }
 
 .list-filters {
-  padding: 0.75rem 0.85rem 0.65rem;
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.65rem 0.75rem;
   border-bottom: 1px solid #f1f5f9;
   background: #f8fafc;
 }
 
+.list-filters-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.45rem;
+}
+
 .list-filters-label {
-  display: block;
-  margin-bottom: 0.45rem;
+  flex: 0 0 auto;
+  margin: 0;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -152,7 +160,9 @@ body {
 .list-filters-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 0.3rem;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .filter-chip {
@@ -160,11 +170,61 @@ body {
   border: 1px solid #e2e8f0;
   background: #fff;
   border-radius: 6px;
-  padding: 0.28rem 0.55rem;
+  padding: 0.25rem 0.5rem;
   font: inherit;
   font-size: 0.78rem;
   color: #475569;
   cursor: pointer;
+}
+
+.taxonomy-selects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+}
+
+.taxonomy-select {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.taxonomy-select select,
+.install .taxonomy-select select {
+  width: 100%;
+  max-width: none;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #0f172a;
+  background: #fff;
+}
+
+.taxonomy-selects-wrap {
+  padding: 0.45rem 0.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.agents-panel .chip {
+  padding: 0.22rem 0.55rem;
+  font-size: 0.78rem;
+}
+
+.agents-panel .install button {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.82rem;
+  border-radius: 7px;
+}
+
+.agents-panel .install button.secondary {
+  padding: 0.3rem 0.6rem;
 }
 
 .filter-chip:hover {
@@ -190,10 +250,10 @@ body {
   border: 0;
   border-bottom: 1px solid #f1f5f9;
   background: transparent;
-  padding: 0.75rem 1rem;
+  padding: 0.65rem 0.85rem;
   cursor: pointer;
   display: grid;
-  gap: 0.15rem;
+  gap: 0.2rem;
 }
 
 .item:hover {
@@ -216,15 +276,26 @@ body {
   color: #0f172a;
 }
 
+.item-blurb {
+  font-size: 0.72rem;
+  line-height: 1.35;
+  font-weight: 400;
+  color: #64748b;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .item .lic {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   color: #94a3b8;
 }
 
 .detail {
   padding: 1rem 1.25rem 2rem;
   overflow: auto;
-  max-height: calc(100vh - 120px);
+  max-height: calc(100vh - 56px);
 }
 
 .detail h2 {
@@ -241,6 +312,68 @@ body {
   word-break: break-all;
 }
 
+.detail-intro {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.panel-section {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0 0 1rem;
+  padding: 0.85rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.panel-section-head {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+}
+
+.panel-section-step {
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 650;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+
+.panel-section-titles {
+  min-width: 0;
+}
+
+.panel-section-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 650;
+  color: #0f172a;
+}
+
+.panel-section-lead {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #64748b;
+}
+
+.panel-section-body {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
 .install {
   margin: 1rem 0;
   padding: 0.85rem;
@@ -249,6 +382,39 @@ body {
   background: #fff;
   display: grid;
   gap: 0.6rem;
+}
+
+.install-embedded {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.install-plain {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.preview-inline {
+  margin: 0;
+  max-height: 28vh;
+}
+
+.keys-about {
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.keys-about p {
+  margin: 0;
 }
 
 .install label {
@@ -489,7 +655,82 @@ body {
 }
 
 .agents-panel {
-  max-width: 52rem;
+  width: 100%;
+  max-width: none;
+  flex: 1;
+  background: #f8fafc;
+}
+
+.batch-layout {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.install-split {
+  display: grid;
+  grid-template-columns: minmax(18rem, 1fr) minmax(22rem, 1.2fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.batch-mid {
+  /* Left Target owns row height; right uses height:0 + min-height:100% to match. */
+}
+
+.install-col {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.batch-mid > .install-col-skills {
+  /* Match left column height without expanding the grid row. */
+  height: 0;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.batch-mid > .install-col-skills > .panel-section {
+  flex: 1 1 auto;
+  min-height: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.batch-mid > .install-col-skills .panel-section-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.batch-mid > .install-col-skills .skill-picker {
+  border-top: 0;
+  padding-top: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow: hidden;
+}
+
+.batch-mid > .install-col-skills .skill-picker-head,
+.batch-mid > .install-col-skills .row-actions {
+  flex: 0 0 auto;
+}
+
+.batch-mid > .install-col-skills .skill-picker-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none !important;
+  overflow: auto;
 }
 
 .status-block {
@@ -551,6 +792,35 @@ body {
   font-weight: 400;
 }
 
+.skill-row-block {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem;
+  align-items: start;
+  padding: 0.2rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.skill-row-block:last-child {
+  border-bottom: 0;
+}
+
+.skill-blurb {
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: #64748b;
+  font-weight: 400;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.skill-detail-btn {
+  justify-self: end;
+  white-space: nowrap;
+}
+
 .install-msg {
   margin: 0;
   font-size: 0.85rem;
@@ -581,16 +851,33 @@ body {
   font-size: 0.85rem;
 }
 
-.panel-hint {
-  margin: 0 0 0.85rem;
-  color: #64748b;
-  font-size: 0.9rem;
-  line-height: 1.45;
-}
-
 @media (max-width: 800px) {
   .layout {
     grid-template-columns: 1fr;
+  }
+
+  .install-split {
+    grid-template-columns: 1fr;
+  }
+
+  .install-split {
+    align-items: start;
+  }
+
+  .batch-mid > .install-col-skills {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .batch-mid > .install-col-skills > .panel-section,
+  .batch-mid > .install-col-skills .panel-section-body,
+  .batch-mid > .install-col-skills .skill-picker {
+    overflow: visible;
+  }
+
+  .batch-mid > .install-col-skills .skill-picker-list {
+    max-height: 14rem;
   }
 
   .list-pane {

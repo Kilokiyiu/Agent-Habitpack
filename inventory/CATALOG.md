@@ -1,16 +1,16 @@
 # Catalog (human index)
 
-What is this? A readable index of inventory assets. When do you need it? When browsing what the platform ships. Machine consumers should prefer [catalog.json](catalog.json) (`schema_version` 1).
+What is this? A readable index of inventory assets. When do you need it? When browsing what the platform ships. Machine consumers should prefer [catalog.json](catalog.json) (`schema_version` 3: guide fields plus optional `stages` / `functions`).
 
 Counts move as absorbs land; treat `catalog.json` as the live total.
 
 ## How to browse
 
-1. **Constraints (seed)** — Habitpack combined packs in `catalog.json` (`docs/AGENTS.en.md` / `docs/AGENTS.md`, `path_root: repo`). Per-rule pages stay under `rules/` for reading; they are not separate Catalog rows.  
+1. **Constraints (seed)** — Habitpack combined packs in `catalog.json` (`docs/AGENTS.en.md` / `docs/AGENTS.md`, `path_root: repo`). The desktop Resources tab shows one Habitpack locale pack at a time based on the UI language. Per-rule pages stay under `rules/` for reading; they are not separate Catalog rows.  
 2. Skills under `skills/` — open `ORIGIN.md` then `SKILL.md`.  
 3. Prompts under `prompts/awesome-claude-md/` and `prompts/awesome-agents-md/`.  
 4. Agent profiles under `agents/`.  
-5. Install: [INSTALL.md](INSTALL.md). Desktop **Agents** mounts Habitpack constraints plus selected inventory skills together.
+5. Install: [INSTALL.md](INSTALL.md). Desktop **Batch setup** writes Habitpack constraints plus selected inventory skills together.
 
 ## Notes field (desktop + tools)
 

@@ -40,6 +40,6 @@ Author-specific preferences from upstream (always reply in Chinese, mandatory de
 
 ## Desktop platform note
 
-The local desktop app (`desktop/`) Catalog lists Habitpack as `constraint` assets (`path_root: repo`). The **Agents** tab mounts Habitpack’s rule body for a selected tool and can stack inventory skills into that tool’s skills directory in the same action (including mount presets such as Daily coding and Cross-tool + memory).
+The local desktop app (`desktop/`) Resources tab lists Habitpack as `constraint` assets (`path_root: repo`). **Batch setup** writes Habitpack’s rule body for a selected tool and can stack inventory skills into that tool’s skills directory in the same action (including presets such as Daily coding and Cross-tool + memory).
 
-From **Catalog → cross-tool-mount**, you can **Apply profile** to write Habitpack into one or more tools at once, optionally install `agent-memory-setup`, and optionally copy `optional-prefs.example.md` into a project directory.
+From **Resources → cross-tool-mount**, you can **Apply profile** to write Habitpack into one or more tools at once, optionally install `agent-memory-setup`, and optionally copy `optional-prefs.example.md` into a project directory.

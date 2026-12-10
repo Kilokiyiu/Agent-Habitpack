@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { openPath, openUrl } from "@tauri-apps/plugin-opener";
 import { open as openDialog } from "@tauri-apps/plugin-dialog";
@@ -71,7 +71,55 @@ type CatalogAsset = {
   how_to_use?: string;
   tips?: string;
   docs_path?: string;
+  /** Taxonomy (catalog schema_version ≥ 3) */
+  stages?: string[];
+  functions?: string[];
 };
+
+const STAGE_FILTERS = [
+  "all",
+  "bootstrap",
+  "plan",
+  "build",
+  "review",
+  "ship",
+  "extend",
+] as const;
+
+const FUNCTION_FILTERS = [
+  "all",
+  "rules",
+  "planning",
+  "coding",
+  "review",
+  "debug",
+  "docs",
+  "git",
+  "design",
+  "research",
+  "memory",
+  "host",
+] as const;
+
+type StageFilter = (typeof STAGE_FILTERS)[number];
+type FunctionFilter = (typeof FUNCTION_FILTERS)[number];
+
+/** Locale-specific Habitpack seed packs — show only the one matching UI language. */
+const HABITPACK_CORE_BY_LOCALE: Record<UiLocale, string> = {
+  zh: "constraint.habitpack.core-zh",
+  en: "constraint.habitpack.core-en",
+};
+const HABITPACK_CORE_IDS = new Set(Object.values(HABITPACK_CORE_BY_LOCALE));
+
+function isAssetVisibleForLocale(asset: CatalogAsset, locale: UiLocale): boolean {
+  if (!HABITPACK_CORE_IDS.has(asset.id)) return true;
+  return asset.id === HABITPACK_CORE_BY_LOCALE[locale];
+}
+
+function displayAssetName(asset: CatalogAsset): string {
+  if (HABITPACK_CORE_IDS.has(asset.id)) return "Habitpack core";
+  return asset.name;
+}
 
 type Catalog = {
   schema_version: number;
@@ -150,23 +198,71 @@ function preferredDocsRel(asset: CatalogAsset): string {
   return asset.path;
 }
 
-function AssetGuide({
-  asset,
-  tr,
-}: {
-  asset: CatalogAsset;
-  tr: (key: string, vars?: Record<string, string | number>) => string;
-}) {
-  const [guideMsg, setGuideMsg] = useState("");
+function hasHan(text: string): boolean {
+  return /[\u4e00-\u9fff]/.test(text);
+}
+
+/**
+ * Pick one blurb for the active UI locale.
+ * Catalog pattern: summary/when_to_use usually ZH; notes usually EN.
+ */
+function guideBlurb(asset: CatalogAsset, locale: UiLocale): string {
   const summary = asset.summary?.trim() ?? "";
   const whenToUse = asset.when_to_use?.trim() ?? "";
   const notes = asset.notes?.trim() ?? "";
-  const leadParagraphs = [summary, whenToUse].filter(Boolean);
-  if (leadParagraphs.length === 0) {
-    leadParagraphs.push(notes || tr("guideFallbackWhat"));
+  const zhParts = [summary, whenToUse, notes].filter(
+    (s) => s.length > 0 && hasHan(s),
+  );
+  const enParts = [notes, summary, whenToUse].filter(
+    (s) => s.length > 0 && !hasHan(s),
+  );
+  if (locale === "zh") {
+    return zhParts[0] || enParts[0] || "";
   }
-  const howBody = asset.how_to_use || tr("guideFallbackHow");
-  const tipsBody = asset.tips || tr("guideFallbackTips");
+  return enParts[0] || zhParts[0] || "";
+}
+
+function guideWhenLine(asset: CatalogAsset, locale: UiLocale, main: string): string {
+  const whenToUse = asset.when_to_use?.trim() ?? "";
+  if (!whenToUse || whenToUse === main) return "";
+  if (locale === "zh") {
+    return hasHan(whenToUse) ? whenToUse : "";
+  }
+  return !hasHan(whenToUse) ? whenToUse : "";
+}
+
+/** Return field text only when it matches the UI locale script. */
+function localizedCatalogText(
+  text: string | undefined,
+  locale: UiLocale,
+): string {
+  const value = text?.trim() ?? "";
+  if (!value) return "";
+  const han = hasHan(value);
+  if (locale === "zh") return han ? value : "";
+  return han ? "" : value;
+}
+
+function AssetGuide({
+  asset,
+  tr,
+  locale,
+}: {
+  asset: CatalogAsset;
+  tr: (key: string, vars?: Record<string, string | number>) => string;
+  locale: UiLocale;
+}) {
+  const [guideMsg, setGuideMsg] = useState("");
+  const blurb = guideBlurb(asset, locale);
+  const whenLine = guideWhenLine(asset, locale, blurb);
+  const leadParagraphs = [blurb, whenLine].filter(Boolean);
+  if (leadParagraphs.length === 0) {
+    leadParagraphs.push(tr("guideFallbackWhat"));
+  }
+  const howBody =
+    localizedCatalogText(asset.how_to_use, locale) || tr("guideFallbackHow");
+  const tipsBody =
+    localizedCatalogText(asset.tips, locale) || tr("guideFallbackTips");
   const docsRel = preferredDocsRel(asset);
 
   useEffect(() => {
@@ -245,8 +341,132 @@ function AssetGuide({
   );
 }
 
-function PanelHint({ text }: { text: string }) {
-  return <p className="panel-hint">{text}</p>;
+function PanelSection({
+  step,
+  title,
+  lead,
+  children,
+}: {
+  step?: string;
+  title: string;
+  lead?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="panel-section">
+      <header className="panel-section-head">
+        {step ? <span className="panel-section-step">{step}</span> : null}
+        <div className="panel-section-titles">
+          <h3 className="panel-section-title">{title}</h3>
+          {lead ? <p className="panel-section-lead">{lead}</p> : null}
+        </div>
+      </header>
+      <div className="panel-section-body">{children}</div>
+    </section>
+  );
+}
+
+function TaxonomyFilters({
+  stageFilter,
+  functionFilter,
+  onStageChange,
+  onFunctionChange,
+  tr,
+  wrap,
+}: {
+  stageFilter: StageFilter;
+  functionFilter: FunctionFilter;
+  onStageChange: (v: StageFilter) => void;
+  onFunctionChange: (v: FunctionFilter) => void;
+  tr: (key: string, vars?: Record<string, string | number>) => string;
+  /** When true, wrap in its own filter card (batch skills). */
+  wrap?: boolean;
+}) {
+  const body = (
+    <div className="taxonomy-selects">
+      <label className="taxonomy-select">
+        <span>{tr("filterStageLabel")}</span>
+        <select
+          value={stageFilter}
+          onChange={(e) => onStageChange(e.target.value as StageFilter)}
+        >
+          {STAGE_FILTERS.map((f) => (
+            <option key={f} value={f}>
+              {tr(f === "all" ? "filterAll" : `filterStage_${f}`)}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="taxonomy-select">
+        <span>{tr("filterFunctionLabel")}</span>
+        <select
+          value={functionFilter}
+          onChange={(e) => onFunctionChange(e.target.value as FunctionFilter)}
+        >
+          {FUNCTION_FILTERS.map((f) => (
+            <option key={f} value={f}>
+              {tr(f === "all" ? "filterAll" : `filterFunction_${f}`)}
+            </option>
+          ))}
+        </select>
+      </label>
+    </div>
+  );
+  if (!wrap) return body;
+  return <div className="taxonomy-selects-wrap">{body}</div>;
+}
+
+function FolderPickerField({
+  label,
+  value,
+  onChange,
+  onError,
+  dialogTitle,
+  placeholder,
+  browseLabel,
+}: {
+  label: string;
+  value: string;
+  onChange: (path: string) => void;
+  onError?: (msg: string) => void;
+  dialogTitle: string;
+  placeholder: string;
+  browseLabel: string;
+}) {
+  return (
+    <div className="path-field">
+      <span className="path-field-label">{label}</span>
+      <div className="path-field-row">
+        <input
+          value={value}
+          readOnly
+          placeholder={placeholder}
+          title={value}
+        />
+        <button
+          type="button"
+          className="secondary"
+          onClick={async () => {
+            try {
+              const picked = await openDialog({
+                directory: true,
+                multiple: false,
+                title: dialogTitle,
+                defaultPath: value.trim() || undefined,
+              });
+              if (typeof picked === "string" && picked) {
+                onChange(picked);
+              }
+            } catch (e) {
+              onError?.(String(e));
+            }
+          }}
+        >
+          {browseLabel}
+        </button>
+      </div>
+    </div>
+  );
 }
 
 function App() {
@@ -266,6 +486,12 @@ function App() {
   const [filter, setFilter] = useState<
     "all" | "constraint" | "skill" | "prompt" | "agent_profile"
   >("all");
+  const [stageFilter, setStageFilter] = useState<StageFilter>("all");
+  const [functionFilter, setFunctionFilter] = useState<FunctionFilter>("all");
+  const [skillStageFilter, setSkillStageFilter] =
+    useState<StageFilter>("all");
+  const [skillFunctionFilter, setSkillFunctionFilter] =
+    useState<FunctionFilter>("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [preview, setPreview] = useState<string>("");
   const [previewPath, setPreviewPath] = useState<string>("");
@@ -377,9 +603,24 @@ function App() {
 
   const assets = useMemo(() => {
     if (!catalog) return [];
-    if (filter === "all") return catalog.assets;
-    return catalog.assets.filter((a) => a.type === filter);
-  }, [catalog, filter]);
+    return catalog.assets.filter((a) => {
+      if (!isAssetVisibleForLocale(a, uiLocale)) return false;
+      if (filter !== "all" && a.type !== filter) return false;
+      if (
+        stageFilter !== "all" &&
+        !(a.stages ?? []).includes(stageFilter)
+      ) {
+        return false;
+      }
+      if (
+        functionFilter !== "all" &&
+        !(a.functions ?? []).includes(functionFilter)
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [catalog, filter, stageFilter, functionFilter, uiLocale]);
 
   const selected = useMemo(
     () => catalog?.assets.find((a) => a.id === selectedId) ?? null,
@@ -393,14 +634,27 @@ function App() {
 
   const filteredSkills = useMemo(() => {
     const q = skillFilter.trim().toLowerCase();
-    if (!q) return skillAssets;
-    return skillAssets.filter(
-      (s) =>
+    return skillAssets.filter((s) => {
+      if (
+        skillStageFilter !== "all" &&
+        !(s.stages ?? []).includes(skillStageFilter)
+      ) {
+        return false;
+      }
+      if (
+        skillFunctionFilter !== "all" &&
+        !(s.functions ?? []).includes(skillFunctionFilter)
+      ) {
+        return false;
+      }
+      if (!q) return true;
+      return (
         s.name.toLowerCase().includes(q) ||
         s.id.toLowerCase().includes(q) ||
-        (s.notes ?? "").toLowerCase().includes(q),
-    );
-  }, [skillAssets, skillFilter]);
+        (s.notes ?? "").toLowerCase().includes(q)
+      );
+    });
+  }, [skillAssets, skillFilter, skillStageFilter, skillFunctionFilter]);
 
   const activeTarget = useMemo(
     () => targets.find((t) => t.tool === tool) ?? null,
@@ -503,6 +757,15 @@ function App() {
     setPreview(`(No preview file found)\n${lastErr}`);
     setPreviewPath(asset.path);
   }
+
+  useEffect(() => {
+    if (!catalog) return;
+    const wantedId = HABITPACK_CORE_BY_LOCALE[uiLocale];
+    if (!selectedId || !HABITPACK_CORE_IDS.has(selectedId)) return;
+    if (selectedId === wantedId) return;
+    const next = catalog.assets.find((a) => a.id === wantedId);
+    if (next) void loadPreview(next);
+  }, [uiLocale, catalog, selectedId]);
 
   async function installSelected() {
     if (!selected || selected.type !== "skill") {
@@ -727,6 +990,18 @@ function App() {
     }
   }
 
+  function openSkillInResources(asset: CatalogAsset) {
+    setFilter("skill");
+    setStageFilter("all");
+    setFunctionFilter("all");
+    setTab("catalog");
+    void loadPreview(asset);
+  }
+
+  function skillBlurb(asset: CatalogAsset): string {
+    return guideBlurb(asset, uiLocale) || tr("skillNoBlurb");
+  }
+
   function toggleSkill(id: string) {
     setSelectedSkillIds((prev) =>
       prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
@@ -848,12 +1123,33 @@ function App() {
 
   return (
     <div className="app">
-      <header className="header">
-        <div>
-          <h1>Agent Habitpack</h1>
-          <p className="sub">{tr("subtitle")}</p>
+      {error && <div className="banner error">{error}</div>}
+
+      <nav className="nav-tabs" aria-label="Main">
+        <div className="nav-tabs-main">
+          <button
+            type="button"
+            className={tab === "catalog" ? "nav-tab active" : "nav-tab"}
+            onClick={() => setTab("catalog")}
+          >
+            {tr("tabCatalog")}
+          </button>
+          <button
+            type="button"
+            className={tab === "agents" ? "nav-tab active" : "nav-tab"}
+            onClick={() => setTab("agents")}
+          >
+            {tr("tabAgents")}
+          </button>
+          <button
+            type="button"
+            className={tab === "keys" ? "nav-tab active" : "nav-tab"}
+            onClick={() => setTab("keys")}
+          >
+            {tr("tabKeys")}
+          </button>
         </div>
-        <div className="meta">
+        <div className="nav-meta">
           <div className="lang-switch" role="group" aria-label="UI language">
             <button
               type="button"
@@ -883,106 +1179,108 @@ function App() {
             <span>{tr("resolvingRepo")}</span>
           )}
         </div>
-      </header>
-
-      {error && <div className="banner error">{error}</div>}
-
-      <nav className="nav-tabs" aria-label="Main">
-        <button
-          type="button"
-          className={tab === "catalog" ? "nav-tab active" : "nav-tab"}
-          onClick={() => setTab("catalog")}
-        >
-          {tr("tabCatalog")}
-        </button>
-        <button
-          type="button"
-          className={tab === "agents" ? "nav-tab active" : "nav-tab"}
-          onClick={() => setTab("agents")}
-        >
-          {tr("tabAgents")}
-        </button>
-        <button
-          type="button"
-          className={tab === "keys" ? "nav-tab active" : "nav-tab"}
-          onClick={() => setTab("keys")}
-        >
-          {tr("tabKeys")}
-        </button>
       </nav>
 
       {tab === "catalog" ? (
-        <div className="layout">
+        <div className="tab-panel">
+          <div className="layout">
           <aside className="list-pane">
-            <div className="list-filters" role="group" aria-label={tr("filterLabel")}>
-              <span className="list-filters-label">{tr("filterLabel")}</span>
-              <div className="list-filters-row">
-                {(
-                  [
-                    "all",
-                    "constraint",
-                    "skill",
-                    "prompt",
-                    "agent_profile",
-                  ] as const
-                ).map((f) => (
-                  <button
-                    key={f}
-                    type="button"
-                    className={filter === f ? "filter-chip active" : "filter-chip"}
-                    onClick={() => setFilter(f)}
-                  >
-                    {tr(
-                      f === "all"
-                        ? "filterAll"
-                        : f === "constraint"
-                          ? "filterConstraint"
-                          : f === "skill"
-                            ? "filterSkill"
-                            : f === "prompt"
-                              ? "filterPrompt"
-                              : "filterAgentProfile",
-                    )}
-                  </button>
-                ))}
+            <div className="list-filters">
+              <div
+                className="list-filters-group"
+                role="group"
+                aria-label={tr("filterLabel")}
+              >
+                <span className="list-filters-label">{tr("filterLabel")}</span>
+                <div className="list-filters-row">
+                  {(
+                    [
+                      "all",
+                      "constraint",
+                      "skill",
+                      "prompt",
+                      "agent_profile",
+                    ] as const
+                  ).map((f) => (
+                    <button
+                      key={f}
+                      type="button"
+                      className={
+                        filter === f ? "filter-chip active" : "filter-chip"
+                      }
+                      onClick={() => setFilter(f)}
+                    >
+                      {tr(
+                        f === "all"
+                          ? "filterAll"
+                          : f === "constraint"
+                            ? "filterConstraint"
+                            : f === "skill"
+                              ? "filterSkill"
+                              : f === "prompt"
+                                ? "filterPrompt"
+                                : "filterAgentProfile",
+                      )}
+                    </button>
+                  ))}
+                </div>
               </div>
+              <TaxonomyFilters
+                stageFilter={stageFilter}
+                functionFilter={functionFilter}
+                onStageChange={setStageFilter}
+                onFunctionChange={setFunctionFilter}
+                tr={tr}
+              />
             </div>
             <div className="list">
               {assets.length === 0 ? (
                 <p className="empty list-empty">{tr("emptyFilter")}</p>
               ) : (
-                assets.map((a) => (
-                  <button
-                    key={a.id}
-                    type="button"
-                    className={selectedId === a.id ? "item active" : "item"}
-                    onClick={() => loadPreview(a)}
-                  >
-                    <span className="type">{a.type}</span>
-                    <span className="name">{a.name}</span>
-                    <span className="lic">{a.license ?? ""}</span>
-                  </button>
-                ))
+                assets.map((a) => {
+                  const blurb = guideBlurb(a, uiLocale);
+                  return (
+                    <button
+                      key={a.id}
+                      type="button"
+                      className={selectedId === a.id ? "item active" : "item"}
+                      onClick={() => loadPreview(a)}
+                      title={blurb || undefined}
+                    >
+                      <span className="type">{a.type}</span>
+                      <span className="name">{displayAssetName(a)}</span>
+                      {blurb ? <span className="item-blurb">{blurb}</span> : null}
+                      {a.license ? (
+                        <span className="lic">{a.license}</span>
+                      ) : null}
+                    </button>
+                  );
+                })
               )}
             </div>
           </aside>
 
           <section className="detail">
-            <PanelHint text={tr("catalogHint")} />
             {selected ? (
               <>
-                <h2>{selected.name}</h2>
-                <p className="id">{selected.id}</p>
-                <p className="path">{previewPath || selected.path}</p>
-                {selected.license && (
-                  <p className="src">
-                    {tr("license")}: {selected.license}
-                  </p>
-                )}
-                <AssetGuide asset={selected} tr={tr} />
+                <div className="detail-intro">
+                  <h2>{displayAssetName(selected)}</h2>
+                  <p className="id">{selected.id}</p>
+                  {selected.license && (
+                    <p className="src">
+                      {tr("license")}: {selected.license}
+                    </p>
+                  )}
+                  <AssetGuide asset={selected} tr={tr} locale={uiLocale} />
+                  <PanelSection title={tr("sectionPreview")}>
+                    <pre className="preview preview-inline">
+                      {preview || tr("previewPlaceholder")}
+                    </pre>
+                  </PanelSection>
+                </div>
                 {selected.type === "constraint" && (
-                  <div className="install">
-                    <p className="src">{tr("constraintHelp")}</p>
+                  <PanelSection title={tr("sectionInstall")} lead={tr("constraintHelp")}>
+                  <div className="install install-embedded">
                     <p className="src">{tr("switchHabitpackLangHelp")}</p>
                     {constraintPicker}
                     <label>
@@ -998,16 +1296,15 @@ function App() {
                         ))}
                       </select>
                     </label>
-                    <label>
-                      {tr("projectDirCursor")}
-                      <input
-                        value={constraintProjectDir}
-                        onChange={(e) =>
-                          setConstraintProjectDir(e.target.value)
-                        }
-                        placeholder={tr("projectDirPlaceholder")}
-                      />
-                    </label>
+                    <FolderPickerField
+                      label={tr("projectDirCursor")}
+                      value={constraintProjectDir}
+                      onChange={setConstraintProjectDir}
+                      onError={setInstallMsg}
+                      dialogTitle={tr("pickProjectFolderTitle")}
+                      placeholder={tr("pickFolderPlaceholder")}
+                      browseLabel={tr("browseFolder")}
+                    />
                     <label>
                       {tr("habitpackLanguage")}
                       <select
@@ -1089,12 +1386,14 @@ function App() {
                       <p className="install-msg">{installMsg}</p>
                     )}
                   </div>
+                  </PanelSection>
                 )}
                 {selected.type === "agent_profile" && (
-                  <div className="install">
-                    <p className="src">
-                      {tr("profileHelp")} ({MEMORY_SKILL_ID.split(".").pop()})
-                    </p>
+                  <PanelSection
+                    title={tr("sectionInstall")}
+                    lead={`${tr("profileHelp")} (${MEMORY_SKILL_ID.split(".").pop()})`}
+                  >
+                  <div className="install install-embedded">
                     <div className="check-row">
                       {(
                         [
@@ -1125,14 +1424,15 @@ function App() {
                         <option value="zh">{tr("optionZh")}</option>
                       </select>
                     </label>
-                    <label>
-                      {tr("projectDirProfile")}
-                      <input
-                        value={profileProjectDir}
-                        onChange={(e) => setProfileProjectDir(e.target.value)}
-                        placeholder={tr("projectDirPlaceholder")}
-                      />
-                    </label>
+                    <FolderPickerField
+                      label={tr("projectDirProfile")}
+                      value={profileProjectDir}
+                      onChange={setProfileProjectDir}
+                      onError={setProfileMsg}
+                      dialogTitle={tr("pickProjectFolderTitle")}
+                      placeholder={tr("pickFolderPlaceholder")}
+                      browseLabel={tr("browseFolder")}
+                    />
                     <label className="check">
                       <input
                         type="checkbox"
@@ -1175,18 +1475,20 @@ function App() {
                       <p className="install-msg">{profileMsg}</p>
                     )}
                   </div>
+                  </PanelSection>
                 )}
                 {selected.type === "prompt" && (
-                  <div className="install">
-                    <p className="src">{tr("promptHelp")}</p>
-                    <label>
-                      {tr("projectDirectory")}
-                      <input
-                        value={promptProjectDir}
-                        onChange={(e) => setPromptProjectDir(e.target.value)}
-                        placeholder={tr("projectDirPlaceholder")}
-                      />
-                    </label>
+                  <PanelSection title={tr("sectionInstall")} lead={tr("promptHelp")}>
+                  <div className="install install-embedded">
+                    <FolderPickerField
+                      label={tr("projectDirectory")}
+                      value={promptProjectDir}
+                      onChange={setPromptProjectDir}
+                      onError={setInstallMsg}
+                      dialogTitle={tr("pickProjectFolderTitle")}
+                      placeholder={tr("pickFolderPlaceholder")}
+                      browseLabel={tr("browseFolder")}
+                    />
                     <label>
                       {tr("sourceTemplate")}
                       <select
@@ -1230,41 +1532,20 @@ function App() {
                     </button>
                     {installMsg && <p className="install-msg">{installMsg}</p>}
                   </div>
+                  </PanelSection>
                 )}
                 {selected.type === "skill" && (
-                  <div className="install">
-                    <div className="path-field">
-                      <span className="path-field-label">{tr("installDest")}</span>
-                      <div className="path-field-row">
-                        <input
-                          value={destDir}
-                          readOnly
-                          placeholder={tr("pickFolderPlaceholder")}
-                          title={destDir}
-                        />
-                        <button
-                          type="button"
-                          className="secondary"
-                          onClick={async () => {
-                            try {
-                              const picked = await openDialog({
-                                directory: true,
-                                multiple: false,
-                                title: tr("pickFolderTitle"),
-                                defaultPath: destDir.trim() || undefined,
-                              });
-                              if (typeof picked === "string" && picked) {
-                                setDestDir(picked);
-                              }
-                            } catch (e) {
-                              setInstallMsg(String(e));
-                            }
-                          }}
-                        >
-                          {tr("browseFolder")}
-                        </button>
-                      </div>
-                    </div>
+                  <PanelSection title={tr("sectionInstall")}>
+                  <div className="install install-embedded">
+                    <FolderPickerField
+                      label={tr("installDest")}
+                      value={destDir}
+                      onChange={setDestDir}
+                      onError={setInstallMsg}
+                      dialogTitle={tr("pickFolderTitle")}
+                      placeholder={tr("pickFolderPlaceholder")}
+                      browseLabel={tr("browseFolder")}
+                    />
                     <label className="check">
                       <input
                         type="checkbox"
@@ -1278,294 +1559,368 @@ function App() {
                     </button>
                     {installMsg && <p className="install-msg">{installMsg}</p>}
                   </div>
+                  </PanelSection>
                 )}
-                <pre className="preview">
-                  {preview || tr("previewPlaceholder")}
-                </pre>
               </>
             ) : (
               <p className="empty">{tr("emptySelect")}</p>
             )}
           </section>
+          </div>
         </div>
       ) : tab === "agents" ? (
-        <section className="detail agents-panel">
-          <h2>{tr("agentsTitle")}</h2>
-          <PanelHint text={tr("agentsHint")} />
-
-          <div className="install">
-            <div className="preset-block">
-              <div className="preset-head">{tr("mountPresets")}</div>
-              <div className="preset-row">
-                {MOUNT_PRESETS.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    className={
-                      activePresetId === p.id
-                        ? "chip active"
-                        : "chip preset-chip"
-                    }
-                    title={presetDescription(p)}
-                    onClick={() => applyMountPreset(p)}
-                  >
-                    {presetLabel(p)}
-                  </button>
-                ))}
+        <section className="detail agents-panel tab-panel">
+          <div className="batch-layout install install-plain">
+            <PanelSection
+              step="1"
+              title={tr("batchSectionPreset")}
+              lead={tr("batchSectionPresetLead")}
+            >
+              <div className="preset-block">
+                <div className="preset-row">
+                  {MOUNT_PRESETS.map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      className={
+                        activePresetId === p.id
+                          ? "chip active"
+                          : "chip preset-chip"
+                      }
+                      title={presetDescription(p)}
+                      onClick={() => applyMountPreset(p)}
+                    >
+                      {presetLabel(p)}
+                    </button>
+                  ))}
+                </div>
+                {presetHostNote && (
+                  <p className="src preset-note">
+                    {tr("hostNote")} {presetHostNote}
+                  </p>
+                )}
               </div>
-              {presetHostNote && (
-                <p className="src preset-note">
-                  {tr("hostNote")} {presetHostNote}
-                </p>
-              )}
-            </div>
+            </PanelSection>
 
-            <label>
-              {tr("tool")}
-              <select value={tool} onChange={(e) => setTool(e.target.value)}>
-                {targets.map((tg) => (
-                  <option key={tg.tool} value={tg.tool}>
-                    {tg.label} ({tg.scope})
-                  </option>
-                ))}
-              </select>
-            </label>
+            <div className="install-split batch-mid">
+              <div className="install-col">
+                <PanelSection
+                  step="2"
+                  title={tr("batchSectionTarget")}
+                  lead={tr("batchSectionTargetLead")}
+                >
+                  <label>
+                    {tr("tool")}
+                    <select
+                      value={tool}
+                      onChange={(e) => setTool(e.target.value)}
+                    >
+                      {targets.map((tg) => (
+                        <option key={tg.tool} value={tg.tool}>
+                          {tg.label} ({tg.scope})
+                        </option>
+                      ))}
+                    </select>
+                  </label>
 
-            <label>
-              {tr("habitpackLanguageLabel")}
-              <select
-                value={lang}
-                onChange={(e) => setLang(e.target.value as "en" | "zh")}
-              >
-                <option value="en">{tr("optionEn")}</option>
-                <option value="zh">{tr("optionZh")}</option>
-              </select>
-            </label>
+                  <label>
+                    {tr("habitpackLanguageLabel")}
+                    <select
+                      value={lang}
+                      onChange={(e) => setLang(e.target.value as "en" | "zh")}
+                    >
+                      <option value="en">{tr("optionEn")}</option>
+                      <option value="zh">{tr("optionZh")}</option>
+                    </select>
+                  </label>
 
-            <label>
-              {tr("projectDirCursor")}
-              <input
-                value={projectDir}
-                onChange={(e) => setProjectDir(e.target.value)}
-                placeholder={tr("projectDirPlaceholder")}
-              />
-            </label>
+                  <FolderPickerField
+                    label={tr("projectDirCursor")}
+                    value={projectDir}
+                    onChange={setProjectDir}
+                    onError={setAgentMsg}
+                    dialogTitle={tr("pickProjectFolderTitle")}
+                    placeholder={tr("pickFolderPlaceholder")}
+                    browseLabel={tr("browseFolder")}
+                  />
 
-            <label className="check">
-              <input
-                type="checkbox"
-                checked={installConstraints}
-                onChange={(e) => setInstallConstraints(e.target.checked)}
-              />
-              {tr("installConstraints")}
-            </label>
-
-            {installConstraints && constraintPicker}
-
-            <p className="src">{tr("switchHabitpackLangHelp")}</p>
-            <div className="row-actions">
-              <button
-                type="button"
-                className="secondary"
-                onClick={() =>
-                  switchHabitpackOnProject({
-                    tool,
-                    lang,
-                    projectDir,
-                    setMsg: setAgentMsg,
-                  })
-                }
-              >
-                {tr("switchHabitpackLang")}
-              </button>
-              <button
-                type="button"
-                className="secondary"
-                onClick={() =>
-                  detectHabitpackOnProject(projectDir, setAgentMsg, setLang)
-                }
-              >
-                {tr("detectLang")}
-              </button>
-            </div>
-
-            <label className="check">
-              <input
-                type="checkbox"
-                checked={overwrite}
-                onChange={(e) => setOverwrite(e.target.checked)}
-              />
-              {tr("overwriteRulesSkills")}
-            </label>
-
-            {activeTarget && (
-              <p className="src">
-                {tr("defaultRulesPath")} {activeTarget.rules_path}
-                <br />
-                {tr("skillsInstallDir")} {activeTarget.skills_dir}
-                <br />
-                {activeTarget.notes}
-              </p>
-            )}
-
-            <div className="skill-picker">
-              <div className="skill-picker-head">
-                <span>
-                  {tr("inventorySkills", { n: selectedSkillIds.length })}
-                </span>
-                <input
-                  value={skillFilter}
-                  onChange={(e) => setSkillFilter(e.target.value)}
-                  placeholder={tr("filterSkills")}
-                />
-              </div>
-              <div className="skill-picker-list">
-                {filteredSkills.map((s) => (
-                  <label key={s.id} className="check skill-row">
+                  <label className="check">
                     <input
                       type="checkbox"
-                      checked={selectedSkillIds.includes(s.id)}
-                      onChange={() => toggleSkill(s.id)}
+                      checked={installConstraints}
+                      onChange={(e) => setInstallConstraints(e.target.checked)}
                     />
-                    <span>
-                      <strong>{s.name}</strong>
-                      <span className="skill-id">{s.id}</span>
-                    </span>
+                    {tr("installConstraints")}
                   </label>
-                ))}
+
+                  {installConstraints && constraintPicker}
+
+                  <p className="src">{tr("switchHabitpackLangHelp")}</p>
+                  <div className="row-actions">
+                    <button
+                      type="button"
+                      className="secondary"
+                      onClick={() =>
+                        switchHabitpackOnProject({
+                          tool,
+                          lang,
+                          projectDir,
+                          setMsg: setAgentMsg,
+                        })
+                      }
+                    >
+                      {tr("switchHabitpackLang")}
+                    </button>
+                    <button
+                      type="button"
+                      className="secondary"
+                      onClick={() =>
+                        detectHabitpackOnProject(
+                          projectDir,
+                          setAgentMsg,
+                          setLang,
+                        )
+                      }
+                    >
+                      {tr("detectLang")}
+                    </button>
+                  </div>
+
+                  <label className="check">
+                    <input
+                      type="checkbox"
+                      checked={overwrite}
+                      onChange={(e) => setOverwrite(e.target.checked)}
+                    />
+                    {tr("overwriteRulesSkills")}
+                  </label>
+
+                  {activeTarget && (
+                    <p className="src">
+                      {tr("defaultRulesPath")} {activeTarget.rules_path}
+                      <br />
+                      {tr("skillsInstallDir")} {activeTarget.skills_dir}
+                      <br />
+                      {activeTarget.notes}
+                    </p>
+                  )}
+                </PanelSection>
               </div>
-              <div className="row-actions">
-                <button
-                  type="button"
-                  className="secondary"
-                  onClick={() =>
-                    setSelectedSkillIds(filteredSkills.map((s) => s.id))
-                  }
+
+              <div className="install-col install-col-skills">
+                <PanelSection
+                  step="3"
+                  title={tr("batchSectionSkills")}
+                  lead={tr("batchSectionSkillsLead")}
                 >
-                  {tr("selectFiltered")}
-                </button>
-                <button
-                  type="button"
-                  className="secondary"
-                  onClick={() => setSelectedSkillIds([])}
-                >
-                  {tr("clearSkills")}
-                </button>
+                  <div className="skill-picker">
+                    <TaxonomyFilters
+                      stageFilter={skillStageFilter}
+                      functionFilter={skillFunctionFilter}
+                      onStageChange={setSkillStageFilter}
+                      onFunctionChange={setSkillFunctionFilter}
+                      tr={tr}
+                      wrap
+                    />
+                    <div className="skill-picker-head">
+                      <span>
+                        {tr("inventorySkills", {
+                          n: selectedSkillIds.length,
+                        })}
+                      </span>
+                      <input
+                        value={skillFilter}
+                        onChange={(e) => setSkillFilter(e.target.value)}
+                        placeholder={tr("filterSkills")}
+                      />
+                    </div>
+                    <div className="skill-picker-list">
+                      {filteredSkills.map((s) => {
+                        const blurb = skillBlurb(s);
+                        return (
+                          <div key={s.id} className="skill-row-block">
+                            <label className="check skill-row">
+                              <input
+                                type="checkbox"
+                                checked={selectedSkillIds.includes(s.id)}
+                                onChange={() => toggleSkill(s.id)}
+                              />
+                              <span>
+                                <strong>{s.name}</strong>
+                                <span className="skill-blurb" title={blurb}>
+                                  {blurb}
+                                </span>
+                              </span>
+                            </label>
+                            <button
+                              type="button"
+                              className="secondary skill-detail-btn"
+                              onClick={() => openSkillInResources(s)}
+                            >
+                              {tr("viewSkillInResources")}
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                    <div className="row-actions">
+                      <button
+                        type="button"
+                        className="secondary"
+                        onClick={() =>
+                          setSelectedSkillIds(
+                            filteredSkills.map((s) => s.id),
+                          )
+                        }
+                      >
+                        {tr("selectFiltered")}
+                      </button>
+                      <button
+                        type="button"
+                        className="secondary"
+                        onClick={() => setSelectedSkillIds([])}
+                      >
+                        {tr("clearSkills")}
+                      </button>
+                    </div>
+                  </div>
+                </PanelSection>
               </div>
             </div>
 
-            <div className="row-actions">
-              <button type="button" onClick={mountBundle}>
-                {tr("mountSelected")}
-              </button>
-            </div>
-            {agentMsg && <p className="install-msg">{agentMsg}</p>}
+            <PanelSection
+              step="4"
+              title={tr("batchSectionWrite")}
+              lead={tr("batchSectionWriteLead")}
+            >
+              <div className="row-actions">
+                <button type="button" onClick={mountBundle}>
+                  {tr("mountSelected")}
+                </button>
+              </div>
+              {agentMsg && <p className="install-msg">{agentMsg}</p>}
+            </PanelSection>
           </div>
         </section>
       ) : (
-        <section className="detail agents-panel">
-          <h2>{tr("keysTitle")}</h2>
-          <PanelHint text={tr("keysHint")} />
-
-          <div className="install">
-            <label>
-              {tr("provider")}
-              <select
-                value={providerId}
-                onChange={(e) => setProviderId(e.target.value)}
+        <section className="detail agents-panel tab-panel">
+          <div className="install install-split install-plain">
+            <div className="install-col">
+              <PanelSection
+                title={tr("keysSectionForm")}
+                lead={tr("keysSectionFormLead")}
               >
-                {providers.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.label}
-                  </option>
-                ))}
-              </select>
-            </label>
+                <label>
+                  {tr("provider")}
+                  <select
+                    value={providerId}
+                    onChange={(e) => setProviderId(e.target.value)}
+                  >
+                    {providers.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
 
-            <label>
-              {tr("apiKey")}
-              <input
-                type="password"
-                autoComplete="off"
-                value={apiKey}
-                onChange={(e) => setApiKey(e.target.value)}
-                placeholder={tr("apiKeyPlaceholder")}
-              />
-            </label>
+                <label>
+                  {tr("apiKey")}
+                  <input
+                    type="password"
+                    autoComplete="off"
+                    value={apiKey}
+                    onChange={(e) => setApiKey(e.target.value)}
+                    placeholder={tr("apiKeyPlaceholder")}
+                  />
+                </label>
 
-            <label>
-              {tr("baseUrl")}
-              <input
-                value={baseUrl}
-                onChange={(e) => setBaseUrl(e.target.value)}
-                disabled={!activeProvider?.base_url_editable}
-                placeholder="https://…"
-              />
-            </label>
+                <label>
+                  {tr("baseUrl")}
+                  <input
+                    value={baseUrl}
+                    onChange={(e) => setBaseUrl(e.target.value)}
+                    disabled={!activeProvider?.base_url_editable}
+                    placeholder="https://…"
+                  />
+                </label>
 
-            <label className="check">
-              <input
-                type="checkbox"
-                checked={writeClaude}
-                disabled={!activeProvider?.claude_supported}
-                onChange={(e) => setWriteClaude(e.target.checked)}
-              />
-              {tr("writeClaude")}
-            </label>
+                <label className="check">
+                  <input
+                    type="checkbox"
+                    checked={writeClaude}
+                    disabled={!activeProvider?.claude_supported}
+                    onChange={(e) => setWriteClaude(e.target.checked)}
+                  />
+                  {tr("writeClaude")}
+                </label>
 
-            <label className="check">
-              <input
-                type="checkbox"
-                checked={writeCodex}
-                disabled={!activeProvider?.codex_supported}
-                onChange={(e) => setWriteCodex(e.target.checked)}
-              />
-              {tr("writeCodex")}
-            </label>
+                <label className="check">
+                  <input
+                    type="checkbox"
+                    checked={writeCodex}
+                    disabled={!activeProvider?.codex_supported}
+                    onChange={(e) => setWriteCodex(e.target.checked)}
+                  />
+                  {tr("writeCodex")}
+                </label>
 
-            <label className="check">
-              <input
-                type="checkbox"
-                checked={activateCodex}
-                disabled={!writeCodex || !activeProvider?.codex_supported}
-                onChange={(e) => setActivateCodex(e.target.checked)}
-              />
-              {tr("activateCodex")}
-            </label>
+                <label className="check">
+                  <input
+                    type="checkbox"
+                    checked={activateCodex}
+                    disabled={!writeCodex || !activeProvider?.codex_supported}
+                    onChange={(e) => setActivateCodex(e.target.checked)}
+                  />
+                  {tr("activateCodex")}
+                </label>
 
-            {activeProvider && (
-              <p className="src">
-                {activeProvider.notes}
-                <br />
-                Cursor: {activeProvider.cursor_instructions}
-              </p>
-            )}
-
-            {providerStatus && (
-              <p className="src status-block">
-                {tr("statusHeading")}
-                <br />
-                Claude ({providerStatus.claude_path}):{" "}
-                {providerStatus.claude_configured
-                  ? tr("envPresent")
-                  : tr("notSet")}
-                <br />
-                Codex provider in {providerStatus.codex_config_path}:{" "}
-                {providerStatus.codex_provider_present
-                  ? tr("present")
-                  : tr("missing")}
-                <br />
-                User env {providerStatus.codex_env_key || "(n/a)"}:{" "}
-                {providerStatus.codex_env_set ? tr("envPresent") : tr("notSet")}
-              </p>
-            )}
-
-            <div className="row-actions">
-              <button type="button" onClick={saveProviderKey}>
-                {tr("saveLocally")}
-              </button>
+                <div className="row-actions">
+                  <button type="button" onClick={saveProviderKey}>
+                    {tr("saveLocally")}
+                  </button>
+                </div>
+                {keyMsg && <p className="install-msg">{keyMsg}</p>}
+              </PanelSection>
             </div>
-            {keyMsg && <p className="install-msg">{keyMsg}</p>}
+
+            <div className="install-col">
+              <PanelSection title={tr("keysSectionAbout")}>
+                <div className="keys-about">
+                  <p>{tr("keysAboutP1")}</p>
+                  <p>{tr("keysAboutP2")}</p>
+                  <p>{tr("keysAboutP3")}</p>
+                  <p>{tr("keysAboutP4")}</p>
+                </div>
+                {activeProvider && (
+                  <p className="src">
+                    {activeProvider.notes}
+                    <br />
+                    Cursor: {activeProvider.cursor_instructions}
+                  </p>
+                )}
+                {providerStatus && (
+                  <p className="src status-block">
+                    {tr("statusHeading")}
+                    <br />
+                    Claude ({providerStatus.claude_path}):{" "}
+                    {providerStatus.claude_configured
+                      ? tr("envPresent")
+                      : tr("notSet")}
+                    <br />
+                    Codex provider in {providerStatus.codex_config_path}:{" "}
+                    {providerStatus.codex_provider_present
+                      ? tr("present")
+                      : tr("missing")}
+                    <br />
+                    User env {providerStatus.codex_env_key || "(n/a)"}:{" "}
+                    {providerStatus.codex_env_set
+                      ? tr("envPresent")
+                      : tr("notSet")}
+                  </p>
+                )}
+              </PanelSection>
+            </div>
           </div>
         </section>
       )}

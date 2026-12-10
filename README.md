@@ -86,8 +86,8 @@ New here? Start with the **why** above, then use the local desktop app to learn 
 
 1. **Understand** — Habitpack is shareable agent habits (constraints / tips / keywords), not a stronger model.
 2. **Run the app** — from [`desktop/`](desktop/README.md): `npm install` then `npm run tauri dev` (needs Node + Rust; see that README).
-3. **Learn in Catalog** — each item shows **what it’s for**, **how to use**, **tips**, and links to **local docs** or the **upstream repo**.
-4. **Install** — Habitpack into your coding tool, or mount skill presets from the Agents tab.
+3. **Learn in Resources** — filter by type, stage, and function; each item shows **what it’s for**, **how to use**, **tips**, and links to **local docs** or the **upstream repo** (UI language switches EN / 中文 blurbs).
+4. **Install** — one item from Resources, or Habitpack plus skills from **Batch setup**; store Claude / Codex keys under **AI config**.
 
 Copy-paste (A/B) still works without the app. The app is the guided path when you want inventory skills and prompts explained before installing.
 
