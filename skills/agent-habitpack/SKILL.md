@@ -100,8 +100,10 @@ When writing or editing docs:
 3. Every rule/decision: what + why — never conclusion alone.
 4. Docs describe **current state** only: no edit diaries, no unconfirmed phase plans; git owns history.
 5. Sync `docs/README.md` (or equivalent nav) when adding/renaming/removing docs.
+6. **Product / landing README (software):** short product pitch; Module \| Description (omit unsure table lead-ins; no worksheet headers; no performed “human” voice); terms in context; quick start; arch/layout only if useful. Example: repo root `README.md`.
+7. **Simplified Chinese de-AI:** pack clause 12 / full text `rules/11-文档写作.md` §二补 (parallels over 流水账; no calque; no performed oral voice; checklist before delivery).
 
-Full 10-clause template: [prompts.en.md](prompts.en.md) / [prompts.zh.md](prompts.zh.md).
+Full template (incl. product-README shape): [prompts.en.md](prompts.en.md) / [prompts.zh.md](prompts.zh.md) · rule 11.
 
 ### Session continuity
 

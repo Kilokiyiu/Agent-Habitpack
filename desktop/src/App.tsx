@@ -74,7 +74,17 @@ type CatalogAsset = {
   /** Taxonomy (catalog schema_version ≥ 3) */
   stages?: string[];
   functions?: string[];
+  /** Present on user-library entries (`path_root: "user"`). */
+  origin?: string;
+  imported_from?: string;
 };
+
+type UserLibrary = {
+  schema_version: number;
+  assets: CatalogAsset[];
+};
+
+type OriginFilter = "all" | "shipped" | "user";
 
 const STAGE_FILTERS = [
   "all",
@@ -114,6 +124,10 @@ const HABITPACK_CORE_IDS = new Set(Object.values(HABITPACK_CORE_BY_LOCALE));
 function isAssetVisibleForLocale(asset: CatalogAsset, locale: UiLocale): boolean {
   if (!HABITPACK_CORE_IDS.has(asset.id)) return true;
   return asset.id === HABITPACK_CORE_BY_LOCALE[locale];
+}
+
+function isUserAsset(asset: CatalogAsset | null | undefined): boolean {
+  return asset?.origin === "user" || asset?.path_root === "user";
 }
 
 function displayAssetName(asset: CatalogAsset): string {
@@ -287,7 +301,12 @@ function AssetGuide({
     try {
       const abs = await invoke<string>("resolve_asset_path", {
         relativePath: docsRel,
-        pathRoot: asset.path_root === "repo" ? "repo" : null,
+        pathRoot:
+          asset.path_root === "repo"
+            ? "repo"
+            : asset.path_root === "user"
+              ? "user"
+              : null,
       });
       await openPath(abs);
       setGuideMsg(tr("openedPath", { path: abs }));
@@ -482,10 +501,17 @@ function App() {
   const [tab, setTab] = useState<"catalog" | "agents" | "keys">("catalog");
   const [repo, setRepo] = useState<RepoInfo | null>(null);
   const [catalog, setCatalog] = useState<Catalog | null>(null);
+  const [userAssets, setUserAssets] = useState<CatalogAsset[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<
     "all" | "constraint" | "skill" | "prompt" | "agent_profile"
   >("all");
+  const [originFilter, setOriginFilter] = useState<OriginFilter>("all");
+  const [importUrl, setImportUrl] = useState("");
+  const [importBusy, setImportBusy] = useState(false);
+  const [importMsg, setImportMsg] = useState("");
+  const [userConstraintDest, setUserConstraintDest] = useState("");
+  const [userConstraintOverwrite, setUserConstraintOverwrite] = useState(false);
   const [stageFilter, setStageFilter] = useState<StageFilter>("all");
   const [functionFilter, setFunctionFilter] = useState<FunctionFilter>("all");
   const [skillStageFilter, setSkillStageFilter] =
@@ -494,7 +520,7 @@ function App() {
     useState<FunctionFilter>("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [preview, setPreview] = useState<string>("");
-  const [previewPath, setPreviewPath] = useState<string>("");
+  const [, setPreviewPath] = useState<string>("");
   const [destDir, setDestDir] = useState("");
   const [installMsg, setInstallMsg] = useState<string>("");
   const [skillOverwrite, setSkillOverwrite] = useState(false);
@@ -565,6 +591,13 @@ function App() {
         const raw = await invoke<string>("load_catalog");
         setCatalog(JSON.parse(raw) as Catalog);
         try {
+          const userRaw = await invoke<string>("load_user_library");
+          const userLib = JSON.parse(userRaw) as UserLibrary;
+          setUserAssets(userLib.assets ?? []);
+        } catch {
+          setUserAssets([]);
+        }
+        try {
           setDestDir(await invoke<string>("default_skill_dest"));
         } catch {
           setDestDir("");
@@ -601,11 +634,20 @@ function App() {
     })();
   }, []);
 
+  const allAssets = useMemo(() => {
+    const shipped = (catalog?.assets ?? []).map((a) => ({
+      ...a,
+      origin: a.origin ?? "shipped",
+    }));
+    return [...shipped, ...userAssets];
+  }, [catalog, userAssets]);
+
   const assets = useMemo(() => {
-    if (!catalog) return [];
-    return catalog.assets.filter((a) => {
+    return allAssets.filter((a) => {
       if (!isAssetVisibleForLocale(a, uiLocale)) return false;
       if (filter !== "all" && a.type !== filter) return false;
+      if (originFilter === "user" && a.origin !== "user") return false;
+      if (originFilter === "shipped" && a.origin === "user") return false;
       if (
         stageFilter !== "all" &&
         !(a.stages ?? []).includes(stageFilter)
@@ -620,17 +662,90 @@ function App() {
       }
       return true;
     });
-  }, [catalog, filter, stageFilter, functionFilter, uiLocale]);
+  }, [allAssets, filter, originFilter, stageFilter, functionFilter, uiLocale]);
 
   const selected = useMemo(
-    () => catalog?.assets.find((a) => a.id === selectedId) ?? null,
-    [catalog, selectedId],
+    () => allAssets.find((a) => a.id === selectedId) ?? null,
+    [allAssets, selectedId],
   );
 
+  /** Batch setup only lists shipped inventory skills; user skills install from Resources. */
   const skillAssets = useMemo(
-    () => (catalog?.assets.filter((a) => a.type === "skill") ?? []).slice(),
-    [catalog],
+    () =>
+      allAssets
+        .filter((a) => a.type === "skill" && !isUserAsset(a))
+        .slice(),
+    [allAssets],
   );
+
+  async function refreshUserLibrary(): Promise<CatalogAsset[]> {
+    const userRaw = await invoke<string>("load_user_library");
+    const userLib = JSON.parse(userRaw) as UserLibrary;
+    const next = userLib.assets ?? [];
+    setUserAssets(next);
+    return next;
+  }
+
+  async function importFromFolder() {
+    setImportMsg("");
+    try {
+      const picked = await openDialog({
+        directory: true,
+        multiple: false,
+        title: tr("pickImportFolderTitle"),
+      });
+      if (picked === null) return;
+      const sourcePath = Array.isArray(picked) ? picked[0] : picked;
+      if (!sourcePath) return;
+      setImportBusy(true);
+      const raw = await invoke<string>("import_user_folder", { sourcePath });
+      const imported = JSON.parse(raw) as CatalogAsset[];
+      await refreshUserLibrary();
+      setImportMsg(tr("importOk", { n: imported.length }));
+      if (imported[0]) void loadPreview(imported[0]);
+    } catch (e) {
+      setImportMsg(String(e));
+    } finally {
+      setImportBusy(false);
+    }
+  }
+
+  async function importFromUrl() {
+    setImportMsg("");
+    const url = importUrl.trim();
+    if (!url) {
+      setImportMsg(tr("errImportUrl"));
+      return;
+    }
+    setImportBusy(true);
+    try {
+      const raw = await invoke<string>("import_user_url", { url });
+      const imported = JSON.parse(raw) as CatalogAsset[];
+      await refreshUserLibrary();
+      setImportMsg(tr("importOk", { n: imported.length }));
+      setImportUrl("");
+      if (imported[0]) void loadPreview(imported[0]);
+    } catch (e) {
+      setImportMsg(String(e));
+    } finally {
+      setImportBusy(false);
+    }
+  }
+
+  async function removeSelectedUserAsset() {
+    if (!selected || !isUserAsset(selected)) return;
+    setImportMsg("");
+    try {
+      await invoke<string>("remove_user_asset", { assetId: selected.id });
+      await refreshUserLibrary();
+      setSelectedId(null);
+      setPreview("");
+      setPreviewPath("");
+      setInstallMsg(tr("removedUserAsset"));
+    } catch (e) {
+      setInstallMsg(String(e));
+    }
+  }
 
   const filteredSkills = useMemo(() => {
     const q = skillFilter.trim().toLowerCase();
@@ -689,6 +804,9 @@ function App() {
     asset: CatalogAsset,
     relativePath: string,
   ): Promise<string> {
+    if (asset.path_root === "user") {
+      return invoke<string>("read_user_library_file", { relativePath });
+    }
     if (asset.path_root === "repo") {
       return invoke<string>("read_repo_file", { relativePath });
     }
@@ -703,7 +821,7 @@ function App() {
     setPromptFiles([]);
     setPromptSource("");
     setPromptTarget("");
-    if (asset.type === "constraint") {
+    if (asset.type === "constraint" && !isUserAsset(asset)) {
       setConstraintLang(habitpackLangFromAsset(asset));
     }
 
@@ -741,6 +859,21 @@ function App() {
       }
     }
 
+    if (asset.path_root === "user" && asset.docs_path?.trim()) {
+      try {
+        const rel = asset.docs_path.trim();
+        const text = await invoke<string>("read_user_library_file", {
+          relativePath: rel,
+        });
+        setPreview(text);
+        setPreviewPath(rel);
+        return;
+      } catch (e) {
+        /* fall through to candidates */
+        void e;
+      }
+    }
+
     const candidates = PREVIEW_CANDIDATES[asset.type] ?? ["README.md", "ORIGIN.md"];
     let lastErr = "";
     for (const file of candidates) {
@@ -763,9 +896,9 @@ function App() {
     const wantedId = HABITPACK_CORE_BY_LOCALE[uiLocale];
     if (!selectedId || !HABITPACK_CORE_IDS.has(selectedId)) return;
     if (selectedId === wantedId) return;
-    const next = catalog.assets.find((a) => a.id === wantedId);
+    const next = allAssets.find((a) => a.id === wantedId);
     if (next) void loadPreview(next);
-  }, [uiLocale, catalog, selectedId]);
+  }, [uiLocale, catalog, selectedId, allAssets]);
 
   async function installSelected() {
     if (!selected || selected.type !== "skill") {
@@ -773,10 +906,37 @@ function App() {
       return;
     }
     try {
-      const out = await invoke<string>("install_skill_folder", {
-        relativeSkillDir: selected.path,
-        destinationDir: destDir.trim(),
-        overwrite: skillOverwrite,
+      const out = isUserAsset(selected)
+        ? await invoke<string>("install_user_skill", {
+            assetId: selected.id,
+            destinationDir: destDir.trim(),
+            overwrite: skillOverwrite,
+          })
+        : await invoke<string>("install_skill_folder", {
+            relativeSkillDir: selected.path,
+            destinationDir: destDir.trim(),
+            overwrite: skillOverwrite,
+          });
+      setInstallMsg(tr("installedTo", { path: out }));
+    } catch (e) {
+      setInstallMsg(String(e));
+    }
+  }
+
+  async function installSelectedUserConstraint() {
+    if (!selected || selected.type !== "constraint" || !isUserAsset(selected)) {
+      setInstallMsg(tr("errUserConstraintSelect"));
+      return;
+    }
+    if (!userConstraintDest.trim()) {
+      setInstallMsg(tr("errUserConstraintDest"));
+      return;
+    }
+    try {
+      const out = await invoke<string>("install_user_constraint", {
+        assetId: selected.id,
+        destinationDir: userConstraintDest.trim(),
+        overwrite: userConstraintOverwrite,
       });
       setInstallMsg(tr("installedTo", { path: out }));
     } catch (e) {
@@ -1126,28 +1286,40 @@ function App() {
       {error && <div className="banner error">{error}</div>}
 
       <nav className="nav-tabs" aria-label="Main">
-        <div className="nav-tabs-main">
-          <button
-            type="button"
-            className={tab === "catalog" ? "nav-tab active" : "nav-tab"}
-            onClick={() => setTab("catalog")}
-          >
-            {tr("tabCatalog")}
-          </button>
-          <button
-            type="button"
-            className={tab === "agents" ? "nav-tab active" : "nav-tab"}
-            onClick={() => setTab("agents")}
-          >
-            {tr("tabAgents")}
-          </button>
-          <button
-            type="button"
-            className={tab === "keys" ? "nav-tab active" : "nav-tab"}
-            onClick={() => setTab("keys")}
-          >
-            {tr("tabKeys")}
-          </button>
+        <div className="nav-left">
+          <div className="nav-brand" title="Agent Habitpack">
+            <img
+              className="nav-brand-logo"
+              src="/logo-128.png"
+              width={36}
+              height={36}
+              alt=""
+            />
+            <span className="nav-brand-name">Agent Habitpack</span>
+          </div>
+          <div className="nav-tabs-main">
+            <button
+              type="button"
+              className={tab === "catalog" ? "nav-tab active" : "nav-tab"}
+              onClick={() => setTab("catalog")}
+            >
+              {tr("tabCatalog")}
+            </button>
+            <button
+              type="button"
+              className={tab === "agents" ? "nav-tab active" : "nav-tab"}
+              onClick={() => setTab("agents")}
+            >
+              {tr("tabAgents")}
+            </button>
+            <button
+              type="button"
+              className={tab === "keys" ? "nav-tab active" : "nav-tab"}
+              onClick={() => setTab("keys")}
+            >
+              {tr("tabKeys")}
+            </button>
+          </div>
         </div>
         <div className="nav-meta">
           <div className="lang-switch" role="group" aria-label="UI language">
@@ -1171,7 +1343,7 @@ function App() {
               <span title={repo.root}>{tr("repoOk")}</span>
               <span>
                 {catalog
-                  ? tr("assetsCount", { n: catalog.assets.length })
+                  ? tr("assetsCount", { n: allAssets.length })
                   : "…"}
               </span>
             </>
@@ -1186,6 +1358,40 @@ function App() {
           <div className="layout">
           <aside className="list-pane">
             <div className="list-filters">
+              <div className="user-import-bar">
+                <div className="user-import-actions">
+                  <button
+                    type="button"
+                    className="filter-chip"
+                    disabled={importBusy}
+                    onClick={() => void importFromFolder()}
+                  >
+                    {tr("addFromFolder")}
+                  </button>
+                </div>
+                <div className="user-import-url">
+                  <input
+                    value={importUrl}
+                    onChange={(e) => setImportUrl(e.target.value)}
+                    placeholder={tr("importUrlPlaceholder")}
+                    disabled={importBusy}
+                    aria-label={tr("importUrlPlaceholder")}
+                  />
+                  <button
+                    type="button"
+                    className="filter-chip"
+                    disabled={importBusy}
+                    onClick={() => void importFromUrl()}
+                  >
+                    {tr("addFromUrl")}
+                  </button>
+                </div>
+                {importMsg ? (
+                  <p className="user-import-msg">{importMsg}</p>
+                ) : (
+                  <p className="user-import-hint">{tr("addUserHint")}</p>
+                )}
+              </div>
               <div
                 className="list-filters-group"
                 role="group"
@@ -1225,6 +1431,37 @@ function App() {
                   ))}
                 </div>
               </div>
+              <div
+                className="list-filters-group"
+                role="group"
+                aria-label={tr("filterOriginLabel")}
+              >
+                <span className="list-filters-label">
+                  {tr("filterOriginLabel")}
+                </span>
+                <div className="list-filters-row">
+                  {(
+                    [
+                      ["all", "filterOriginAll"],
+                      ["shipped", "filterOriginShipped"],
+                      ["user", "filterOriginUser"],
+                    ] as const
+                  ).map(([value, key]) => (
+                    <button
+                      key={value}
+                      type="button"
+                      className={
+                        originFilter === value
+                          ? "filter-chip active"
+                          : "filter-chip"
+                      }
+                      onClick={() => setOriginFilter(value)}
+                    >
+                      {tr(key)}
+                    </button>
+                  ))}
+                </div>
+              </div>
               <TaxonomyFilters
                 stageFilter={stageFilter}
                 functionFilter={functionFilter}
@@ -1247,7 +1484,12 @@ function App() {
                       onClick={() => loadPreview(a)}
                       title={blurb || undefined}
                     >
-                      <span className="type">{a.type}</span>
+                      <span className="type">
+                        {a.type}
+                        {isUserAsset(a) ? (
+                          <span className="origin-badge">{tr("badgeUser")}</span>
+                        ) : null}
+                      </span>
                       <span className="name">{displayAssetName(a)}</span>
                       {blurb ? <span className="item-blurb">{blurb}</span> : null}
                       {a.license ? (
@@ -1264,13 +1506,25 @@ function App() {
             {selected ? (
               <>
                 <div className="detail-intro">
-                  <h2>{displayAssetName(selected)}</h2>
+                  <h2>
+                    {displayAssetName(selected)}
+                    {isUserAsset(selected) ? (
+                      <span className="origin-badge detail-badge">
+                        {tr("badgeUser")}
+                      </span>
+                    ) : null}
+                  </h2>
                   <p className="id">{selected.id}</p>
                   {selected.license && (
                     <p className="src">
                       {tr("license")}: {selected.license}
                     </p>
                   )}
+                  {isUserAsset(selected) && selected.imported_from ? (
+                    <p className="src">
+                      {tr("importedFrom")}: {selected.imported_from}
+                    </p>
+                  ) : null}
                   <AssetGuide asset={selected} tr={tr} locale={uiLocale} />
                   <PanelSection title={tr("sectionPreview")}>
                     <pre className="preview preview-inline">
@@ -1278,7 +1532,53 @@ function App() {
                     </pre>
                   </PanelSection>
                 </div>
-                {selected.type === "constraint" && (
+                {selected.type === "constraint" && isUserAsset(selected) && (
+                  <PanelSection
+                    title={tr("sectionInstall")}
+                    lead={tr("userConstraintHelp")}
+                  >
+                    <div className="install install-embedded">
+                      <FolderPickerField
+                        label={tr("installDest")}
+                        value={userConstraintDest}
+                        onChange={setUserConstraintDest}
+                        onError={setInstallMsg}
+                        dialogTitle={tr("pickFolderTitle")}
+                        placeholder={tr("pickFolderPlaceholder")}
+                        browseLabel={tr("browseFolder")}
+                      />
+                      <label className="check">
+                        <input
+                          type="checkbox"
+                          checked={userConstraintOverwrite}
+                          onChange={(e) =>
+                            setUserConstraintOverwrite(e.target.checked)
+                          }
+                        />
+                        {tr("overwriteTarget")}
+                      </label>
+                      <div className="row-actions">
+                        <button
+                          type="button"
+                          onClick={() => void installSelectedUserConstraint()}
+                        >
+                          {tr("installUserConstraint")}
+                        </button>
+                        <button
+                          type="button"
+                          className="secondary"
+                          onClick={() => void removeSelectedUserAsset()}
+                        >
+                          {tr("removeUserAsset")}
+                        </button>
+                      </div>
+                      {installMsg && (
+                        <p className="install-msg">{installMsg}</p>
+                      )}
+                    </div>
+                  </PanelSection>
+                )}
+                {selected.type === "constraint" && !isUserAsset(selected) && (
                   <PanelSection title={tr("sectionInstall")} lead={tr("constraintHelp")}>
                   <div className="install install-embedded">
                     <p className="src">{tr("switchHabitpackLangHelp")}</p>
@@ -1554,9 +1854,20 @@ function App() {
                       />
                       {tr("overwriteSkill")}
                     </label>
-                    <button type="button" onClick={installSelected}>
-                      {tr("installSkill")}
-                    </button>
+                    <div className="row-actions">
+                      <button type="button" onClick={() => void installSelected()}>
+                        {tr("installSkill")}
+                      </button>
+                      {isUserAsset(selected) ? (
+                        <button
+                          type="button"
+                          className="secondary"
+                          onClick={() => void removeSelectedUserAsset()}
+                        >
+                          {tr("removeUserAsset")}
+                        </button>
+                      ) : null}
+                    </div>
                     {installMsg && <p className="install-msg">{installMsg}</p>}
                   </div>
                   </PanelSection>

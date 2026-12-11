@@ -49,6 +49,40 @@ body {
   border-bottom: 1px solid #e2e8f0;
 }
 
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 0 0 auto;
+  padding: 0.35rem 0.55rem 0.35rem 0.35rem;
+  min-width: 0;
+}
+
+.nav-brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex: 0 0 auto;
+  background: #f8fafc;
+}
+
+.nav-brand-name {
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
 .nav-tabs-main {
   display: flex;
   gap: 0.15rem;
@@ -139,6 +173,69 @@ body {
   padding: 0.65rem 0.75rem;
   border-bottom: 1px solid #f1f5f9;
   background: #f8fafc;
+}
+
+.user-import-bar {
+  display: grid;
+  gap: 0.35rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px dashed #e2e8f0;
+}
+
+.user-import-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.user-import-url {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+.user-import-url input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.3rem 0.45rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.78rem;
+  color: #0f172a;
+  background: #fff;
+}
+
+.user-import-hint,
+.user-import-msg {
+  margin: 0;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  color: #64748b;
+}
+
+.user-import-msg {
+  color: #334155;
+}
+
+.origin-badge {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: #1e3a8a;
+  background: #dbeafe;
+  vertical-align: middle;
+}
+
+.detail-badge {
+  margin-left: 0.5rem;
+  font-size: 0.72rem;
 }
 
 .list-filters-group {

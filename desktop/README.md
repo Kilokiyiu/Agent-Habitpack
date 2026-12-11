@@ -1,65 +1,86 @@
 # Agent Habitpack Desktop
 
-What is this? A local Tauri 2 desktop app that helps newcomers **learn** Habitpack and inventory assets (what / how / tips / deeper links), then install them into coding tools. When do you need it? When you want a guided GUI instead of only copy-pasting markdown. After running it you can browse Resources with stage and function filters, preview docs, open upstream repos, batch-write Habitpack and skills into a tool, and store local API keys.
-
-End-user story (what the product is for) lives in the root [README.md](../README.md) / [README.zh.md](../README.zh.md). This page is the **developer runbook** to build and run the app from this repository.
+Developer runbook for the **agent management** desktop product. End-user story and feature overview live in the root [README.md](../README.md) / [README.zh.md](../README.zh.md). This page covers how to build, run, and extend the app from source.
 
 ## Stack
 
-- Tauri 2
-- React + TypeScript + Vite
-- Reads `../inventory/catalog.json` from the repository root (`schema_version` ≥ 3: guide fields plus `stages` / `functions` taxonomy)
+| Layer | Tech |
+|-------|------|
+| Shell | Tauri 2 |
+| UI | React 19 + TypeScript + Vite 8 |
+| Commands | Rust (`src-tauri/`) |
+| Catalog | Repo-root `inventory/catalog.json` (`schema_version` ≥ 3) |
+| Icons | `npx tauri icon ../assets/logo.png` → `src-tauri/icons/` |
 
 ## Prerequisites
 
 - Node.js + npm
-- Rust stable (`rustc`, `cargo`) via rustup
-- Windows: MSVC build tools (Visual Studio Build Tools with C++ workload)
+- Rust stable (`rustc` / `cargo` via rustup)
+- Windows: Visual Studio Build Tools with the C++ workload (MSVC)
+- Optional: `git` on PATH (required only for URL import)
 
 If Rust downloads are slow in China, mirrors such as `https://rsproxy.cn` for `RUSTUP_DIST_SERVER` / `RUSTUP_UPDATE_ROOT` may help.
 
 ## Run
 
-From this `desktop/` directory:
-
 ```bash
+cd desktop
 npm install
 npm run tauri dev
 ```
 
-The app walks upward from the process cwd and also from `src-tauri` to find `inventory/catalog.json`. Start it from this repo so that path resolves.
+The app walks upward from the process cwd and from `src-tauri` to find `inventory/catalog.json`. Start it from this repository until a standalone installer exists.
+
+Useful checks:
+
+```bash
+cargo check          # from desktop/src-tauri
+npm run build        # from desktop/ (tsc + vite)
+```
 
 ## Main tabs
 
 | Tab | Job |
 |-----|-----|
-| **Resources** | Browse one asset at a time: learn, then install. Filter by type, development stage, and function. List and detail blurbs follow the UI language (EN / 中文). Habitpack core shows one locale pack at a time. |
-| **Batch setup** | Write Habitpack rules and selected inventory skills into one coding tool. Use presets, stage/function filters on the skill list, and folder pickers for project paths. |
-| **AI config** | Store provider API keys on this machine for Claude Code / Codex (nothing is written into the git repo). |
+| **Resources** | Learn one asset, then install. Filters: type, stage, function, source (shipped / yours). Locale-aware blurbs; Habitpack core follows UI language. |
+| **Batch setup** | Write Habitpack plus selected inventory skills into one tool. Presets, skill filters, folder pickers. |
+| **AI config** | Store Claude Code / Codex provider keys on this machine only. |
 
-Project and skill install destinations use the system folder dialog; paths are not typed by hand.
+Install destinations use the system folder dialog.
 
-## What Resources shows for each asset
+## Resources detail pane
 
-The detail pane aims to answer:
+1. **What** — `summary` / `when_to_use` / `notes` (locale-aware)
+2. **How** — `how_to_use` when it matches UI language; otherwise UI fallback
+3. **Tips** — same locale rule
+4. **Deeper** — local `docs_path` / preview, or `source_repo` in the browser
+5. **Install** — type-specific actions after the intro
 
-1. **What it’s for** — locale-aware blurb from `summary` / `when_to_use` / `notes`
-2. **How to use** — `how_to_use` when it matches the UI language; otherwise the UI fallback string
-3. **Tips** — same locale rule as how-to-use
-4. **Go deeper** — open local `docs_path` / preview, or open `source_repo` in the browser
-5. **Install** — after the intro and preview, type-specific install actions
+Field model: [inventory/SCHEMA.md](../inventory/SCHEMA.md).
 
-Field definitions: [inventory/SCHEMA.md](../inventory/SCHEMA.md).
+## User-added assets
 
-## Useful commands (Rust)
+| Action | Behavior |
+|--------|----------|
+| Add folder | Detect `SKILL.md` (skill) or markdown (constraint); copy into app data |
+| Add URL | Shallow `git clone`; import root skill, child skill folders, or markdown constraint |
+| Remove | Deletes the local library entry and copied files |
+| Persist | `%LOCALAPPDATA%\io.habitpack.desktop\user-library\` (Windows); not `catalog.json` |
+
+Batch setup still lists shipped inventory skills only. Override library root in tests with `HABITPACK_USER_LIBRARY`.
+
+## Useful Rust commands
 
 | Command | Purpose |
 |---------|---------|
 | `repo_info` | Resolved repo root + catalog path |
-| `load_catalog` | Raw `catalog.json` text |
-| `read_inventory_file` / `read_repo_file` | Preview markdown |
-| `resolve_asset_path` | Absolute path for opener (local docs) |
+| `load_catalog` | Raw `catalog.json` |
+| `load_user_library` / `import_user_*` / `remove_user_asset` | User library |
+| `read_inventory_file` / `read_repo_file` / `read_user_library_file` | Preview |
+| `resolve_asset_path` | Absolute path (`path_root`: inventory / `repo` / `user`) |
 | `install_*` / `mount_*` | Habitpack, skills, prompts, profiles |
-| `list_providers` / `save_provider_key` | Local API keys (AI config tab) |
+| `list_providers` / `save_provider_key` | AI config |
 
-Not in scope yet: cloud sync, accounts, auto-update, standalone Windows installer (app still expects this repo nearby), and user-added assets from a local folder or upstream URL (planned next).
+## Out of scope (for now)
+
+Cloud sync, accounts, auto-update, and a standalone Windows installer (the app still expects this repo nearby).

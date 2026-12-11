@@ -1,8 +1,14 @@
+mod user_library;
+
 use serde::Serialize;
 use serde_json::{Map, Value};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use user_library::{
+    import_user_folder, import_user_url, install_user_constraint, install_user_skill,
+    load_user_library, read_user_library_file, remove_user_asset, resolve_under_user_library,
+};
 
 #[derive(Serialize)]
 struct RepoInfo {
@@ -84,21 +90,26 @@ fn read_inventory_file(relative_path: String) -> Result<String, String> {
 
 /// Read a file relative to the Habitpack repo root (for seed constraints under docs/ / rules/).
 /// Resolve a catalog-relative path to an absolute filesystem path.
-/// `path_root` of `"repo"` is under the repository root; otherwise under `inventory/`.
+/// `path_root`: `"repo"` → repo root; `"user"` → local user library; otherwise `inventory/`.
 #[tauri::command]
 fn resolve_asset_path(
     relative_path: String,
     path_root: Option<String>,
 ) -> Result<String, String> {
-    let root = find_repo_root()?;
     let rel = relative_path.trim();
     if rel.is_empty() {
         return Err("relative_path is empty".into());
     }
-    let abs = if path_root.as_deref() == Some("repo") {
-        resolve_under(&root, rel)?
-    } else {
-        resolve_under(&root.join("inventory"), rel)?
+    let abs = match path_root.as_deref() {
+        Some("user") => resolve_under_user_library(rel)?,
+        Some("repo") => {
+            let root = find_repo_root()?;
+            resolve_under(&root, rel)?
+        }
+        _ => {
+            let root = find_repo_root()?;
+            resolve_under(&root.join("inventory"), rel)?
+        }
     };
     if !abs.exists() {
         return Err(format!("path does not exist: {}", abs.display()));
@@ -116,7 +127,7 @@ fn read_repo_file(relative_path: String) -> Result<String, String> {
     fs::read_to_string(&canonical).map_err(|e| format!("read {}: {e}", canonical.display()))
 }
 
-fn copy_dir_recursive(src: &Path, dst: &Path) -> Result<(), String> {
+pub(crate) fn copy_dir_recursive(src: &Path, dst: &Path) -> Result<(), String> {
     fs::create_dir_all(dst).map_err(|e| format!("mkdir {}: {e}", dst.display()))?;
     for entry in fs::read_dir(src).map_err(|e| format!("read_dir {}: {e}", src.display()))? {
         let entry = entry.map_err(|e| e.to_string())?;
@@ -132,7 +143,7 @@ fn copy_dir_recursive(src: &Path, dst: &Path) -> Result<(), String> {
     Ok(())
 }
 
-fn expand_user_path(input: &str) -> Result<PathBuf, String> {
+pub(crate) fn expand_user_path(input: &str) -> Result<PathBuf, String> {
     let trimmed = input.trim();
     if trimmed.is_empty() {
         return Err("Destination path is empty".into());
@@ -1542,7 +1553,14 @@ pub fn run() {
             skills_dir_for_tool,
             list_providers,
             provider_status,
-            save_provider_key
+            save_provider_key,
+            load_user_library,
+            import_user_folder,
+            import_user_url,
+            remove_user_asset,
+            read_user_library_file,
+            install_user_skill,
+            install_user_constraint
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

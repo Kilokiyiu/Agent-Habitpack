@@ -1,16 +1,17 @@
 # Platform inventory
 
-What is this? A committed catalog of reusable **skills**, **prompts**, and **agent profiles** that extend Agent Habitpack toward the rules/template management platform. When do you need it? When you want to install extra workflows, project CLAUDE.md templates, or cross-tool agent mounting—without treating them as Habitpack core rules. After reading this page you can pick an asset, install it, and know its license.
+What is this? A committed catalog of reusable **skills**, **prompts**, and **agent profiles** that the desktop **agent management** product teaches and installs. When do you need it? When you are adding, absorbing, or attributing inventory content—or installing outside the GUI. After reading this page you can pick an asset, install it, and know its license.
 
-Habitpack’s thirteen constraints remain the **seed** defaults under `rules/` and `docs/`. They also appear in `catalog.json` as `constraint` assets (`path_root: repo`) so the desktop Catalog can preview them beside inventory skills. Everything under `skills/` / `prompts/` is **additive** and attributed to upstream projects.
+The product entry point is the desktop app ([`../desktop/README.md`](../desktop/README.md)); this tree is the **content pack** behind Resources and Batch setup in that agent manager. Habitpack’s thirteen constraints remain the **seed** under `rules/` and `docs/`. They also appear in `catalog.json` as `constraint` assets (`path_root: repo`) so Resources can preview them beside inventory skills. Everything under `skills/` / `prompts/` is **additive** and attributed to upstream projects. User-imported assets live in the app’s local library and are not part of this tree unless you absorb them on purpose ([SCHEMA.md](SCHEMA.md)).
 
 ## Reading order by role
 
-1. **Browse what exists** — [CATALOG.md](CATALOG.md) (humans) or [catalog.json](catalog.json) (tools / future desktop app).  
-2. **Install into an agent** — [INSTALL.md](INSTALL.md).  
-3. **Check licenses** — [ATTRIBUTION.md](ATTRIBUTION.md).  
-4. **Field model** — [SCHEMA.md](SCHEMA.md).  
-5. **Open an asset** — `skills/`, `prompts/`, or `agents/` (each skill/prompt folder has `ORIGIN.md`).
+1. **Browse in the product** — run the desktop app and open Resources (preferred for newcomers).  
+2. **Browse as files** — [CATALOG.md](CATALOG.md) (humans) or [catalog.json](catalog.json) (tools / desktop).  
+3. **Install without the GUI** — [INSTALL.md](INSTALL.md).  
+4. **Check licenses** — [ATTRIBUTION.md](ATTRIBUTION.md).  
+5. **Field model** — [SCHEMA.md](SCHEMA.md).  
+6. **Open an asset** — `skills/`, `prompts/`, or `agents/` (each skill/prompt folder has `ORIGIN.md`).
 
 ## Layout
 

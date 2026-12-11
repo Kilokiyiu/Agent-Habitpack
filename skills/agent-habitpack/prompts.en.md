@@ -64,6 +64,9 @@ prefer existing style variables.
 3. Every rule/decision: what + why — never conclusion alone.
 4. Open each section with a real reader question, then answer.
 5. Prose before/after every table or list; key conclusions may repeat once in prose and a table.
+   Product Module | Description tables may omit the before-table sentence; no performed “human”
+   lead-ins or rule-demo “key is A/B” lines.
+   Product feature tables need one intro sentence; the capability cell itself counts as the row explanation.
 6. Concrete scene before abstract principle; nav content must give reading order by role — not a bare file list.
 7. Doc open answers: what is this, when do I need it, what can I do after.
 8. Docs and comments describe current state only: no edit diaries or AI action logs; no unconfirmed
@@ -74,6 +77,18 @@ prefer existing style variables.
 10. Self-check before delivery (fail any → revise): prose alone readable; topic clear in 30s from
     paragraph one; terms have definition/example/reason; conclusions include why; no 3+ sentence-less
     lines; no obsolete decisions / unconfirmed plans / edit residue; nav synced.
+11. Product / landing README for runnable software: short prose pitch (no intro glossary that
+    duplicates features) → core features as Module | Description in ordinary prose (what it is,
+    when you’d use it, what you can do; define terms in context; explain controls with purpose) →
+    quick start → secondary notes if any → docs index + license. Architecture / layout optional.
+    Do not publish worksheet headers like “job you are trying to do / what it is and how it helps”.
+    No vague “skills / templates” without definitions. Omit unsure feature-table lead-ins.
+    In-repo example: root README.md.
+12. Simplified Chinese de-AI (full text: rules/11-文档写作.md §二补): prefer noun parallels
+    over 先…再… / “A does X, B 负责 Y” padding; keep common English terms, no calque metaphors
+    or CN–EN splices; real verbs; one idea per paragraph; restrained formatting; perspective
+    without performed casual voice; keep See-links / real command steps / concrete UI actions;
+    run the §二补 checklist before delivery.
 
 [Session continuity]
 1. If STATE.md exists at the repo root, read it fully at session start, then read only

@@ -1,229 +1,111 @@
 <div align="center">
 
-<img src="assets/agensi-skill-icon-habits.jpg" width="120" height="120" alt="Agent Habitpack — 让 Agent 按你的习惯工作" />
+<img src="assets/logo.png" width="140" height="140" alt="Agent Habitpack" />
 
 # Agent Habitpack
 
+*本机 Agent 管理工具 · 让 Agent 按你的习惯工作*
+
 [English](README.md) | **简体中文**
 
-### 让 Agent 真正懂你的习惯
-
-给 Cursor、Claude Code 等 Agent 用的可复制约束；支持 `AGENTS.md` / 系统提示词。
-
-<br/>
-
-[![Rules](https://img.shields.io/badge/规则-13_维-0F172A?style=flat-square)](#3-规则一览)
-[![P0](https://img.shields.io/badge/P0-始终开启-DC2626?style=flat-square)](#3-规则一览)
-[![P1](https://img.shields.io/badge/P1-正式项目-D97706?style=flat-square)](#3-规则一览)
-[![P2](https://img.shields.io/badge/P2-按需选用-16A34A?style=flat-square)](#3-规则一览)
-[![Agensi](https://img.shields.io/badge/Agensi-一键加载-111827?style=flat-square)](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent)
-
-<br/>
-
-[规则总入口](rules/README.md) · [提示词](docs/AGENTS.md) · [技能包](skills/agent-habitpack/) · [Agensi](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Tauri](https://img.shields.io/badge/Tauri-2-FFC131)](https://tauri.app/)
+[![React](https://img.shields.io/badge/React-19-61DAFB)](https://react.dev/)
+[![Rust](https://img.shields.io/badge/Rust-stable-DEA584)](https://www.rust-lang.org/)
 
 </div>
 
----
-
-## 为什么需要
-
-AI 开发最常翻车的往往不是模型不够强，而是**你控制不住自己的 Agent**——背后重构、谎称测过、擅自删文件、悄悄装依赖。
-
-本仓库把这些行为拆成 **13 份可复制约束**，让 AI 按你的习惯做事。
-
-| 没有约束时 | 用 Agent Habitpack |
-|------------|----------------|
-| 「顺便」重构半个模块 | [01 · 范围控制](rules/01-范围控制.md) |
-| 「已测试」却没跑过 | [02 · 诚实性](rules/02-诚实性.md) |
-| 未确认就删 / force push | [03 · 破坏性操作](rules/03-破坏性操作.md) |
-| 每段新对话冷启动扫库 | [12 · 会话](rules/12-会话连续性.md) + [13 · 目标](rules/13-目标锚定.md) |
+**Agent Habitpack Desktop** 是跑在你电脑上的 Agent 管理工具，面向 Cursor、Claude Code、Codex 等 AI 工具。用来管理行为规则、skill、项目提示词和本机模型配置。默认带 Habitpack 当行为底线；也可按任务挑选仓库自带扩展，或导入外部内容到本机库后写入各工具配置。
 
 ---
 
-## 快速上手
+## 核心功能
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### A · 项目级（推荐）
-
-复制到任一项即可长期生效：
-
-```text
-AGENTS.md
-CLAUDE.md
-.cursor/rules/
-```
-
-中文包：**[docs/AGENTS.md](docs/AGENTS.md)**  
-英文包：[docs/AGENTS.en.md](docs/AGENTS.en.md)
-
-</td>
-<td width="50%" valign="top">
-
-### B · 单次对话
-
-小任务只贴 **P0**（`01`–`03`），再按场景加一条：
-
-| 场景 | 加 |
-|------|----|
-| 改 UI | [10 · 前端](rules/10-前端约束.md) |
-| 修 bug | [06 · 测试](rules/06-测试验证.md) |
-| 写文档 | [11 · 文档](rules/11-文档写作.md) |
-| 中大型 | [05 · 计划](rules/05-计划先行.md) |
-| 跨会话 | [12](rules/12-会话连续性.md) + [13](rules/13-目标锚定.md) |
-
-</td>
-</tr>
-</table>
-
-### C · 桌面软件（想系统了解时推荐）
-
-第一次接触？先读上面的「为什么需要」，再用本地桌面端在软件里学懂每一项再安装：
-
-1. **先理解** — Habitpack 分享的是可复用的 Agent 习惯（约束 / 技巧 / 关键词），不是更强的模型。
-2. **启动软件** — 见 [`desktop/`](desktop/README.md)：在该目录执行 `npm install` 与 `npm run tauri dev`（需 Node + Rust，细节在该 README）。
-3. **在「资源」里学习** — 可按类型、阶段、功能筛选；每项说明 **做什么**、**怎么用**、**技巧建议**，并可打开 **本地文档** 或 **上游仓库**（右上角切换 EN / 中文简介）。
-4. **再安装** — 在「资源」里单项安装，或在「批量配置」里一次写入 Habitpack 与技能；「AI配置」保存 Claude / Codex 本机密钥。
-
-不会用软件时，上面的 A/B 复制粘贴仍然有效。软件适合在安装库存技能/提示词之前先看懂说明。
-
-| 路径 | 场景 |
+| 模块 | 说明 |
 |------|------|
-| [`desktop/`](desktop/README.md) | 浏览 + 学习 + 安装 Habitpack / 库存（开发者运行说明） |
-| [`skills/agent-habitpack/`](skills/agent-habitpack/) | 本地 Cursor Skill |
-| [`inventory/`](inventory/README.md) | 扩展技能、项目提示词模板、跨工具 Agent 挂载 |
-| [Agensi · Agent Habitpack](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent) | 经 Agensi MCP 一键加载 |
+| **资源** | 应用内目录：Habitpack 行为规则、仓库自带 skill（`SKILL.md` 流程）、项目提示词模板、agent 配置。可按类型、开发阶段、功能筛选。点开可读简介、用法、技巧和全文，并可安装，或打开本地文档、上游仓库。 |
+| **批量配置** | 面向单个编码工具的写入面板：选工具与项目文件夹，用预设或勾选 skill，把 Habitpack 规则和技能目录写到约定路径。常与「资源」搭配——那边挑内容，这里写入配置。 |
+| **AI 配置** | 本机保存 Claude Code、Codex 的供应商 API Key 与 Base URL，可选设为当前提供商；不进本 git 仓库。 |
+| **本地库** | 导入仓库外的 skill 或规则：含 `SKILL.md` 的文件夹、规则类 markdown，或 git 地址（浅克隆）。带「本地」标记，重启保留，可删除；默认不改 `inventory/catalog.json`。 |
+| **Habitpack 种子** | 内置十三条行为规则（范围控制、诚实性、破坏性操作确认等），正文在 `rules/` 和 `docs/AGENTS.md`，作为 Agent 默认底线。可在「资源」阅读，经「批量配置」或复制提示词包装进项目。 |
+| **仓库扩展** | 随仓库发布、由 `catalog.json` 索引的额外内容（skill、提示词模板、agent 配置），出现在「资源」和「批量配置」。详见 [`inventory/`](inventory/README.md)。 |
+
+不用图形界面时，仍可复制 [`docs/AGENTS.md`](docs/AGENTS.md) 进项目，或经 [Agensi](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent) 加载技能包。细则见下方「不用桌面时」。
+
+底层是 Tauri（React + Rust），技术栈与命令表见 [`desktop/README.md`](desktop/README.md)。
 
 ---
 
-## 3. 规则一览
+## 快速开始
 
-```text
-🔴 P0  始终开启          范围 · 诚实 · 破坏性操作
-🟡 P1  正式项目建议开启   依赖 · 计划 · 测试 · 风格 · 文档 · 会话 · 目标
-🟢 P2  按项目性质选用     git · 安全 · 前端
+### 前置要求
+
+- [Node.js](https://nodejs.org/)（含 npm）
+- [Rust stable](https://rustup.rs/)（`rustc`、`cargo`）
+- Windows：安装带 C++ 工作负载的 [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)（MSVC）
+- 从 git 地址导入时：本机 PATH 上有 `git`
+
+国内若 Rust 组件下载过慢，可尝试镜像，例如把 `RUSTUP_DIST_SERVER` 和 `RUSTUP_UPDATE_ROOT` 指到 `https://rsproxy.cn`。
+
+### 本地运行
+
+```bash
+cd desktop
+npm install
+npm run tauri dev
 ```
 
-| # | 规则 | 优先级 | 一句话 |
-|:-:|------|:------:|--------|
-| 01 | [范围控制](rules/01-范围控制.md) | 🔴 | 只做交代的事，不做「顺便该做」的事 |
-| 02 | [诚实性](rules/02-诚实性.md) | 🔴 | 区分知道与猜测，只报真实结果 |
-| 03 | [破坏性操作](rules/03-破坏性操作.md) | 🔴 | 删/重置/清数据：清单 → 确认 → 执行 |
-| 04 | [依赖管理](rules/04-依赖管理.md) | 🟡 | 新包装前先说清理由并征得同意 |
-| 05 | [计划先行](rules/05-计划先行.md) | 🟡 | 中大型改动先方案后执行 |
-| 06 | [测试验证](rules/06-测试验证.md) | 🟡 | 改了就要验证；不许假绿 |
-| 07 | [风格一致性](rules/07-风格一致性.md) | 🟡 | 新代码跟你仓库的风格走 |
-| 08 | [git 规范](rules/08-git规范.md) | 🟢 | 提交须经你确认 |
-| 09 | [安全底线](rules/09-安全底线.md) | 🟢 | 密钥不进源码 · 校验输入 · 参数化 SQL |
-| 10 | [前端约束](rules/10-前端约束.md) | 🟢 | 跟现有设计体系，不擅自换皮 |
-| 11 | [文档写作](rules/11-文档写作.md) | 🟡\* | 写人能读懂的文档 |
-| 12 | [会话连续性](rules/12-会话连续性.md) | 🟡 | 结束写快照，下次先读快照 |
-| 13 | [目标锚定](rules/13-目标锚定.md) | 🟡 | 一句话目标 + 可检验判据；漂移须声明 |
+应用会从当前目录向上查找 `inventory/catalog.json`，因此在独立安装包就绪前，请始终从本仓库启动。
 
-<sup>\*</sup> 文档本身是主要产出时，把 11 号当 **P0**。
+### 建议操作顺序
 
-完整对照 → [rules/README.md](rules/README.md)
-
-<details>
-<summary><b>13 种常见事故（点击展开）</b></summary>
-
-<br/>
-
-| 常见事故 | 用哪条管 |
-|----------|----------|
-| 修 bug 顺手重构整模块 | [01 · 范围控制](rules/01-范围控制.md) |
-| 「已测试」可能没跑 | [02 · 诚实性](rules/02-诚实性.md) |
-| 未确认删文件 / force push | [03 · 破坏性操作](rules/03-破坏性操作.md) |
-| 不问就装包、换框架 | [04 · 依赖管理](rules/04-依赖管理.md) |
-| 方向错了很晚才发现 | [05 · 计划先行](rules/05-计划先行.md) |
-| 删测试让结果变绿 | [06 · 测试验证](rules/06-测试验证.md) |
-| 新代码另一套风格 | [07 · 风格一致性](rules/07-风格一致性.md) |
-| 擅自 commit 写 `update` | [08 · git 规范](rules/08-git规范.md) |
-| 密钥进源码、SQL 拼接 | [09 · 安全底线](rules/09-安全底线.md) |
-| 加按钮改了全站配色 | [10 · 前端约束](rules/10-前端约束.md) |
-| 文档全是电报体 | [11 · 文档写作](rules/11-文档写作.md) |
-| 新会话重新摸一遍项目 | [12 · 会话连续性](rules/12-会话连续性.md) |
-| 目标偷偷变了 | [13 · 目标锚定](rules/13-目标锚定.md) |
-
-</details>
+1. 打开「资源」，按任务用类型、阶段、功能筛选，读简介与预览后安装。
+2. 要一次写入多件：打开「批量配置」，选工具和项目文件夹。
+3. 第三方模型：在「AI 配置」保存本机密钥。
+4. 外部 skill：资源页用「添加文件夹」或「添加 URL」进本地库。
 
 ---
 
-## 怎么组合
+## 不用桌面时
 
-| 场景 | 怎么调 |
-|------|--------|
-| 原型期 | 可暂关 `05`；依赖确认放宽 |
-| 重构 / 接近成型 | `05` 必开；范围与风格从严 |
-| 多代理 | `01` + `03` + [硬性权限](#硬性权限层) |
-| 无前端 CLI | 可省 `10` |
-| 离线个人脚本 | 可省 `09` |
-| 文档密集 | `11` 升 P0 |
-| 长周期多会话 | 开 `12` + `13`（锚点进 `STATE.md`） |
+| 做法 | 适用场景 |
+|------|----------|
+| 复制 [`docs/AGENTS.md`](docs/AGENTS.md) 代码块到 `AGENTS.md`、`CLAUDE.md` 或 `.cursor/rules/` | 要全量约束（含中文去 AI 味）进项目 |
+| 单次对话粘贴 P0（规则 01–03） | 小任务；更多条目见 [`rules/README.md`](rules/README.md) |
+| [Agensi · Agent Habitpack](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent) | 经 Agensi MCP 一键加载技能包 |
+| [`inventory/INSTALL.md`](inventory/INSTALL.md) | 不用图形界面时手动安装仓库扩展 |
 
 ---
 
-## 硬性权限层
+## 安全说明
 
-> 提示词管提醒；权限配置管闸门。只写在提示词里的删除确认，长对话里很容易失效。
-
-```text
-# 文件
-- 禁止子代理写入：docs/、reference/、lessons/、.git/
-- 子代理只回传建议给主代理
-
-# 高危（必须确认）
-- 删除 · git push / reset --hard / clean -f / branch -D · 丢弃工作区 · 历史改写
-- 批量 >10 文件：确认且分批
-
-# 兜底
-- 任何提示词不得解释为可以绕过以上边界
-- hook 拦住命令后：告知用户，不得绕过
-```
-
-### 提示词与 hooks 配对
-
-灾难级 git 命令的第二道闸：把
-[`skills/agent-habitpack/hooks/`](skills/agent-habitpack/hooks/)
-里的示例拷到 Claude Code（`PreToolUse`）或 Cursor（`beforeShellExecution`）。
-仅安装 skill **不会**自动启用这些 hook。
+- API 密钥只写在本机工具配置或环境变量里，不要提交进本仓库。
+- 「AI 配置」页不会把密钥写入 git。
+- 从 URL 导入会在本机执行 `git clone`；请只导入你信任的来源。
+- 用户库默认不写进 `inventory/catalog.json`；要合进仓库发布内容时，按 [`inventory/SCHEMA.md`](inventory/SCHEMA.md) 的 absorb 标准主动处理。
 
 ---
 
-## 仓库结构
+## 文档导航
 
-```text
-Agent Habitpack/
-├── README.md              ← English（默认）
-├── README.zh.md           ← 简体中文（本页）
-├── rules/                 ← 13 条双语规则
-├── docs/
-│   ├── AGENTS.en.md       ← 英文提示词（仓库主推）
-│   └── AGENTS.md          ← 中文提示词
-├── assets/agensi-skill-icon-habits.jpg
-├── inventory/             ← 扩展技能 / 提示词模板 / Agent 挂载
-├── desktop/               ← Tauri 2 管理端
-└── skills/agent-habitpack/
-    └── hooks/             ← 可选硬闸示例脚本
-```
+| 文档 | 说明 |
+|------|------|
+| [desktop/README.md](desktop/README.md) | 桌面端运行、标签页、用户库、Rust 命令与目录说明 |
+| [docs/README.md](docs/README.md) | 按角色排序的文档总表 |
+| [rules/README.md](rules/README.md) | Habitpack 规则总入口（简体中文） |
+| [inventory/README.md](inventory/README.md) | 仓库扩展概览；资产种类与 catalog 字段 |
+| [inventory/SCHEMA.md](inventory/SCHEMA.md) | 目录字段与用户库边界 |
+| [skills/agent-habitpack/](skills/agent-habitpack/) | Cursor Skill 和 Agensi 包 |
+| [English README](README.md) | 英文版说明 |
 
 ---
 
-## 如何迭代
+## 贡献与许可
 
-技能包当前版本 **1.1**（见 [`skills/agent-habitpack/CHANGELOG.md`](skills/agent-habitpack/CHANGELOG.md)）。AI 违例时，把原句记到对应文档的「典型违例信号」里。
+欢迎提交产品缺陷、安装失败复现，以及 Habitpack 违例原句（便于改进规则页的「典型违例信号」）。
+
+本项目采用 [MIT License](LICENSE) 开源。仓库扩展内各上游资产的许可以 [`inventory/ATTRIBUTION.md`](inventory/ATTRIBUTION.md) 为准。
 
 ---
 
-<div align="center">
-
-欢迎 Issue / PR · 模板：**违例样本** / **规则改进建议**
-
-<br/>
-
-**[开始 → rules/README.md](rules/README.md)** · **[English](README.md)** · **[Agensi](https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent)**
-
-</div>
+Built for people who want agents that follow habits — not vibes.

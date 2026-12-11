@@ -99,3 +99,7 @@ inventory/
 ```
 
 Draft triage history may still exist under gitignored `local/platform-inventory/`. New assets must update `CATALOG.md`, `catalog.json`, and `ATTRIBUTION.md` together. When adding guide copy, prefer `catalog.json` guide fields so the desktop can show them without parsing markdown.
+
+## User library vs vendored inventory
+
+The desktop app can also load **user-added** skills and constraints from a machine-local library (app data, outside this git tree). Those entries use `path_root: "user"` and `origin: "user"`. They are merged into Resources at runtime and must not be written into `inventory/catalog.json` unless you intentionally absorb them under the absorb bar above.

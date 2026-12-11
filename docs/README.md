@@ -1,20 +1,33 @@
 # Docs
 
-**English** · [简体中文](../README.zh.md)
+**English** · [简体中文 landing](../README.zh.md)
 
-| File | Purpose |
-|------|---------|
-| [AGENTS.en.md](AGENTS.en.md) | Combined prompt pack (English, preferred) — copy into your project |
-| [AGENTS.md](AGENTS.md) | Combined prompt pack (简体中文) |
-| [汇总.md](汇总.md) | Chinese docs pointer → `rules/README.md` |
-| [`../assets/agensi-skill-icon-habits.jpg`](../assets/agensi-skill-icon-habits.jpg) | Project / Agensi logo |
-| [Skill package](../skills/agent-habitpack/) | Cursor Skill (`SKILL.md` + prompts + reference) |
-| [Optional hooks](../skills/agent-habitpack/hooks/) | Example hard-gate scripts for Claude Code / Cursor |
-| [Platform inventory](../inventory/README.md) | Additive skills, CLAUDE.md templates, cross-tool agent profiles |
-| [Inventory catalog](../inventory/CATALOG.md) | Human index of inventory assets |
-| [Inventory install](../inventory/INSTALL.md) | Wire skills/templates into Cursor / Claude / Codex |
-| [Desktop app](../desktop/README.md) | Tauri local GUI over `inventory/` |
+Product story: root [README.md](../README.md) / [README.zh.md](../README.zh.md). This page is only an index.
 
-Rules hubs: [`../rules/README.en.md`](../rules/README.en.md) (English) · [`../rules/README.md`](../rules/README.md) (简体中文)
+## Reading order by role
 
-Repo home: [`../README.md`](../README.md)
+| Role | Start here |
+|------|------------|
+| End user | [README.md](../README.md) → run [desktop/](../desktop/README.md) |
+| Desktop contributor | [desktop/README.md](../desktop/README.md) |
+| Habitpack editor | [rules/README.en.md](../rules/README.en.md) → keep [AGENTS.en.md](AGENTS.en.md) in sync |
+| Inventory author | [inventory/README.md](../inventory/README.md) → [SCHEMA.md](../inventory/SCHEMA.md) |
+
+## Index
+
+| Doc | Purpose |
+|-----|---------|
+| [../README.md](../README.md) | Product README (English) |
+| [../README.zh.md](../README.zh.md) | Product README (简体中文) |
+| [../desktop/README.md](../desktop/README.md) | Desktop runbook |
+| [AGENTS.en.md](AGENTS.en.md) | Combined Habitpack pack (English) — copy-paste |
+| [AGENTS.md](AGENTS.md) | 全量约束一键复制（简体中文，含中文去 AI 味全文） |
+| [汇总.md](汇总.md) | 中文入口：优先指向 AGENTS.md 复制包 |
+| [../rules/README.en.md](../rules/README.en.md) | Rules hub (English) |
+| [../rules/README.md](../rules/README.md) | Rules hub (简体中文) |
+| [../inventory/README.md](../inventory/README.md) | Inventory overview |
+| [../inventory/CATALOG.md](../inventory/CATALOG.md) | Human catalog |
+| [../inventory/INSTALL.md](../inventory/INSTALL.md) | Install without GUI |
+| [../inventory/SCHEMA.md](../inventory/SCHEMA.md) | Schema + user-library boundary |
+| [../skills/agent-habitpack/](../skills/agent-habitpack/) | Cursor Skill / Agensi package |
+| [../assets/logo.png](../assets/logo.png) | Product logo |

@@ -66,6 +66,8 @@ prefer existing style variables.
 3. Every rule/decision: what + why — never conclusion alone.
 4. Open each section with a real reader question, then answer.
 5. Prose before/after every table or list; key conclusions may repeat once in prose and a table.
+   Product Module | Description tables may omit the before-table sentence; the capability cell
+   counts as the row explanation. No performed “human” lead-ins or rule-demo “key is A/B” lines.
 6. Concrete scene before abstract principle; nav content must give reading order by role — not a bare file list.
 7. Doc open answers: what is this, when do I need it, what can I do after.
 8. Docs and comments describe current state only: no edit diaries or AI action logs; no unconfirmed
@@ -76,6 +78,18 @@ prefer existing style variables.
 10. Self-check before delivery (fail any → revise): prose alone readable; topic clear in 30s from
     paragraph one; terms have definition/example/reason; conclusions include why; no 3+ sentence-less
     lines; no obsolete decisions / unconfirmed plans / edit residue; nav synced.
+11. Product / landing README for runnable software: short prose pitch (no intro glossary that
+    duplicates features) → core features as Module | Description in ordinary prose (what it is,
+    when you’d use it, what you can do; define terms in context; explain controls with purpose) →
+    quick start → secondary notes if any → docs index + license. Architecture / layout optional.
+    Do not publish worksheet headers like “job you are trying to do / what it is and how it helps”.
+    No vague “skills / templates” without definitions. Omit unsure feature-table lead-ins.
+    In-repo example: root README.md.
+12. Simplified Chinese de-AI (full text: rules/11-文档写作.md §二补): prefer noun parallels
+    over 先…再… / “A does X, B 负责 Y” padding; keep common English terms, no calque metaphors
+    or CN–EN splices; real verbs; one idea per paragraph; restrained formatting; perspective
+    without performed casual voice; keep See-links / real command steps / concrete UI actions;
+    run the §二补 checklist before delivery.
 
 [Session continuity]
 1. If STATE.md exists at the repo root, read it fully at session start, then read only
@@ -101,14 +115,15 @@ prefer existing style variables.
 
 ## Project map (agent must read)
 
+- Product framing: this repo is **software-first**. The product is a local **agent management tool** (`desktop/`): manage constraints, skills, prompts, and provider keys for coding agents. Habitpack rules + `docs/AGENTS*.md` are the default behavior seed; `inventory/` is the content catalog Resources/Batch setup teach and install.
 - Directory roles:
-  - `rules/` — 13 bilingual rule pages + hubs (`README.md` 简体中文, `README.en.md` English)
-  - `docs/` — combined prompt packs (`AGENTS.en.md` preferred, `AGENTS.md` 简体中文)
-  - `skills/agent-habitpack/` — Cursor Skill / Agensi package (optional hard gates in `hooks/`)
+  - `desktop/` — Tauri 2 + React/TS/Vite product (`npm run tauri dev` from `desktop/`); Resources / Batch setup / AI config / user library over `inventory/catalog.json` (schema ≥ 3) plus local app-data imports
   - `inventory/` — platform catalog (vendored skills, prompt templates, cross-tool agent profiles); see `inventory/README.md`
-  - `desktop/` — Tauri 2 + React/TS/Vite local manager (`npm run tauri dev` from `desktop/`); Resources / Batch setup / AI config over `inventory/catalog.json` (schema ≥ 3)
-  - `assets/` — branding (e.g. `agensi-skill-icon-habits.jpg`)
-- Landing docs: `README.md` (English default), `README.zh.md` (简体中文)
+  - `rules/` — 13 bilingual Habitpack seed pages + hubs (`README.md` 简体中文, `README.en.md` English)
+  - `docs/` — combined prompt packs (`AGENTS.en.md` preferred, `AGENTS.md` 简体中文) + docs hub
+  - `skills/agent-habitpack/` — Cursor Skill / Agensi package of the same seed (optional hard gates in `hooks/`)
+  - `assets/` — branding (`logo.png` / `logo.jpg`; legacy Agensi tile `agensi-skill-icon-habits.jpg`)
+- Landing docs: `README.md` (English default), `README.zh.md` (简体中文) — both lead with running the desktop app
 - Desktop toolchain: Node/npm + Rust stable + Windows MSVC; inventory/docs still verified by path checks; desktop verified with `cargo check` / `npm run build` / `npm run tauri dev`
 - State snapshot: `STATE.md` at repo root (gitignored; update before every session ends)
 - Agensi listing: https://www.agensi.io/skills/thirteen-constraints-for-a-coding-agent

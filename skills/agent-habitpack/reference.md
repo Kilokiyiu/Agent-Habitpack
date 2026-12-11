@@ -22,7 +22,7 @@ Works with Cursor, Claude Code, Copilot, and any agent that supports `AGENTS.md`
 | 08 | Git hygiene | P2 | No commit/push/merge without OK |
 | 09 | Security floor | P2 | Secrets, input validation, parameterized SQL |
 | 10 | Frontend constraints | P2 | Tokens and existing libraries only |
-| 11 | Documentation writing | P1* | Full sentences, what+why, current state only |
+| 11 | Documentation writing | P1* | Full sentences, what+why; software README; ZH §二补 + pack clause 12 de-AI summary |
 | 12 | Session continuity | P1 | Read STATE.md first next session; write it back before session end |
 | 13 | Goal anchoring | P1 | Goal + checkable criteria as anchor; direction changes declared, never silent |
 

@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | **English**
 
-This folder splits AI coding behavior into **13** independent rules. Each page covers: why → when → copy-paste prompt → violation signals → how to tune. This hub covers navigation, usage strategy, the combined prompt pack, and hard permissions.
+This folder is the **Habitpack seed** used by the desktop product: it splits AI coding behavior into **13** independent rules. Each page covers: why → when → copy-paste prompt → violation signals → how to tune. This hub covers navigation, usage strategy, the combined prompt pack, and hard permissions. Newcomers who want the guided install path should start at the root [README.md](../README.md) and run [`desktop/`](../desktop/README.md); use this hub when you are editing or pasting the seed itself.
 
 ## Rule index
 
@@ -18,7 +18,7 @@ This folder splits AI coding behavior into **13** independent rules. Each page c
 | [08-git-hygiene.md](08-git-hygiene.md) | 🟢 P2 | History | Confirm commits; clean diffs; specific messages |
 | [09-security-floor.md](09-security-floor.md) | 🟢 P2 | Security | No secrets in source; validate input; parameterized SQL |
 | [10-frontend-constraints.md](10-frontend-constraints.md) | 🟢 P2 | UI | Existing design system; no freestyle kits |
-| [11-documentation-writing.md](11-documentation-writing.md) | 🟡 P1* | Docs | Write for humans who were not in the room |
+| [11-documentation-writing.md](11-documentation-writing.md) | 🟡 P1* | Docs | Ordinary prose; ZH §二补; omit unsure feature lead-ins |
 | [12-session-continuity.md](12-session-continuity.md) | 🟡 P1 | Session handoff | Snapshot before session end; read it first next time — no cold-start rescans |
 | [13-goal-anchoring.md](13-goal-anchoring.md) | 🟡 P1 | Goal drift | Write "one-sentence goal + checkable criteria" as an anchor; every direction change must be declared against it |
 
@@ -30,7 +30,7 @@ This folder splits AI coding behavior into **13** independent rules. Each page c
 
 **Small daily tasks**: paste P0 trio (01/02/03) + one or two situational rules (UI → 10, bug → 06).
 
-**Project config (`CLAUDE.md` / `AGENTS.md`)**: paste the combined pack below (prefer [docs/AGENTS.en.md](../docs/AGENTS.en.md); 简体中文: [docs/AGENTS.md](../docs/AGENTS.md)).
+**Project config (`CLAUDE.md` / `AGENTS.md`)**: paste [docs/AGENTS.en.md](../docs/AGENTS.en.md) (English) or [docs/AGENTS.md](../docs/AGENTS.md) (简体中文 — full pack including de-AI § inline).
 
 **Multi-agent**: 01 + 03 + hard permissions at the end are mandatory — agents stepping on each other is the top failure mode.
 
@@ -133,6 +133,9 @@ prefer existing style variables.
 3. Every rule/decision: what + why — never conclusion alone.
 4. Open each section with a real reader question, then answer.
 5. Prose before/after every table or list; key conclusions may repeat once in prose and a table.
+   Product Module | Description tables may omit the before-table sentence; no performed “human”
+   lead-ins or rule-demo “key is A/B” lines.
+   Product feature tables need one intro sentence; the capability cell itself counts as the row explanation.
 6. Concrete scene before abstract principle; nav content must give reading order by role — not a bare file list.
 7. Doc open answers: what is this, when do I need it, what can I do after.
 8. Docs and comments describe current state only: no edit diaries or AI action logs; no unconfirmed
@@ -143,6 +146,18 @@ prefer existing style variables.
 10. Self-check before delivery (fail any → revise): prose alone readable; topic clear in 30s from
     paragraph one; terms have definition/example/reason; conclusions include why; no 3+ sentence-less
     lines; no obsolete decisions / unconfirmed plans / edit residue; nav synced.
+11. Product / landing README for runnable software: short prose pitch (no intro glossary that
+    duplicates features) → core features as Module | Description in ordinary prose (what it is,
+    when you’d use it, what you can do; define terms in context; explain controls with purpose) →
+    quick start → secondary notes if any → docs index + license. Architecture / layout optional.
+    Do not publish worksheet headers like “job you are trying to do / what it is and how it helps”.
+    No vague “skills / templates” without definitions. Omit unsure feature-table lead-ins.
+    In-repo example: root README.md.
+12. Simplified Chinese de-AI (full text: rules/11-文档写作.md §二补): prefer noun parallels
+    over 先…再… / “A does X, B 负责 Y” padding; keep common English terms, no calque metaphors
+    or CN–EN splices; real verbs; one idea per paragraph; restrained formatting; perspective
+    without performed casual voice; keep See-links / real command steps / concrete UI actions;
+    run the §二补 checklist before delivery.
 
 [Session continuity]
 1. If STATE.md exists at the repo root, read it fully at session start, then read only
